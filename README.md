@@ -68,7 +68,7 @@ Exemplo completo em [`videos/exemplo/pedido.json`](videos/exemplo/pedido.json). 
 | `formato` | `vertical` (1080×1920) ou `horizontal` (1920×1080). |
 | `voz` | `pt-BR-FranciscaNeural`, `pt-BR-AntonioNeural`, `pt-BR-ThalitaMultilingualNeural`, `pt-PT-RaquelNeural`, `pt-PT-DuarteNeural`. |
 | `tema` | `escuro`, `neon`, `jornal` (claro, com serifa), `natureza` ou `pop` (`motor/src/estilo.js`). |
-| `livre` | `true` = roteiro livre: só entram dados informados pela pessoa e anos conferidos na Wikipédia. |
+| `livre` | `true` = roteiro livre: sem busca de estatísticas; podem entrar dados informados pela pessoa e, se a opção estiver ligada, anos conferidos na Wikipédia. |\n| `semConferencia` | `true` = roteiro sem conferência de fontes: a IA pode escrever números e fatos sem validação factual. A estrutura do pedido, os limites e os tipos de cena continuam validados. |
 | `post` | `{"texto", "hashtags"}` para o kit de postar (os números do texto também são conferidos). Sem `post`, não há `post.txt`. |
 
 ### Som e legenda
@@ -89,7 +89,7 @@ Exemplo completo em [`videos/exemplo/pedido.json`](videos/exemplo/pedido.json). 
 | `falarFontes` | `true` faz a voz ler as instituições de origem dos dados. |
 | `avisoIA` | No roteiro livre, `true` (padrão) mostra o aviso de texto escrito com IA. |
 
-Sem fontes e sem aviso, o vídeo termina na última cena; os créditos das fotos continuam na própria cena.
+Sem fontes e sem aviso, o vídeo termina na última cena; os créditos das fotos continuam na própria cena.\n\n**Importante — tipos de roteiro:** `livre` e `semConferencia` não significam a mesma coisa. No roteiro livre, a IA não pesquisa estatísticas; os números podem vir de dados fornecidos pela pessoa e as datas podem ser conferidas na Wikipédia. Em `semConferencia`, números e fatos não passam pela conferência das fontes. Nesse modo, o motor ainda valida o formato do pedido, os limites, as cenas e os campos estruturais, mas não garante a exatidão dos fatos.
 
 ### Dados
 
