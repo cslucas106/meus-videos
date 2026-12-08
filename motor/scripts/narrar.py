@@ -5,6 +5,18 @@ Uso: python scripts/narrar.py out/pedido.json out
 Para cada cena: gera a fala, mede quanto tempo ela dura e define a duração da
 cena no vídeo a partir disso. Assim a imagem e a voz ficam sincronizadas.
 
+A fala vai como SSML (um documento <speak> por frase, com <prosody> na
+velocidade do pedido) e uma frase por pedido: o serviço do Edge deixa ~0,9 s
+de silêncio no fim de cada pedido, e o fim de cada trecho é cortado para a
+pausa entre frases ficar ~0,5 s. Os tempos das palavras (legenda animada)
+são deslocados pela duração medida de cada trecho cortado, então a legenda
+continua no tempo certo.
+
+Limite do serviço (medido em 2026-12-07): o endpoint de leitura em voz alta
+só aceita <speak>/<voice>/<prosody>; <break>, <emphasis>, <say-as> e 3 ou
+mais <prosody> no mesmo documento são rejeitados com erro 1007 ("SSML is
+invalid"). Por isso não há <break> aqui: a pausa vem do pedido por frase.
+
 Grava em out/:
   narracao.mp3   a voz do vídeo inteiro, separada (para usar em outro editor)
   legendas.srt   legendas frase por frase, já no tempo certo
@@ -24,12 +36,14 @@ import os
 import re
 import subprocess
 import sys
+from xml.sax.saxutils import escape
 
 FPS = 30
 PAUSA = 0.35  # segundos de respiro depois de cada fala (pouco, para o vídeo ter ritmo)
 MIN_CENA = 2.0  # nenhuma cena fica menor que isso
 FONTES_SEG = 5  # tela final com as fontes (sem voz; com falarFontes, o tempo da fala, se for maior)
 VOZ_PADRAO = "pt-BR-FranciscaNeural"
+PAUSA_FRASE = 0.35  # segundos de voz que ficam depois da última palavra de cada frase; com o silêncio inicial do trecho seguinte (~0,15 s), a pausa entre frases fica ~0,5 s
 
 
 def roda(*args):
@@ -49,6 +63,139 @@ def sem_colchetes(texto):
     return re.sub(r"\s{2,}", " ", re.sub(r"\[[^\]]*\]", " ", str(texto or ""))).strip()
 
 
+def divide_frases(texto):
+    """Divide a narração em frases: fim de frase (. ! ? …) seguido de espaço.
+    O ponto de número (2.428.708) não divide, porque não vem seguido de espaço."""
+    return [f for f in re.split(r"(?<=[.!?…])\s+", (texto or "").strip()) if f]
+
+
+def voz_ssml(voz):
+    """Nome da voz no formato que o serviço espera: espelha o TTSConfig do
+    edge-tts 7.3.1 (data_classes.py): "pt-BR-FranciscaNeural" vira
+    "Microsoft Server Speech Text to Speech Voice (pt-BR, FranciscaNeural)".
+    Voz fora do padrão (sem -Neural) passa como está. Função pura (sem
+    edge-tts) para o teste rodar no CI, onde o pacote não está instalado."""
+    m = re.match(r"^([a-z]{2,})-([A-Z]{2,})-(.+Neural)$", voz or "")
+    if not m:
+        return voz
+    lang, regiao, nome = m.group(1), m.group(2), m.group(3)
+    if "-" in nome:
+        regiao = f"{regiao}-{nome[:nome.find('-')]}"
+        nome = nome[nome.find("-") + 1:]
+    return f"Microsoft Server Speech Text to Speech Voice ({lang}-{regiao}, {nome})"
+
+
+def ssml_de(texto, voz, velocidade="+0%", pitch="+0Hz"):
+    """Monta o SSML de um trecho: <speak><voice><prosody rate pitch volume>.
+    O texto é escapado antes de virar SSML, para `<`/`&` do roteiro não
+    virarem tag. O pitch fica em +0Hz: nenhum desvio fixo foi medido como
+    melhor, e mudar às cegas seria enfeite."""
+    return (
+        "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>"
+        f"<voice name='{voz_ssml(voz)}'>"
+        f"<prosody pitch='{pitch}' rate='{velocidade}' volume='+0%'>"
+        f"{escape(texto)}</prosody></voice></speak>"
+    )
+
+
+def divide_texto(texto, max_bytes=3500):
+    """Divide o texto em pedaços de até max_bytes, cortando entre frases e, se
+    uma frase sozinha passar do limite, na vírgula e depois entre palavras.
+    Cada pedaço vira um pedido SSML (a pausa entre pedidos é a pausa entre frases).
+    Uma cena tem no máximo 600 letras, então o corte no meio da frase só
+    acontece no modo Mídia (texto de até 3000 letras)."""
+
+    def corta_em(pedaco, sep):
+        partes, atual = [], ""
+        for p in pedaco.split(sep):
+            junto = p if not atual else atual + sep + p
+            if len(junto.encode("utf-8")) > max_bytes and atual:
+                partes.append(atual + sep)  # o separador fica no fim do pedaço (a vírgula não some)
+                atual = p
+            else:
+                atual = junto
+        if atual:
+            partes.append(atual)
+        return partes
+
+    pedacos = []
+    for frase in divide_frases(texto):
+        for p in corta_em(frase, ", "):
+            pedacos.extend(corta_em(p, " ") if len(p.encode("utf-8")) > max_bytes else [p])
+    return [p for p in pedacos if p]
+
+
+async def _sintetiza(pedaco, voz, velocidade, arq, ssml):
+    """Um pedido ao Edge: SSML pronto (ssml=True) ou texto puro (ssml=False, o
+    edge-tts embrulha como sempre). Devolve as palavras com início/fim em
+    segundos, relativos ao trecho.
+
+    O edge-tts 7.3.1 (fixo no instala.sh) escapa o texto e embrulha tudo em
+    <speak><voice><prosody>; mandar SSML próprio só funciona passando o
+    documento pronto por cima do mkssml dele. O desvio só vale para o
+    documento <speak> e é desfeito no finally, então o resto do programa
+    (e outros usos do edge-tts) não muda."""
+    import edge_tts
+    import edge_tts.communicate as _com
+
+    original = _com.mkssml
+    if ssml:
+        doc = ssml_de(pedaco, voz, velocidade)
+
+        def _mkssml(tc, texto):
+            if isinstance(texto, str) and texto.lstrip().startswith("<speak"):
+                return texto
+            return original(tc, texto)
+
+        _com.mkssml = _mkssml
+        textos = [doc]
+    else:
+        textos = [escape(pedaco)]
+    try:
+        com = edge_tts.Communicate(pedaco, voz, rate=velocidade, boundary="WordBoundary")
+        com.texts = textos
+        frases = []
+        with open(arq, "wb") as f:
+            async for parte in com.stream():
+                if parte["type"] == "audio":
+                    f.write(parte["data"])
+                elif parte["type"] in ("SentenceBoundary", "WordBoundary"):
+                    ini = parte["offset"] / 1e7
+                    frases.append((ini, ini + parte["duration"] / 1e7, parte["text"]))
+        return frases or [(0.0, duracao(arq), pedaco)]
+    finally:
+        _com.mkssml = original
+
+
+async def _fala_trechos(pedacos, voz, velocidade, arq, ssml):
+    """Sintetiza cada pedaço (um pedido por frase), corta a cauda de silêncio
+    de cada trecho e junta tudo no mp3 final. Devolve as palavras com início/fim
+    em segundos, já no tempo do mp3 final (deslocadas pela duração medida de
+    cada trecho cortado)."""
+    base = arq[:-4] if arq.endswith(".mp3") else arq
+    palavras, partes = [], []
+    relogio = 0.0
+    for i, pedaco in enumerate(pedacos):
+        bruto = f"{base}-trecho{i}.mp3"
+        ditas = await _sintetiza(pedaco, voz, velocidade, bruto, ssml)
+        # corta a cauda de silêncio do pedido: deixa PAUSA_FRASE depois da última palavra
+        fim_voz = ditas[-1][1] if ditas else 0.0
+        corte = f"{base}-trecho{i}-corto.mp3"
+        alvo = min(fim_voz + PAUSA_FRASE, duracao(bruto))
+        roda("ffmpeg", "-y", "-i", bruto, "-t", f"{alvo:.3f}", "-c:a", "libmp3lame", "-b:a", "128k", corte)
+        seg = duracao(corte)
+        for ini, fim, txt in ditas:
+            palavras.append((relogio + ini, relogio + min(fim, seg), txt))
+        partes.append(corte)
+        relogio += seg
+    lista = f"{base}-lista.txt"
+    with open(lista, "w", encoding="utf-8") as f:
+        for p in partes:
+            f.write(f"file '{os.path.abspath(p)}'\n")
+    roda("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c:a", "libmp3lame", "-b:a", "128k", arq)
+    return palavras or [(0.0, duracao(arq), " ".join(pedacos))]
+
+
 async def fala(texto, voz, velocidade, arq):
     """Gera o mp3 e devolve as palavras com início/fim em segundos (para a legenda animada)."""
     texto = sem_colchetes(texto) or "..."
@@ -58,24 +205,20 @@ async def fala(texto, voz, velocidade, arq):
         roda("ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{seg:.2f}", "-q:a", "9", arq)
         passo = seg / max(1, len(ditas))
         return [(i * passo, (i + 0.9) * passo, p) for i, p in enumerate(ditas)]
-    import edge_tts
 
+    pedacos = divide_texto(texto)
     for tentativa in range(3):
         try:
-            frases = []
-            com = edge_tts.Communicate(texto, voz, rate=velocidade, boundary="WordBoundary")
-            with open(arq, "wb") as f:
-                async for parte in com.stream():
-                    if parte["type"] == "audio":
-                        f.write(parte["data"])
-                    elif parte["type"] in ("SentenceBoundary", "WordBoundary"):
-                        ini = parte["offset"] / 1e7
-                        frases.append((ini, ini + parte["duration"] / 1e7, parte["text"]))
-            return frases or [(0.0, duracao(arq), texto)]
+            return await _fala_trechos(pedacos, voz, velocidade, arq, ssml=True)
         except Exception as erro:  # a conexão com o Edge às vezes cai; tenta de novo
             print(f"Tentativa {tentativa + 1} falhou: {erro}", file=sys.stderr)
             await asyncio.sleep(3 * (tentativa + 1))
-    raise SystemExit("Não consegui gerar a voz depois de 3 tentativas.")
+    # o serviço rejeitou o SSML (ou mudou o que aceita): gera com texto puro, como antes, sem perder o vídeo
+    print("SSML rejeitado 3 vezes; gerando com texto puro.", file=sys.stderr)
+    try:
+        return await _fala_trechos(pedacos, voz, velocidade, arq, ssml=False)
+    except Exception as erro:
+        raise SystemExit(f"Não consegui gerar a voz depois de 3 tentativas. ({erro})")
 
 
 def tempo_srt(s):
