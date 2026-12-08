@@ -76,7 +76,7 @@ export const Cena = ({ cena, indice, legenda, children }) => {
         : tipo === 'subir'
           ? `translateY(${(1 - e) * width * 0.25}px)`
           : `scale(${1.25 - 0.25 * e})`;
-  const flash = tipo === 'corte' && indice > 0 ? interpolate(frame, [0, 5], [0.7, 0], { extrapolateRight: 'clamp' }) : 0;
+  // "corte" é corte seco: sem movimento e sem flash (o overlay branco dos 5 primeiros quadros piscava na troca de cena)
   // na cena de texto a legenda repetiria o que já está escrito na tela
   const comLegenda = legenda && !(cena.tipo === 'texto' && igual(cena.texto, cena.narracao));
   return (
@@ -87,7 +87,6 @@ export const Cena = ({ cena, indice, legenda, children }) => {
       </AbsoluteFill>
       {comLegenda ? <Legenda palavras={cena.palavras} estilo={legenda} /> : null}
       {cena.imagem && cena.foto ? <Credito foto={cena.foto} /> : null}
-      {flash ? <AbsoluteFill style={{ background: '#fff', opacity: flash }} /> : null}
     </AbsoluteFill>
   );
 };
