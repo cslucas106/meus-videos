@@ -179,7 +179,18 @@
       "subtitulo": "Os rios voadores da Amazônia",
       "narracao": "Sabe de onde vem a chuva que cai na sua cidade? A resposta está longe daqui.",
       "transicao": "corte",
-      "fotoBusca": "Amazon rainforest aerial"
+      "fotoBusca": "Amazon rainforest aerial",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Amazon_Rainforest_near_Manaus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Amazon_Rainforest_near_Manaus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Amazon_Rainforest_near_Manaus.jpg",
+        "autor": "lubasi",
+        "licenca": "CC BY-SA 2.0",
+        "titulo": "Amazon Rainforest near Manaus",
+        "largura": 800,
+        "altura": 600
+      }
     },
     {
       "tipo": "numero",
@@ -216,7 +227,18 @@
       "narracao": "Parece nuvem. Mas é um rio. Um rio invisível.",
       "transicao": "zoom",
       "somBusca": "rain on leaves",
-      "fotoBusca": "Amazon river clouds aerial"
+      "fotoBusca": "Amazon river clouds aerial",
+      "foto": {
+        "url": "https://pixabay.com/get/g7fddb53b031f2ae2b71b90b9408302ae1645c39c53b39a1afa10d6ca92515fda02ef2d196c4559c31caa907dd7cf91e1d054c0ba632235a2ffb61d583212dff3_1280.jpg",
+        "miniatura": "https://pixabay.com/get/g065ba8d94c2a8b053e95637676674ecbb1ee7bd87f4eb839ef129cfab1bac45a640841a3965172e07b3e493893be3acdfcb96349f848ac6eeb942a6ce75297bf_640.jpg",
+        "pagina": "https://pixabay.com/photos/parrot-bird-plumage-amazon-exotic-9878922/",
+        "autor": "DavidClode",
+        "licenca": "Licença Pixabay",
+        "titulo": "parrot, nature, bird, plumage, amazon, exotic, blue-fronted amazon parrot, amazon parrot, aviary, birdworld, exotic bird",
+        "largura": 4319,
+        "altura": 6479,
+        "fonte": "Pixabay"
+      }
     },
     {
       "tipo": "mapa",
@@ -265,7 +287,18 @@
       "texto": "Chove, a árvore bebe, devolve. E o ciclo recomeça.",
       "narracao": "Chove, a árvore bebe, devolve. E o ciclo recomeça.",
       "transicao": "corte",
-      "fotoBusca": "rain drops leaf"
+      "fotoBusca": "rain drops leaf",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Rain_Drops_on_a_Grape_Leaf_%2814354009146%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Rain_Drops_on_a_Grape_Leaf_%2814354009146%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Rain_Drops_on_a_Grape_Leaf_(14354009146).jpg",
+        "autor": "James Mann from Moncton, New Brunswick, Canada",
+        "licenca": "CC BY 2.0",
+        "titulo": "Rain Drops on a Grape Leaf (14354009146)",
+        "largura": 1110,
+        "altura": 1053
+      }
     },
     {
       "tipo": "barras",
@@ -319,7 +352,18 @@
       "narracao": "Cada área derrubada é um cano a menos nesse rio do céu.",
       "transicao": "subir",
       "somBusca": "crackling fire",
-      "fotoBusca": "Amazon deforestation smoke"
+      "fotoBusca": "Amazon deforestation smoke",
+      "foto": {
+        "url": "https://pixabay.com/get/g6f72fe6d4b7f355e7ca9b5868c079198144074c8db87c647796f8adaefb9f16b39258921ff1bbab94b6cd9b361e8721e837531626c3f49817dbb0b5bc289d7f5_1280.jpg",
+        "miniatura": "https://pixabay.com/get/ga0b32052d4aa2520a419116c335cdbf38b52ce26bbdf22cdf162c79c0eb29d6064d3cf51587c03c30263fc4210634a989515fc2132f6b1c02a0cf7aa2a732569_640.jpg",
+        "pagina": "https://pixabay.com/photos/parrot-bird-plumage-amazon-exotic-9878922/",
+        "autor": "DavidClode",
+        "licenca": "Licença Pixabay",
+        "titulo": "parrot, nature, bird, plumage, amazon, exotic, blue-fronted amazon parrot, amazon parrot, aviary, birdworld, exotic bird",
+        "largura": 4319,
+        "altura": 6479,
+        "fonte": "Pixabay"
+      }
     },
     {
       "tipo": "barras",
