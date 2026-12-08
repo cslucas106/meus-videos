@@ -15,5 +15,4 @@ Vídeo feito pelo modo Vídeo do PocketCode AI. O pedido completo está em `pedi
 
 ## Versões publicadas
 
-- [video-o-que-existe-11-mil-metros-abaixo-do-mar-20261208-0224-41](https://github.com/cslucas106/meus-videos/releases/tag/video-o-que-existe-11-mil-metros-abaixo-do-mar-20261208-0224-41) · 08/12/2026 02:27 · voz Antonio
 - [video-o-que-existe-11-mil-metros-abaixo-do-mar-20261208-0224-42](https://github.com/cslucas106/meus-videos/releases/tag/video-o-que-existe-11-mil-metros-abaixo-do-mar-20261208-0224-42) · 08/12/2026 02:36 · voz Antonio
