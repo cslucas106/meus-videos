@@ -1,0 +1,160 @@
+{
+  "versao": 1,
+  "titulo": "Por que o Pichu é o melhor Pokémon",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": null,
+  "velocidade": "+0%",
+  "musica": "animada",
+  "musicaVolume": 60,
+  "legenda": "simples",
+  "livre": true,
+  "avisoIA": false,
+  "semConferencia": true,
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "pop",
+  "efeitos": "completo",
+  "dados": [
+    {
+      "id": "altura",
+      "rotulo": "Altura",
+      "valor": 0.3,
+      "unidade": "m"
+    },
+    {
+      "id": "peso",
+      "rotulo": "Peso",
+      "valor": 2,
+      "unidade": "kg"
+    },
+    {
+      "id": "fofura",
+      "rotulo": "Nível de fofura",
+      "valor": 100,
+      "unidade": "%"
+    },
+    {
+      "id": "pikachu",
+      "rotulo": "Pikachu",
+      "valor": 4,
+      "unidade": "kg"
+    },
+    {
+      "id": "pichu",
+      "rotulo": "Pichu",
+      "valor": 2,
+      "unidade": "kg"
+    },
+    {
+      "id": "ano2000",
+      "rotulo": "Ano de lançamento",
+      "valor": 2000,
+      "unidade": "ano"
+    }
+  ],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "O melhor Pokémon",
+      "subtitulo": "Você subestima demais esse ratinho",
+      "narracao": "Aposto que você acha o Pichu fraco demais.",
+      "imagem": "foto-1.jpg"
+    },
+    {
+      "tipo": "numero",
+      "dado": "peso",
+      "titulo": "Puro peso em fofura",
+      "narracao": "Ele pesa apenas dois quilos e cabe na palma da sua mão.",
+      "transicao": "zoom",
+      "imagem": "foto-2.jpg"
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Pichu vs Pikachu",
+      "dados": [
+        "pichu",
+        "pikachu"
+      ],
+      "narracao": "Ele é metade do peso do Pikachu e dez vezes mais caótico.",
+      "transicao": "corte",
+      "imagem": "foto-3.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Motivos para amar o Pichu",
+      "itens": [
+        "Toca eletricidade nos próprios amigos",
+        "Chora se estiver sozinho",
+        "Estreou na segunda geração"
+      ],
+      "narracao": "Ele chora se estiver sozinho e ainda não sabe controlar os raios.",
+      "transicao": "deslizar",
+      "imagem": "foto-4.jpg"
+    },
+    {
+      "tipo": "icones",
+      "dado": "fofura",
+      "titulo": "Fofura extrema",
+      "narracao": "O nível de carisma desse pequeno elétrico simplesmente quebra a escala.",
+      "transicao": "zoom",
+      "imagem": "foto-5.jpg"
+    },
+    {
+      "tipo": "numero",
+      "dado": "altura",
+      "titulo": "Mini tamanho",
+      "narracao": "Com trinta centímetros de altura, ele é o menor lutador que você respeita.",
+      "transicao": "corte",
+      "imagem": "foto-6.jpg"
+    },
+    {
+      "tipo": "linhaTempo",
+      "titulo": "A jornada do ícone",
+      "eventos": [
+        {
+          "dado": "ano2000",
+          "texto": "Apareceu nos jogos da segunda geração"
+        },
+        {
+          "dado": "ano2000",
+          "texto": "Virou estrela de cinema e dos games"
+        }
+      ],
+      "narracao": "Na virada do milênio, ele conquistou o mundo dos games.",
+      "transicao": "deslizar",
+      "imagem": "foto-7.jpg"
+    },
+    {
+      "tipo": "animacao",
+      "titulo": "Carregando raio...",
+      "dados": [
+        "fofura"
+      ],
+      "codigo": "const k = mola(4, 15); const r = entre(50, 180, 0, 1) * k; return h('svg', {viewBox:'0 0 1000 1000', width:L, height:A}, h('circle', {cx:500, cy:500, r:r, fill:cor.destaque}), h('text', {x:500, y:525, fill:cor.texto, fontSize:80, textAnchor:'middle'}, texto('fofura')));",
+      "narracao": "Tentar segurar toda essa energia causa pequenos choques divertidos.",
+      "transicao": "zoom",
+      "imagem": "foto-8.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Vantagens secretas",
+      "itens": [
+        "Cabe em qualquer bolso",
+        "Super efetivo no coração",
+        "Evolui com amizade"
+      ],
+      "narracao": "Ele evolui na base da amizade e derrete qualquer treinador.",
+      "transicao": "corte",
+      "imagem": "foto-9.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Qual seu Pokémon bebê favorito? Comenta aqui embaixo!",
+      "narracao": "Qual seu Pokémon bebê favorito? Comenta aqui embaixo!",
+      "imagem": "foto-10.jpg"
+    }
+  ],
+  "sonsVolume": 50
+}
