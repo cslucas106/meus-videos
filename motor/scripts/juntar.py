@@ -1,4 +1,4 @@
-"""Junta imagem e som: cria a trilha e os efeitos (se o pedido pedir), abaixa a música quando a voz fala, põe os sons de
+"""Junta imagem e som: cria a trilha e os efeitos (se o pedido pedir), abaixa a música e os efeitos quando a voz fala, põe os sons de
 ambiente das cenas (Freesound, out/sons/som-N.mp3) e grava o video.mp4.
 
 Uso: python scripts/juntar.py out
@@ -26,6 +26,9 @@ def duracao(arq):
 
 
 VOLUME_PADRAO = 50  # % do volume da trilha (musicaVolume no pedido)
+VOLUME_EFEITOS = 0.18  # ganho base dos efeitos sonoros (antes 0.30, alto demais perto da voz do Fish)
+# o mesmo abaixamento da música: a voz fala, o som abaixa; na pausa, volta
+SIDECHAIN_VOZ = "sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400"
 
 
 def ganho_trilha(volume):
@@ -75,20 +78,24 @@ def filtro_ambiente(k, inicio, dur, i, ganho):
 
 def filtro_mistura(com_musica, com_efeitos, ganho=None, ambientes=(), ganho_amb=None):
     """Monta o filtro do ffmpeg. Entradas: 0 = voz, depois a trilha (se houver) e os efeitos (se houver).
-    A música fica no volume escolhido e abaixa um pouco quando a voz fala (sidechain); os efeitos ficam por cima, baixinhos; a voz manda."""
+    A música e os efeitos ficam no volume escolhido e abaixam quando a voz fala (sidechain); a voz manda.
+    A voz é dividida em 3: v1 é o lado da música, v2 vai para a mistura e v3 é o lado dos efeitos."""
     ganho = ganho_trilha(VOLUME_PADRAO) if ganho is None else ganho
-    partes, mistura, k = ["[0:a]aresample=44100,asplit=2[v1][v2]"], ["[v2]"], 1
+    partes, mistura, k = ["[0:a]aresample=44100,asplit=3[v1][v2][v3]"], ["[v2]"], 1
     if com_musica:
         partes.append(f"[{k}:a]aresample=44100,volume={ganho}[m]")
-        partes.append("[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[md]")
+        partes.append(f"[m][v1]{SIDECHAIN_VOZ}[md]")
         mistura.append("[md]")
         k += 1
     else:
         partes.append("[v1]anullsink")
     if com_efeitos:
-        partes.append(f"[{k}:a]aresample=44100,volume=0.30[fx]")
+        partes.append(f"[{k}:a]aresample=44100,volume={VOLUME_EFEITOS}[fx0]")
+        partes.append(f"[fx0][v3]{SIDECHAIN_VOZ}[fx]")
         mistura.append("[fx]")
         k += 1
+    else:
+        partes.append("[v3]anullsink")
     for i, (_arq, inicio, dur) in enumerate(ambientes):
         partes.append(filtro_ambiente(k, inicio, dur, i, ganho_ambiente(VOLUME_PADRAO) if ganho_amb is None else ganho_amb))
         mistura.append(f"[amb{i}]")
