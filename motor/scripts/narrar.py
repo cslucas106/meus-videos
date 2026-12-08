@@ -300,9 +300,30 @@ def tempos_validos(palavras, duracao_medida, tolerancia=TOLERANCIA_TEMPOS):
     return abs(palavras[-1][1] - duracao_medida) <= tolerancia
 
 
+def detalhe_erro_proxy(e):
+    """Lê o corpo de um HTTPError do proxy e devolve ': <mensagem>' com o
+    campo error do JSON, ou '' quando não há corpo/mensagem. O proxy devolve
+    502 com {error: ...} dizendo o que o Fish respondeu; sem o detalhe, o
+    vídeo só registra o código. Nunca inclui cabeçalhos nem segredos."""
+    try:
+        corpo = e.read()
+    except Exception:
+        return ''
+    if not corpo:
+        return ''
+    try:
+        dados = json.loads(corpo.decode('utf-8'))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return ''
+    msg = dados.get('error') if isinstance(dados, dict) else None
+    return f": {msg}" if msg else ''
+
+
 def chama_proxy_fish(texto, ref, speed):
     """POST /api/tts -> (audio_bytes, segments, duration_s). ErroFish em
     qualquer falha: HTTP 4xx/5xx, timeout, JSON inválido ou resposta sem áudio.
+    No HTTPError, a mensagem carrega o campo error do proxy (o que o Fish
+    respondeu), para o log dizer o motivo e não só o código.
     O token vai no cabeçalho X-Video-Token (variável de ambiente
     TTS_CALLER_KEY) e nunca aparece em log nem em mensagem de erro; sem token,
     o proxy responde 401 e quem chama cai no Edge. O pedido leva User-Agent de
@@ -325,7 +346,7 @@ def chama_proxy_fish(texto, ref, speed):
         with urllib.request.urlopen(req, timeout=TTS_TIMEOUT_SEG) as resp:
             dados = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
-        raise ErroFish(f"proxy respondeu HTTP {e.code}") from e
+        raise ErroFish(f"proxy respondeu HTTP {e.code}{detalhe_erro_proxy(e)}") from e
     except (urllib.error.URLError, TimeoutError, UnicodeDecodeError, json.JSONDecodeError) as e:
         raise ErroFish(f"não consegui falar com o proxy: {e}") from e
     if not dados.get("ok") or not dados.get("audio_base64"):
