@@ -1,0 +1,342 @@
+{
+  "versao": 1,
+  "titulo": "Os rios que voam sobre o Brasil",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": null,
+  "velocidade": "+0%",
+  "musica": "animada",
+  "musicaVolume": 50,
+  "legenda": "animada",
+  "livre": true,
+  "avisoIA": false,
+  "semConferencia": true,
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "natureza",
+  "efeitos": "completo",
+  "dados": [
+    {
+      "id": "riodia",
+      "rotulo": "Litros de água que a Amazônia lança no ar por dia",
+      "valor": 20,
+      "unidade": "trilhões de litros"
+    },
+    {
+      "id": "arvore",
+      "rotulo": "Litros que uma árvore grande solta por dia",
+      "valor": 300,
+      "unidade": "litros"
+    },
+    {
+      "id": "pessoa",
+      "rotulo": "Litros de água que uma pessoa bebe por dia",
+      "valor": 2,
+      "unidade": "litros"
+    },
+    {
+      "id": "distancia",
+      "rotulo": "Quilômetros que o vapor percorre até o Sudeste",
+      "valor": 3000,
+      "unidade": "km"
+    },
+    {
+      "id": "oceano",
+      "rotulo": "Fatia da água doce que chega aos oceanos e vem da Amazônia",
+      "valor": 20,
+      "unidade": "%"
+    },
+    {
+      "id": "recicla",
+      "rotulo": "Vezes que a floresta recicla a mesma água",
+      "valor": 6,
+      "unidade": "vezes"
+    },
+    {
+      "id": "rioamazonasdia",
+      "rotulo": "Litros que o rio Amazonas despeja no mar por dia",
+      "valor": 18,
+      "unidade": "trilhões de litros"
+    },
+    {
+      "id": "especies",
+      "rotulo": "Fatia das espécies conhecidas do mundo que vive na Amazônia",
+      "valor": 10,
+      "unidade": "%"
+    },
+    {
+      "id": "brasilkm",
+      "rotulo": "Território do Brasil",
+      "valor": 8.5,
+      "unidade": "milhões de km²"
+    },
+    {
+      "id": "amazoniakm",
+      "rotulo": "Área de floresta amazônica no Brasil",
+      "valor": 5,
+      "unidade": "milhões de km²"
+    },
+    {
+      "id": "ufAM",
+      "rotulo": "Amazonas",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "AM"
+    },
+    {
+      "id": "ufPA",
+      "rotulo": "Pará",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "PA"
+    },
+    {
+      "id": "ufRO",
+      "rotulo": "Rondônia",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "RO"
+    },
+    {
+      "id": "ufMT",
+      "rotulo": "Mato Grosso",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "MT"
+    },
+    {
+      "id": "ufMS",
+      "rotulo": "Mato Grosso do Sul",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "MS"
+    },
+    {
+      "id": "ufGO",
+      "rotulo": "Goiás",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "GO"
+    },
+    {
+      "id": "ufMG",
+      "rotulo": "Minas Gerais",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "MG"
+    },
+    {
+      "id": "ufSP",
+      "rotulo": "São Paulo",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "SP"
+    },
+    {
+      "id": "ufRJ",
+      "rotulo": "Rio de Janeiro",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "RJ"
+    },
+    {
+      "id": "ufPR",
+      "rotulo": "Paraná",
+      "valor": 1,
+      "unidade": "uf",
+      "uf": "PR"
+    },
+    {
+      "id": "a1988",
+      "rotulo": "1988",
+      "valor": 1988,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2004",
+      "rotulo": "2004",
+      "valor": 2004,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2012",
+      "rotulo": "2012",
+      "valor": 2012,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2019",
+      "rotulo": "2019",
+      "valor": 2019,
+      "unidade": "ano"
+    }
+  ],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "Como uma floresta faz chover a milhares de quilômetros?",
+      "subtitulo": "Os rios voadores da Amazônia",
+      "narracao": "Sabe de onde vem a chuva que cai na sua cidade? A resposta está longe daqui.",
+      "transicao": "corte",
+      "fotoBusca": "Amazon rainforest aerial"
+    },
+    {
+      "tipo": "numero",
+      "dado": "riodia",
+      "titulo": "Água no ar, por dia",
+      "narracao": "A Amazônia joga 20 trilhões de litros de água no ar. Por dia.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Água por dia",
+      "dados": [
+        "arvore",
+        "pessoa"
+      ],
+      "narracao": "Uma única árvore grande libera 300 litros por dia. Você bebe cerca de 2.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Como nasce um rio voador",
+      "itens": [
+        "A árvore puxa água do solo",
+        "O vapor sobe pelas folhas",
+        "O vento monta um corredor de umidade"
+      ],
+      "narracao": "A árvore puxa água do solo, solta vapor, e o vento monta o corredor.",
+      "transicao": "corte",
+      "somBusca": "amazon rainforest"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Parece nuvem. Mas é um rio — invisível.",
+      "narracao": "Parece nuvem. Mas é um rio. Um rio invisível.",
+      "transicao": "zoom",
+      "somBusca": "rain on leaves",
+      "fotoBusca": "Amazon river clouds aerial"
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "Por onde o rio voador passa",
+      "dados": [
+        "ufAM",
+        "ufPA",
+        "ufRO",
+        "ufMT",
+        "ufMS",
+        "ufGO",
+        "ufMG",
+        "ufSP",
+        "ufRJ",
+        "ufPR"
+      ],
+      "narracao": "Esse corredor atravessa o Centro-Oeste e desemboca no Sudeste.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "animacao",
+      "titulo": "A viagem do vapor",
+      "dados": [
+        "distancia"
+      ],
+      "narracao": "O vapor viaja mais de 3 mil quilômetros antes de virar chuva.",
+      "transicao": "corte",
+      "codigo": "const k = mola(0, 16); const sai = entre(1, 0, 0.9, 1); const t = entre(0, 1, 0.15, 0.8); const zoom = 1 + 0.05 * p; const resp = 1 + 0.02 * onda(0.5); const cx = (u) => 140 + 720 * u; const cy = (u) => 600 - 200 * Math.sin(u * 3.14159); return h(\"svg\", {viewBox:\"0 0 1000 1000\", width:L, height:A}, h(\"defs\", {}, h(\"linearGradient\", {id:\"ceu\", x1:0, y1:0, x2:0.4, y2:1}, h(\"stop\", {offset:0, stopColor:cor.fundo}), h(\"stop\", {offset:1, stopColor:cor.cartao})), h(\"radialGradient\", {id:\"vin\", cx:0.5, cy:0.5, r:0.75}, h(\"stop\", {offset:0.6, stopColor:cor.fundo, stopOpacity:0}), h(\"stop\", {offset:1, stopColor:cor.fundo, stopOpacity:0.75}))), h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#ceu)\"}), h(\"g\", {opacity:sai, transform:`translate(500 500) scale(${zoom * resp}) translate(-500 -500)`}, h(\"path\", {d:\"M140 600 Q 500 200 860 600\", fill:\"none\", stroke:cor.suave, strokeWidth:12, strokeLinecap:\"round\", opacity:0.45 * k}), faixa(7).map(i => { const u = Math.max(0, t - i * 0.055); return h(\"circle\", {cx:cx(u), cy:cy(u), r:(16 - i * 1.6) * k, fill: i === 0 ? cor.destaque : cor.brilho, opacity:(1 - i * 0.11) * k}); }), h(\"g\", {opacity:k, transform:`translate(0 ${(1-k)*40})`}, h(\"text\", {x:500, y:850, fill:cor.texto, fontSize:150, textAnchor:\"middle\", fontWeight:\"bold\"}, conta(\"distancia\", t)), h(\"text\", {x:500, y:930, fill:cor.suave, fontSize:60, textAnchor:\"middle\"}, \"km percorridos\"))), h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#vin)\"}));"
+    },
+    {
+      "tipo": "icones",
+      "dado": "oceano",
+      "titulo": "Água doce que chega ao mar",
+      "narracao": "Cerca de 20 por cento da água doce que chega ao mar vem daqui.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "numero",
+      "dado": "recicla",
+      "titulo": "Água reciclada pela floresta",
+      "narracao": "A floresta recicla a mesma água até 6 vezes antes de soltar.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Chove, a árvore bebe, devolve. E o ciclo recomeça.",
+      "narracao": "Chove, a árvore bebe, devolve. E o ciclo recomeça.",
+      "transicao": "corte",
+      "fotoBusca": "rain drops leaf"
+    },
+    {
+      "tipo": "barras",
+      "titulo": "Água por dia",
+      "dados": [
+        "rioamazonasdia",
+        "riodia"
+      ],
+      "narracao": "Os rios voadores carregam mais água por dia que o próprio rio Amazonas.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "numero",
+      "dado": "especies",
+      "titulo": "Espécies do planeta",
+      "narracao": "Uma em cada dez espécies conhecidas do planeta vive na Amazônia.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "linhaTempo",
+      "titulo": "A conta do desmatamento",
+      "eventos": [
+        {
+          "dado": "a1988",
+          "texto": "O Brasil começa a medir o desmate por satélite"
+        },
+        {
+          "dado": "a2004",
+          "texto": "Recorde de floresta derrubada na série histórica"
+        },
+        {
+          "dado": "a2012",
+          "texto": "O menor desmatamento já registrado"
+        },
+        {
+          "dado": "a2019",
+          "texto": "Fogo e derrubada voltam a subir"
+        }
+      ],
+      "narracao": "Desde 1988, satélites mostram a floresta encolhendo — e às vezes respirando.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que corta o rio voador",
+      "itens": [
+        "Desmatamento",
+        "Fogo no pasto",
+        "Estradas e garimpo"
+      ],
+      "narracao": "Cada área derrubada é um cano a menos nesse rio do céu.",
+      "transicao": "subir",
+      "somBusca": "crackling fire",
+      "fotoBusca": "Amazon deforestation smoke"
+    },
+    {
+      "tipo": "barras",
+      "titulo": "Quanto do Brasil é floresta",
+      "dados": [
+        "brasilkm",
+        "amazoniakm"
+      ],
+      "narracao": "A floresta ocupa uns 5 milhões de quilômetros quadrados. Mais da metade do Brasil.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Proteger a Amazônia é proteger a chuva da sua cidade. Qual fato te surpreendeu mais?",
+      "narracao": "Proteger a Amazônia é proteger a chuva da sua cidade. Qual fato te surpreendeu mais?",
+      "transicao": "subir"
+    }
+  ],
+  "sonsVolume": 50
+}
