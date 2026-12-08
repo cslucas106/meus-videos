@@ -17,4 +17,3 @@ Vídeo feito pelo modo Vídeo do PocketCode AI. O pedido completo está em `pedi
 
 - [video-11-mil-metros-abaixo-do-mar-20261208-0152-37](https://github.com/cslucas106/meus-videos/releases/tag/video-11-mil-metros-abaixo-do-mar-20261208-0152-37) · 08/12/2026 01:55 · voz Antonio
 - [video-11-mil-metros-abaixo-do-mar-20261208-0152-38](https://github.com/cslucas106/meus-videos/releases/tag/video-11-mil-metros-abaixo-do-mar-20261208-0152-38) · 08/12/2026 02:01 · voz Antonio
-- [video-11-mil-metros-abaixo-do-mar-20261208-0152-39](https://github.com/cslucas106/meus-videos/releases/tag/video-11-mil-metros-abaixo-do-mar-20261208-0152-39) · 08/12/2026 02:06 · voz Antonio
