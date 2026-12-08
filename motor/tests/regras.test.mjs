@@ -250,3 +250,35 @@ test('sons de ambiente: Freesound CC0 ou CC BY, até 3 por vídeo, arquivo som-N
   ruim.cenas[0] = { ...ruim.cenas[0], somArquivo: '../x.mp3' };
   assert.ok(validaPedido(ruim).erros.some(m => /arquivo de som/.test(m)));
 });
+
+test('trocar só a narração: pedido de troca válido passa; sem duracoes, tamanho errado, duração inválida, sem origem ou sem fontesSeg é barrado', () => {
+  const base = JSON.parse(readFileSync(new URL('../../videos/exemplo/pedido.json', import.meta.url), 'utf8'));
+  const troca = extra => ({
+    ...base,
+    tipo: 'trocar-narracao',
+    origem: 'video-fortaleza-em-numeros-12',
+    duracoes: base.cenas.map(() => 5),
+    fontesSeg: 5,
+    ...extra
+  });
+  const ok = x => assert.deepEqual(validaPedido(troca(x)).erros, [], JSON.stringify(x));
+  const mal = (x, re) => assert.ok(validaPedido(troca(x)).erros.some(m => re.test(m)), JSON.stringify(x));
+  ok({}); // o exemplo com 9 cenas, 9 durações, origem e fontesSeg passa
+  ok({ duracoes: base.cenas.map(() => 2), fontesSeg: 0 }); // sem tela final
+  ok({ duracoes: base.cenas.map(() => 180), fontesSeg: 60 }); // nos limites
+  mal({ duracoes: undefined }, /duracoes precisa ter uma duração por cena/);
+  mal({ duracoes: base.cenas.map(() => 5).slice(0, 8) }, /duracoes precisa ter uma duração por cena/);
+  mal({ duracoes: [...base.cenas.map(() => 5), 5] }, /duracoes precisa ter uma duração por cena/);
+  mal({ duracoes: base.cenas.map((_, i) => (i === 0 ? 1.5 : 5)) }, /duração da cena 1 inválida/);
+  mal({ duracoes: base.cenas.map((_, i) => (i === 8 ? 181 : 5)) }, /duração da cena 9 inválida/);
+  mal({ duracoes: base.cenas.map((_, i) => (i === 2 ? '5' : 5)) }, /duração da cena 3 inválida/);
+  mal({ origem: undefined }, /falta a origem/);
+  mal({ origem: 'video-fortaleza-em-numeros' }, /falta a origem/); // sem o número do Release
+  mal({ origem: 'fortaleza-12' }, /falta a origem/);
+  mal({ fontesSeg: undefined }, /fontesSeg precisa ser um número de 0 a 60 segundos/);
+  mal({ fontesSeg: -1 }, /fontesSeg precisa ser um número de 0 a 60 segundos/);
+  mal({ fontesSeg: 61 }, /fontesSeg precisa ser um número de 0 a 60 segundos/);
+  // pedido normal, sem tipo: a regra só dispara com tipo "trocar-narracao"
+  assert.deepEqual(validaPedido(base).erros, []);
+});
+

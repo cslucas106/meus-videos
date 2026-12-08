@@ -323,3 +323,66 @@ print(json.dumps({"p1": p1, "u1": u1, "travado": narrar.fish_travado(), "p2": p2
   assert.deepEqual(r.p2, [[0.0, 0.5, 'Oi.']]);
   assert.equal(r.u2, 'edge');
 });
+
+test('fator_ajuste: cabe -> None; acelerar dentro do limite -> o tempo do atempo; 30% mais lenta -> ValueError', () => {
+  assert.equal(py(`narrar.fator_ajuste(3.0, 5.0)`), null); // voz mais rápida: só preencher com silêncio
+  assert.equal(py(`narrar.fator_ajuste(5.0, 5.0)`), null); // igual: cabe exato
+  assert.equal(py(`narrar.fator_ajuste(5.5, 5.0)`), 1.1);
+  assert.equal(py(`narrar.fator_ajuste(6.25, 5.0)`), 1.25); // no limite: 25% mais lenta ainda vale
+  const r = pyProg(`
+import sys, json
+sys.path.insert(0, 'scripts')
+import narrar
+try:
+    narrar.fator_ajuste(6.5, 5.0)
+    print(json.dumps({"erro": None}))
+except ValueError as e:
+    print(json.dumps({"erro": str(e)}))
+`);
+  assert.match(r.erro, /6\.5 s.*5\.0 s/);
+  assert.match(r.erro, /30% mais lenta/);
+});
+
+test('escala_palavras: tempos multiplicados pelo fator, texto intacto', () => {
+  assert.deepEqual(
+    py(`narrar.escala_palavras([(0.0, 0.5, 'Oi'), (0.6, 1.0, 'tudo?')], 0.5)`),
+    [
+      [0.0, 0.25, 'Oi'],
+      [0.3, 0.5, 'tudo?']
+    ]
+  );
+  assert.deepEqual(py(`narrar.escala_palavras([], 0.8)`), []);
+  assert.deepEqual(py(`narrar.escala_palavras([(1.0, 2.0, 'x')], 1.0)`), [[1.0, 2.0, 'x']]);
+});
+
+test('principal_troca: duracoes com tamanho errado, duração inválida ou fontesSeg inválido -> SystemExit claro (sem ffmpeg nem rede)', () => {
+  const r = pyProg(`
+import sys, json, asyncio, tempfile
+sys.path.insert(0, 'scripts')
+import narrar
+
+base = {"titulo": "T", "tipo": "trocar-narracao", "origem": "video-x-1",
+        "cenas": [{"narracao": "Oi."}, {"narracao": "Tudo?"}],
+        "dados": [], "fontesSeg": 5, "duracoes": [2.0, 2.0]}
+def tenta(pedido):
+    try:
+        asyncio.run(narrar.principal_troca(pedido, tempfile.mkdtemp()))
+        return None
+    except SystemExit as e:
+        return str(e)
+saida = {
+  "tamanho": tenta({**base, "duracoes": [2.0]}),
+  "curta": tenta({**base, "duracoes": [2.0, 1.5]}),
+  "longa": tenta({**base, "duracoes": [2.0, 181]}),
+  "sem_fontes": tenta({k: v for k, v in base.items() if k != "fontesSeg"}),
+  "fontes_negativa": tenta({**base, "fontesSeg": -1}),
+}
+print(json.dumps(saida))
+`);
+  assert.match(r.tamanho, /duracoes precisa ter uma duração por cena/);
+  assert.match(r.curta, /duração da cena 2 é inválida/);
+  assert.match(r.longa, /duração da cena 2 é inválida/);
+  assert.match(r.sem_fontes, /fontesSeg precisa ser um número/);
+  assert.match(r.fontes_negativa, /fontesSeg precisa ser um número/);
+});
+
