@@ -174,6 +174,7 @@ vistos = {}
 def falso_urlopen(req, timeout=None):
     vistos['url'] = req.full_url
     vistos['token'] = req.get_header('X-video-token')
+    vistos['ua'] = req.get_header('User-agent')
     vistos['corpo'] = json.loads(req.data.decode())
     return Resp(payload)
 narrar.urllib.request.urlopen = falso_urlopen
@@ -182,7 +183,7 @@ os.environ['TTS_CALLER_KEY'] = 'token-de-teste'
 tmp = tempfile.mktemp(suffix='.mp3')
 palavras = narrar._sintetiza_fish('No Censo 2022.', '0ba1afd27db44eb2b4cb27fd331b93aa', '+10%', tmp)
 print(json.dumps({"palavras": palavras, "url": vistos['url'], "token": vistos['token'],
-                  "corpo": vistos['corpo'], "bytes": os.path.getsize(tmp)}))
+                  "ua": vistos['ua'], "corpo": vistos['corpo'], "bytes": os.path.getsize(tmp)}))
 `);
   assert.deepEqual(r.palavras, [
     [0.0, 0.08, 'No'],
@@ -191,6 +192,10 @@ print(json.dumps({"palavras": palavras, "url": vistos['url'], "token": vistos['t
   ]);
   assert.equal(r.url, 'https://pocket-code-ai.pages.dev/api/tts');
   assert.equal(r.token, 'token-de-teste');
+  // O Cloudflare barra o UA padrão do urllib com 403 (error 1010): o pedido
+  // tem de levar User-Agent de navegador para chegar à Function.
+  assert.ok(r.ua.startsWith('Mozilla/5.0'), 'User-Agent tem de ser de navegador');
+  assert.ok(!r.ua.startsWith('Python-urllib'), 'User-Agent não pode ser o padrão do urllib');
   assert.equal(r.corpo.text, 'No Censo 2022.');
   assert.equal(r.corpo.reference_id, '0ba1afd27db44eb2b4cb27fd331b93aa');
   assert.equal(r.corpo.speed, 1.1);
