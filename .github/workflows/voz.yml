@@ -1,5 +1,6 @@
 # Só a narração: audios/<nome>/pedido.json com "tipo": "voz" vira narracao.mp3 + legendas.srt num Release.
-# Quem dispara é o modo Mídia do PocketCode AI. Não usa chave secreta.
+# Quem dispara é o modo Mídia do PocketCode AI. A voz do Fish usa o secret
+# TTS_CALLER_KEY (só o token estreito); sem ele, cai no Edge sozinho.
 name: Gerar narração
 
 on:
@@ -42,6 +43,11 @@ jobs:
         run: bash scripts/instala.sh edge-tts==7.3.1
 
       - name: Gera a narração
+        # Voz do Fish via proxy /api/tts: o token estreito vem do secret do repo;
+        # sem ele, o narrar.py cai no Edge sozinho.
+        env:
+          TTS_CALLER_KEY: ${{ secrets.TTS_CALLER_KEY }}
+          TTS_PROXY_URL: https://pocket-code-ai.pages.dev/api/tts
         run: |
           ARQ="../audios/$PEDIDO/pedido.json"
           # app antigo (antes da 1.7.0) ainda grava em pedidos/<nome>.json
