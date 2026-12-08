@@ -203,9 +203,9 @@ print(json.dumps({"palavras": palavras, "url": vistos['url'], "token": vistos['t
   assert.equal(r.bytes, 400);
 });
 
-test('_sintetiza_fish: proxy com erro ou tempos que não batem viram ErroFish (sem vazar o token)', () => {
+test('_sintetiza_fish: proxy com erro ou tempos que não batem viram ErroFish (sem vazar o token; o erro do proxy vem com o detalhe)', () => {
   const r = pyProg(`
-import sys, json, os, tempfile
+import sys, json, os, tempfile, io
 sys.path.insert(0, 'scripts')
 import narrar, urllib.error
 
@@ -220,6 +220,29 @@ try:
 except narrar.ErroFish as e:
     saida['http'] = str(e)
 saida['http_tem_token'] = 'token-de-teste' in (saida['http'] or '')
+
+# O proxy devolve 502 com {error: ...} dizendo o que o Fish respondeu: o
+# detalhe tem de ir para a mensagem, para o log dizer o motivo e não só o código.
+def erro_detalhe_urlopen(req, timeout=None):
+    corpo = json.dumps({"error": "O Fish recusou a chave (401: confira o FISH_KEY)"}).encode()
+    raise urllib.error.HTTPError(req.full_url, 502, 'Bad Gateway', {}, io.BytesIO(corpo))
+narrar.urllib.request.urlopen = erro_detalhe_urlopen
+try:
+    narrar.chama_proxy_fish('Oi', None, 1.0)
+    saida['http_detalhe'] = None
+except narrar.ErroFish as e:
+    saida['http_detalhe'] = str(e)
+saida['http_detalhe_tem_token'] = 'token-de-teste' in (saida['http_detalhe'] or '')
+
+# Corpo sem JSON: sem detalhe, a mensagem fica no formato antigo.
+def erro_texto_urlopen(req, timeout=None):
+    raise urllib.error.HTTPError(req.full_url, 502, 'Bad Gateway', {}, io.BytesIO(b'nao-json'))
+narrar.urllib.request.urlopen = erro_texto_urlopen
+try:
+    narrar.chama_proxy_fish('Oi', None, 1.0)
+    saida['http_texto'] = None
+except narrar.ErroFish as e:
+    saida['http_texto'] = str(e)
 
 class Resp:
     def __init__(self, payload): self.payload = payload
@@ -240,6 +263,9 @@ print(json.dumps(saida))
 `);
   assert.equal(r.http, 'proxy respondeu HTTP 502');
   assert.equal(r.http_tem_token, false);
+  assert.equal(r.http_detalhe, 'proxy respondeu HTTP 502: O Fish recusou a chave (401: confira o FISH_KEY)');
+  assert.equal(r.http_detalhe_tem_token, false);
+  assert.equal(r.http_texto, 'proxy respondeu HTTP 502');
   assert.equal(r.tempos, 'tempos do Fish não batem com a duração do áudio');
 });
 
