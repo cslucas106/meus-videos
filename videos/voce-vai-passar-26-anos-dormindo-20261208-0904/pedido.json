@@ -1,0 +1,361 @@
+{
+  "versao": 1,
+  "titulo": "Você vai passar 26 anos dormindo",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": null,
+  "velocidade": "+0%",
+  "musica": "animada",
+  "musicaVolume": 50,
+  "legenda": "animada",
+  "livre": true,
+  "avisoIA": false,
+  "semConferencia": true,
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "escuro",
+  "efeitos": "completo",
+  "dados": [
+    {
+      "id": "noitesDormindo",
+      "rotulo": "Noites dormindo em uma vida de 80 anos",
+      "valor": 9490,
+      "unidade": "noites"
+    },
+    {
+      "id": "tercoVida",
+      "rotulo": "Fatia da vida passada dormindo",
+      "valor": 33,
+      "unidade": "%"
+    },
+    {
+      "id": "ciclo",
+      "rotulo": "Duração de um ciclo de sono",
+      "valor": 90,
+      "unidade": "min"
+    },
+    {
+      "id": "ciclos",
+      "rotulo": "Ciclos por noite",
+      "valor": 5,
+      "unidade": "ciclos"
+    },
+    {
+      "id": "sonhos",
+      "rotulo": "Sonhos por noite",
+      "valor": 5,
+      "unidade": "sonhos"
+    },
+    {
+      "id": "sonoMinimo",
+      "rotulo": "Mínimo recomendado para adultos",
+      "valor": 7,
+      "unidade": "horas"
+    },
+    {
+      "id": "bebe",
+      "rotulo": "Bebê",
+      "valor": 16,
+      "unidade": "horas"
+    },
+    {
+      "id": "crianca",
+      "rotulo": "Criança",
+      "valor": 10,
+      "unidade": "horas"
+    },
+    {
+      "id": "adolescente",
+      "rotulo": "Adolescente",
+      "valor": 9,
+      "unidade": "horas"
+    },
+    {
+      "id": "adulto",
+      "rotulo": "Adulto",
+      "valor": 8,
+      "unidade": "horas"
+    },
+    {
+      "id": "idoso",
+      "rotulo": "Idoso",
+      "valor": 7,
+      "unidade": "horas"
+    },
+    {
+      "id": "sonoSemana",
+      "rotulo": "Horas dormindo por semana",
+      "valor": 56,
+      "unidade": "horas"
+    },
+    {
+      "id": "acordadoSemana",
+      "rotulo": "Horas acordado por semana",
+      "valor": 112,
+      "unidade": "horas"
+    },
+    {
+      "id": "a1929",
+      "rotulo": "Eletroencefalograma",
+      "valor": 1929,
+      "unidade": "ano"
+    },
+    {
+      "id": "a1953",
+      "rotulo": "Descoberta do sono REM",
+      "valor": 1953,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2017",
+      "rotulo": "Nobel do relógio biológico",
+      "valor": 2017,
+      "unidade": "ano"
+    },
+    {
+      "id": "morcego",
+      "rotulo": "Morcego",
+      "valor": 20,
+      "unidade": "horas"
+    },
+    {
+      "id": "gato",
+      "rotulo": "Gato",
+      "valor": 12,
+      "unidade": "horas"
+    },
+    {
+      "id": "humano",
+      "rotulo": "Humano",
+      "valor": 8,
+      "unidade": "horas"
+    },
+    {
+      "id": "elefante",
+      "rotulo": "Elefante",
+      "valor": 3,
+      "unidade": "horas"
+    },
+    {
+      "id": "girafa",
+      "rotulo": "Girafa",
+      "valor": 2,
+      "unidade": "horas"
+    }
+  ],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "Quanto tempo da sua vida você passa dormindo?",
+      "subtitulo": "A resposta assusta",
+      "narracao": "Quanto tempo da sua vida você passa dormindo? A resposta assusta.",
+      "transicao": "corte",
+      "somBusca": "night crickets",
+      "fotoBusca": "starry night sky",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Starry_Night_Saree_Main_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Starry_Night_Saree_Main_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:The_Starry_Night_Saree_Main_View.jpg",
+        "autor": "Horitoki",
+        "licenca": "CC BY-SA 4.0",
+        "titulo": "The Starry Night Saree Main View",
+        "largura": 1275,
+        "altura": 2048
+      }
+    },
+    {
+      "tipo": "numero",
+      "dado": "noitesDormindo",
+      "titulo": "Noites de olhos fechados",
+      "narracao": "Nove mil quatrocentas e noventa noites. Todas de olhos fechados.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Um terço da sua existência inteira, apagado.",
+      "narracao": "Um terço da sua existência inteira, apagado.",
+      "transicao": "deslizar",
+      "fotoBusca": "bedroom night lamp",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Gay_art_homosexual_painter_raphael_perez_interview_resume_artist_statement_articles_%D7%90%D7%9E%D7%A0%D7%99%D7%9D_%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99%D7%9D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Gay_art_homosexual_painter_raphael_perez_interview_resume_artist_statement_articles_%D7%90%D7%9E%D7%A0%D7%99%D7%9D_%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99%D7%9D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Gay_art_homosexual_painter_raphael_perez_interview_resume_artist_statement_articles_%D7%90%D7%9E%D7%A0%D7%99%D7%9D_%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99%D7%9D.jpg",
+        "autor": "Raphael Perez Israeli Artist",
+        "licenca": "CC BY 2.0",
+        "titulo": "Gay art homosexual painter raphael perez interview resume artist statement articles אמנים ישראלים",
+        "largura": 900,
+        "altura": 903
+      }
+    },
+    {
+      "tipo": "icones",
+      "dado": "tercoVida",
+      "titulo": "Trinta e três em cada cem",
+      "narracao": "Trinta e três por cento da sua vida. Um terço, sem exceção.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "animacao",
+      "titulo": "Cinco ciclos de noventa minutos",
+      "dados": [
+        "ciclo",
+        "ciclos"
+      ],
+      "codigo": "const zoom = 1 + 0.05 * p;\nconst sai = entre(1, 0, 0.92, 1);\nreturn h(\"svg\", {viewBox:\"0 0 1000 1000\", width:L, height:A},\n  h(\"defs\", {},\n    h(\"linearGradient\", {id:\"bg\", x1:0, y1:0, x2:0.6, y2:1},\n      h(\"stop\", {offset:0, stopColor:cor.fundo}),\n      h(\"stop\", {offset:1, stopColor:cor.cartao})),\n    h(\"radialGradient\", {id:\"vig\", cx:0.5, cy:0.5, r:0.75},\n      h(\"stop\", {offset:0.55, stopColor:cor.fundo, stopOpacity:0}),\n      h(\"stop\", {offset:1, stopColor:cor.fundo, stopOpacity:0.8}))),\n  h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#bg)\"}),\n  h(\"g\", {opacity:sai, transform:`translate(500 500) scale(${zoom}) translate(-500 -500)`},\n    h(\"text\", {x:500, y:280, fill:cor.texto, fontSize:100, textAnchor:\"middle\", opacity:mola(2)}, texto(\"ciclo\")),\n    faixa(5).map(i => {\n      const k = mola(i * 6, 16);\n      const x = 130 + i * 185;\n      const y = 560 - 90 * k + 12 * onda(0.5 + i * 0.1);\n      return h(\"g\", {opacity:k},\n        h(\"rect\", {x:x - 70, y:y - 70, width:140, height:140, rx:34, fill:pega(cor.barras, i)}),\n        h(\"circle\", {cx:x, cy:y, r:26 * k, fill:cor.brilho}));\n    }),\n    h(\"text\", {x:500, y:780, fill:cor.suave, fontSize:64, textAnchor:\"middle\", opacity:mola(18)}, conta(\"ciclos\", entre(0, 1, 0.1, 0.6))),\n    h(\"text\", {x:500, y:860, fill:cor.suave, fontSize:48, textAnchor:\"middle\", opacity:mola(26)}, \"ciclos de sono por noite\")),\n  h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#vig)\"}));\n",
+      "narracao": "E tudo isso em ciclos de noventa minutos, cinco por noite.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "numero",
+      "dado": "sonhos",
+      "titulo": "Sonhos por noite",
+      "narracao": "Você sonha umas cinco vezes por noite. E esquece quase todos.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "barras",
+      "titulo": "Horas de sono por idade",
+      "dados": [
+        "bebe",
+        "crianca",
+        "adolescente",
+        "adulto",
+        "idoso"
+      ],
+      "narracao": "Bebê dorme dezesseis horas. Idoso, sete. O adulto fica nas oito.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Uma semana sua",
+      "dados": [
+        "sonoSemana",
+        "acordadoSemana"
+      ],
+      "narracao": "Na semana, são cinquenta e seis horas dormindo contra cento e doze acordado.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Dormir pouco não é economia de tempo. É dívida.",
+      "narracao": "Dormir pouco não é economia de tempo. É dívida.",
+      "transicao": "subir",
+      "fotoBusca": "alarm clock bedside",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Pure_Chronos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/4/40/Pure_Chronos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Pure_Chronos.jpg",
+        "autor": "Plaretyagain",
+        "licenca": "CC BY 4.0",
+        "titulo": "Pure Chronos",
+        "largura": 932,
+        "altura": 442
+      }
+    },
+    {
+      "tipo": "linhaTempo",
+      "titulo": "A ciência do sono",
+      "eventos": [
+        {
+          "dado": "a1929",
+          "texto": "O eletroencefalograma mostra o cérebro trabalhando dormindo"
+        },
+        {
+          "dado": "a1953",
+          "texto": "Descobrem o sono REM: os olhos se mexem enquanto sonhamos"
+        },
+        {
+          "dado": "a2017",
+          "texto": "Nobel de Medicina vai para os cientistas do relógio biológico"
+        }
+      ],
+      "narracao": "A ciência só entendeu isso faz pouco tempo.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Quando o sono falta",
+      "itens": [
+        "A memória do dia não fixa",
+        "A fome de açúcar aumenta",
+        "A paciência despenca",
+        "A imunidade cai junto"
+      ],
+      "narracao": "Quando falta sono, o corpo avisa: memória ruim, mais fome, menos paciência.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "ranking",
+      "titulo": "Quem dorme mais por dia",
+      "dados": [
+        "morcego",
+        "gato",
+        "humano",
+        "elefante",
+        "girafa"
+      ],
+      "narracao": "Tem bicho que dorme vinte horas. E tem gente que dorme menos que a girafa.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Cada espécie tem seu relógio. Não existe um certo universal.",
+      "narracao": "Cada espécie tem seu relógio. Não existe um certo universal.",
+      "transicao": "corte",
+      "fotoBusca": "giraffe savanna",
+      "foto": {
+        "url": "https://pixabay.com/get/g9144afb0d6402592c57d93132e77debb36635a5db9a610dd4fc1b72e22abb82267b9736756d18641e7701094a996a3efc3fdc239207c8baaa6b28b131e7ffe6b_1280.jpg",
+        "miniatura": "https://pixabay.com/get/ge78b299a9f135a1eb73ba0ecf8a3a79c5b20dffac639f3235b033b99807e309c4fe1b10acb0449f51f5400d6b327cd402d4516e3f21bfdfd6d3eac9caa7ec12d_640.jpg",
+        "pagina": "https://pixabay.com/photos/animal-mammal-giraffe-wildlife-8839173/",
+        "autor": "DavidClode",
+        "licenca": "Licença Pixabay",
+        "titulo": "animal, mammal, giraffe, wildlife, nature, species, fauna, africa, safari, reticulated giraffe, kenya, african wildlife,",
+        "largura": 5508,
+        "altura": 3694,
+        "fonte": "Pixabay"
+      }
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Pra dormir melhor hoje",
+      "itens": [
+        "Mesmo horário todo dia, inclusive fim de semana",
+        "Quarto escuro e fresco",
+        "Sem tela nos últimos minutos",
+        "Cafeína só até o começo da tarde"
+      ],
+      "narracao": "Quatro ajustes simples mudam sua noite: horário fixo, quarto escuro, menos tela e menos café.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "numero",
+      "dado": "sonoMinimo",
+      "titulo": "O mínimo do adulto",
+      "narracao": "Sete horas é o mínimo pra maioria dos adultos. Abaixo disso, o corpo cobra.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Seu corpo não negocia sono. Ele cobra.",
+      "narracao": "Seu corpo não negocia sono. Ele cobra.",
+      "transicao": "subir",
+      "fotoBusca": "sunrise horizon",
+      "foto": {
+        "url": "https://pixabay.com/get/g8d781c1ef3644acabd56b52da55ee3f84504c123e65a17ac3ca232c5d741736c4a4407ba9f13fac524d3085af07612b5f043853ef118801bcebbc401dc7d08fc_1280.jpg",
+        "miniatura": "https://pixabay.com/get/ge0b816a8704d125c675c1042206c181e0d0c121fa140042845485fcacda751036df2012b60061b5c092561a1e02b795f2ab9404bf98b0d30ad786aa5d01cd079_640.jpg",
+        "pagina": "https://pixabay.com/photos/beach-birds-sea-ocean-flying-birds-1852945/",
+        "autor": "Pexels",
+        "licenca": "Licença Pixabay",
+        "titulo": "beach, birds, sea, ocean, flying birds, seabirds, shore, seashore, waves, ocean waves, sunset, sunrise, dusk, dawn, natu",
+        "largura": 4928,
+        "altura": 3280,
+        "fonte": "Pixabay"
+      }
+    }
+  ],
+  "sonsVolume": 50
+}
