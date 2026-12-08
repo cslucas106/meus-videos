@@ -554,6 +554,19 @@ export function validaPedido(p) {
     e('vozFish deve ser um id de voz do Fish (8 a 64 letras, números, _ ou -)');
   if (p.vozFish != null && p.provedorVoz !== 'fish')
     e('vozFish só vale com provedorVoz "fish"');
+  // trocar só a narração: o pedido leva as durações originais por cena (o vídeo já existe; a voz nova tem de caber nelas)
+  if (p.tipo === 'trocar-narracao') {
+    if (!Array.isArray(p.duracoes) || !Array.isArray(p.cenas) || p.duracoes.length !== p.cenas.length)
+      e('trocar-narracao: duracoes precisa ter uma duração por cena');
+    else
+      for (const [i, d] of p.duracoes.entries())
+        if (!(typeof d === 'number' && d >= 2 && d <= 180))
+          e(`trocar-narracao: duração da cena ${i + 1} inválida (${d})`);
+    if (!/^video-[a-z0-9][a-z0-9-]*-\d+$/.test(String(p.origem || '')))
+      e('trocar-narracao: falta a origem (a tag do Release do vídeo original)');
+    if (!(typeof p.fontesSeg === 'number' && p.fontesSeg >= 0 && p.fontesSeg <= 60))
+      e('trocar-narracao: fontesSeg precisa ser um número de 0 a 60 segundos');
+  }
   if (p.velocidade && !/^[+-]\d{1,2}%$/.test(p.velocidade))
     e('velocidade deve ser tipo "+10%" ou "-5%"');
   if (p.musica != null && !MUSICAS.includes(p.musica)) e(`musica deve ser ${MUSICAS.join(', ')}`);
@@ -801,3 +814,4 @@ export function validaPedido(p) {
       if (!bateComTabela(n, prontos)) e(`post: o número "${n.texto}" não está na tabela de dados`);
   return { erros, dados: prontos };
 }
+

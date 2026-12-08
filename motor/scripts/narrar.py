@@ -37,6 +37,13 @@ Grava em out/:
 Pedido do tipo "voz" (modo Mídia do PocketCode): {"tipo": "voz", "titulo", "texto", "voz", "velocidade",
 "provedorVoz", "vozFish"} vira só narracao.mp3 + legendas.srt + notas.md, sem vídeo.
 
+Pedido do tipo "trocar-narracao" (trocar só a voz de um vídeo que já existe): {"tipo": "trocar-narracao",
+"origem": "video-<nome>-<n>", "duracoes": [...], "fontesSeg": 5, ...} gera a voz nova nas durações
+originais das cenas (o vídeo já está desenhado; o juntar.py junta depois com o video-sem-audio.mp4
+do Release original). A voz nova pode ser no máximo 25% mais lenta que a cena — acima disso, falha
+em vez de dessincronizar. O pedido de troca é montado por scripts/troca.mjs a partir do props.json
+ou do legendas.srt do Release original.
+
 Para testar sem internet: SEM_VOZ=1 cria silêncio no lugar da voz.
 """
 
@@ -62,6 +69,7 @@ TTS_PROXY_URL_PADRAO = "https://pocket-code-ai.pages.dev/api/tts"  # o workflow 
 UA_NAVEGADOR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"  # o Cloudflare barra o UA padrão do urllib com 403 (error 1010, Browser Integrity Check); um UA de navegador passa
 TTS_TIMEOUT_SEG = 60  # o proxy sugere 60 s por chamada (TTS demora; o passo do Actions tem 30 min de teto)
 TOLERANCIA_TEMPOS = 0.5  # segundos: o fim da última palavra do Fish tem que ficar perto da duração medida do mp3
+LIMITE_ATEMPO = 1.25  # troca de narração: a voz nova pode ser no máximo 25% mais lenta que a cena (atempo até 1.25)
 
 
 class ErroFish(Exception):
@@ -565,6 +573,169 @@ def texto_do_post(pedido, fontes):
     return "\n\n".join(p for p in partes if p) + "\n"
 
 
+def fator_ajuste(voz_seg, alvo):
+    """Quanto acelerar a voz nova para caber na cena: None se já cabe (só preencher
+    com silêncio), o tempo do atempo se for preciso acelerar dentro do limite
+    (a voz nova pode ser no máximo 25% mais lenta que a cena), ValueError se passar
+    do limite — nunca gera vídeo dessincronizado. Função pura."""
+    if voz_seg <= alvo:
+        return None
+    tempo = voz_seg / alvo
+    if tempo <= LIMITE_ATEMPO:
+        return tempo
+    raise ValueError(
+        f"a voz nova tem {voz_seg:.1f} s e a cena só tem {alvo:.1f} s "
+        f"({(tempo - 1) * 100:.0f}% mais lenta; o limite é 25%)"
+    )
+
+
+def escala_palavras(palavras, fator):
+    """Multiplica os tempos das palavras pelo fator (o atempo encurtou o áudio:
+    o fator é medido — duração depois do atempo / duração antes — não o teórico).
+    O texto não muda. Função pura."""
+    return [(round(a * fator, 3), round(b * fator, 3), t) for a, b, t in palavras]
+
+
+def ajusta_voz(arq, voz_seg, alvo, tmp, nome):
+    """Ajusta o mp3 da voz ao tempo fixo da cena (ou da tela final) e grava o wav
+    de 24 kHz mono. Devolve (fator, wav): o fator medido do atempo (None quando a
+    voz cabe e só preencheu com silêncio) e o caminho do wav. ValueError se a voz
+    é mais de 25% mais lenta que o alvo (nunca gera vídeo dessincronizado)."""
+    tempo = fator_ajuste(voz_seg, alvo)
+    wav = os.path.join(tmp, f"{nome}.wav")
+    if tempo is None:
+        roda("ffmpeg", "-y", "-i", arq, "-af", f"apad=whole_dur={alvo:.3f}", "-t", f"{alvo:.3f}", "-ar", "24000", "-ac", "1", wav)
+        return None, wav
+    ajustado = os.path.join(tmp, f"{nome}-ajustado.mp3")
+    roda("ffmpeg", "-y", "-i", arq, "-af", f"atempo={tempo:.4f}", "-c:a", "libmp3lame", "-b:a", "128k", ajustado)
+    fator = duracao(ajustado) / voz_seg  # medido, não o teórico: o atempo arredonda
+    roda("ffmpeg", "-y", "-i", ajustado, "-af", f"apad=whole_dur={alvo:.3f}", "-t", f"{alvo:.3f}", "-ar", "24000", "-ac", "1", wav)
+    return fator, wav
+
+
+async def principal_troca(pedido, pasta):
+    """Troca só a narração de um vídeo que já existe: a voz nova tem de caber nas
+    durações originais das cenas (o vídeo já está desenhado; o juntar.py junta
+    depois com o video-sem-audio.mp4 do Release original). Se a voz nova for mais
+    de 25% mais lenta que a cena, falha em vez de dessincronizar. Espelho do
+    principal(), com as durações fixas em vez de medidas da voz."""
+    os.makedirs(pasta, exist_ok=True)
+    tmp = os.path.join(pasta, "partes")
+    os.makedirs(tmp, exist_ok=True)
+    duracoes = pedido.get("duracoes")
+    cenas_pedido = pedido.get("cenas") or []
+    if not isinstance(duracoes, list) or len(duracoes) != len(cenas_pedido):
+        raise SystemExit("Troca de narração: duracoes precisa ter uma duração por cena.")
+    for i, d in enumerate(duracoes):
+        if isinstance(d, bool) or not isinstance(d, (int, float)) or not 2 <= d <= 180:
+            raise SystemExit(f"Troca de narração: a duração da cena {i + 1} é inválida ({d}).")
+    fontes_seg = pedido.get("fontesSeg")
+    if isinstance(fontes_seg, bool) or not isinstance(fontes_seg, (int, float)) or fontes_seg < 0:
+        raise SystemExit("Troca de narração: fontesSeg precisa ser um número maior ou igual a 0.")
+    fontes_seg = float(fontes_seg)
+
+    voz = pedido.get("voz") or VOZ_PADRAO
+    velocidade = pedido.get("velocidade") or "+0%"
+    provedor = pedido.get("provedorVoz") or "edge"
+    ref = pedido.get("vozFish")
+    cenas, partes, legendas = [], [], []
+    usados = []  # o provedor que de fato narrou cada fala ("fish" ou "edge")
+    relogio = 0.0
+
+    for i, cena in enumerate(cenas_pedido):
+        alvo = float(duracoes[i])
+        mp3 = os.path.join(tmp, f"cena{i}.mp3")
+        palavras, usado = await fala(cena["narracao"], voz, velocidade, mp3, provedor, ref)
+        usados.append(usado)
+        voz_seg = duracao(mp3)
+        try:
+            fator, wav = ajusta_voz(mp3, voz_seg, alvo, tmp, f"cena{i}")
+        except ValueError as erro:
+            raise SystemExit(
+                f"Cena {i + 1}: {erro} Gere o vídeo de novo com a voz nova ou escolha uma voz mais rápida."
+            ) from erro
+        if fator is not None:
+            palavras = escala_palavras(palavras, fator)
+        partes.append(wav)
+        for ini, fim, txt in blocos_legenda(palavras):
+            legendas.append((relogio + ini, relogio + min(fim, alvo), txt.strip()))
+        # os frames são os do original (round recupera o frame exato: a duração veio de frames/FPS)
+        nova = {**cena, "frames": round(alvo * FPS), "palavras": [[round(a, 3), round(min(b, alvo), 3), t] for a, b, t in palavras]}
+        cenas.append(nova)
+        print(f"Cena {i + 1} ({usado}): {voz_seg:.1f}s de voz -> {alvo:.1f}s no vídeo, {len(palavras)} palavras com tempo")
+        if not palavras:
+            print(f"Aviso: a cena {i + 1} veio sem o tempo das palavras; ela fica sem legenda animada.")
+        relogio += alvo
+
+    # tela final: só existe se o vídeo original tinha (fontesSeg > 0); sem ela, não inventa voz nenhuma
+    if fontes_seg > 0:
+        final = os.path.join(tmp, "fontes.wav")
+        texto_final = fala_final(pedido)
+        if texto_final:
+            mp3 = os.path.join(tmp, "fontes.mp3")
+            _palavras_final, usado = await fala(texto_final, voz, velocidade, mp3, provedor, ref)
+            usados.append(usado)
+            voz_seg = duracao(mp3)
+            try:
+                _fator, final = ajusta_voz(mp3, voz_seg, fontes_seg, tmp, "fontes")
+            except ValueError as erro:
+                raise SystemExit(
+                    f"Tela final: {erro} Gere o vídeo de novo com a voz nova ou escolha uma voz mais rápida."
+                ) from erro
+            print(f"Tela final com voz: {texto_final} ({fontes_seg:.1f}s)")
+        else:
+            silencio(final, fontes_seg)
+        partes.append(final)
+
+    lista = os.path.join(tmp, "lista.txt")
+    with open(lista, "w", encoding="utf-8") as f:
+        for p in partes:
+            f.write(f"file '{os.path.abspath(p)}'\n")
+    roda("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c:a", "libmp3lame", "-b:a", "128k", os.path.join(pasta, "narracao.mp3"))
+
+    grava_srt(pasta, legendas)
+
+    efetivo = provedor_efetivo(usados, provedor)
+    props = {**pedido, "voz": voz, "provedorVoz": efetivo, "vozFish": ref or None, "fps": FPS, "cenas": cenas, "fontesFrames": round(fontes_seg * FPS)}
+    with open(os.path.join(pasta, "props.json"), "w", encoding="utf-8") as f:
+        json.dump(props, f, ensure_ascii=False, indent=2)
+
+    fontes = {}
+    for d in pedido.get("dados", []):
+        if d.get("url") or d.get("manual"):
+            fontes.setdefault((d["fonte"], url_bonita(d.get("url"))), []).append(
+                d["rotulo"] + (" (informado por quem fez o vídeo)" if d.get("manual") else "")
+            )
+    with open(os.path.join(pasta, "notas.md"), "w", encoding="utf-8") as f:
+        f.write(f"**{pedido['titulo']}**\n\n")
+        if pedido.get("livre"):
+            f.write("✍️ **Roteiro livre: texto escrito com IA, sem fonte conferida.** Só as datas e os números listados abaixo foram conferidos.\n\n")
+        f.write(f"Duração: {relogio + fontes_seg:.0f} s · voz: {nome_voz_legivel(voz, efetivo, ref)}\n\n")
+        f.write(f"Troca de narração do vídeo {pedido.get('origem')}: cenas e imagens iguais às do original; só a voz mudou.\n\n")
+        f.write("### Fontes dos dados\n\n")
+        for (fonte, url), rotulos in fontes.items():
+            f.write(f"- [{fonte}]({url}): {', '.join(rotulos)}\n" if url else f"- {fonte}: {', '.join(rotulos)}\n")
+        if not fontes:
+            f.write("- nenhuma (sem dados conferidos)\n")
+        fotos = fotos_do_pedido(pedido)
+        if fotos:
+            f.write("\n### Fotos\n\n")
+            for ft in fotos:
+                f.write(f"- [{ft['autor']}]({ft['pagina']}) · {ft['licenca']} · {ft.get('fonte') or 'Wikimedia Commons'}\n")
+        sons = sons_do_pedido(pedido)
+        if sons:
+            f.write("\n### Sons de ambiente (Freesound)\n\n")
+            for so in sons:
+                f.write(f"- [{so.get('titulo') or 'som'}]({so['pagina']}) · {so['autor']} · {so['licenca']}\n")
+        f.write("\nArquivos: `video.mp4` (com narração), `video-sem-audio.mp4`, `narracao.mp3`, `legendas.srt`")
+        f.write(", `capa.jpg` e `post.txt` (texto pronto para postar).\n" if pedido.get("post") else " e `capa.jpg`.\n")
+    # kit para postar: só quando o pedido tem post (a pessoa pode desligar o post e as hashtags no app)
+    if pedido.get("post"):
+        with open(os.path.join(pasta, "post.txt"), "w", encoding="utf-8") as f:
+            f.write(texto_do_post(pedido, fontes))
+    print(f"Narração pronta: {relogio + fontes_seg:.1f} s no total (troca de narração do vídeo {pedido.get('origem')})")
+
+
 async def principal(entrada, pasta):
     os.makedirs(pasta, exist_ok=True)
     tmp = os.path.join(pasta, "partes")
@@ -573,6 +744,8 @@ async def principal(entrada, pasta):
         pedido = json.load(f)
     if pedido.get("tipo") == "voz":
         return await so_voz(pedido, pasta, tmp)
+    if pedido.get("tipo") == "trocar-narracao":
+        return await principal_troca(pedido, pasta)
 
     voz = pedido.get("voz") or VOZ_PADRAO
     velocidade = pedido.get("velocidade") or "+0%"
@@ -673,3 +846,4 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit("Uso: python scripts/narrar.py out/pedido.json out")
     asyncio.run(principal(sys.argv[1], sys.argv[2]))
+

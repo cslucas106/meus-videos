@@ -7,6 +7,7 @@
 - [Como funciona](#como-funciona)
 - [Organização do repositório](#organização-do-repositório)
 - [Arquivos de cada vídeo](#arquivos-de-cada-vídeo)
+- [Trocar só a narração](#trocar-só-a-narração)
 - [O pedido (`pedido.json`)](#o-pedido-pedidojson)
 - [Workflows](#workflows)
 - [Rodar no computador](#rodar-no-computador-opcional)
@@ -54,8 +55,22 @@ Os arquivos grandes (mp4, mp3, srt) ficam nos **Releases**: o Git guarda tudo pa
 | `narracao.mp3` | Só a voz. |
 | `legendas.srt` | Legendas frase por frase. |
 | `trilha.mp3` | Só a música (quando o pedido tem trilha). |
+| `props.json` | O pedido com a duração de cada cena (o Remotion e o `juntar.py` leem este arquivo); fica no Release para a próxima troca de narração usar as durações exatas. |
 | `capa.jpg` | Quadro da abertura, sem legenda. |
 | `post.txt` | Texto pronto para postar, com fontes, créditos e hashtags (quando o pedido tem post). |
+
+## Trocar só a narração
+
+Dá para trocar só a voz de um vídeo que já existe, sem desenhar as cenas de novo: o motor reutiliza o `video-sem-audio.mp4` do Release original e gera só a narração nova, as legendas e o `props.json` — depois o `juntar.py` junta tudo no `video.mp4` novo, com a mesma trilha e os mesmos efeitos. O pedido de troca (`tipo: "trocar-narracao"`) é montado pelo `motor/scripts/troca.mjs` a partir do `props.json` do Release original, ou, nos vídeos antigos que não o têm, reconstruindo as durações pelo `legendas.srt`.
+
+Limites honestos:
+
+- A voz nova pode ser no máximo **25% mais lenta** que a cena original — acima disso o motor falha em vez de gerar vídeo dessincronizado. Voz mais rápida deixa silêncio no fim da cena.
+- Se o roteiro da pasta mudou depois do vídeo (texto de alguma cena diferente), a troca falha e pede para gerar o vídeo de novo.
+- Vídeos antigos sem `props.json` usam a reconstrução pelo SRT e podem falhar se os tempos não baterem com o roteiro.
+- O Release passa a incluir o `props.json`, para a próxima troca usar o caminho exato.
+
+A mudança no `video.yml` (modo `trocar-narracao`) é aplicada pelo Lucas no navegador, fora desta PR.
 
 ## O pedido (`pedido.json`)
 
@@ -148,3 +163,4 @@ Em repositório público, o GitHub Actions é grátis e sem limite de minutos. A
 - Fotos: Wikimedia Commons (licenças livres), Pixabay (Licença Pixabay) e NASA (domínio público, exceto material de terceiros, que o app descarta). Sons: Freesound (CC0 e CC BY). Os créditos vão no vídeo, nas notas e no post.
 - Vozes do Edge (edge-tts): serviço da Microsoft sem garantia; use a `narracao.mp3` com bom senso.
 - Dados: cada fonte tem os próprios termos. IBGE, Banco Central e Banco Mundial permitem reutilizar citando a fonte, e o vídeo mostra as fontes no final.
+
