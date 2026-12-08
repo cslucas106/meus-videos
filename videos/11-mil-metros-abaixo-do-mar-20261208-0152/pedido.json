@@ -1,0 +1,294 @@
+{
+  "versao": 1,
+  "titulo": "11 mil metros abaixo do mar",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": "84c748173dc14017a29c99ff7feb4d32",
+  "velocidade": "+0%",
+  "musica": "animada",
+  "musicaVolume": 50,
+  "legenda": "animada",
+  "livre": true,
+  "avisoIA": false,
+  "semConferencia": true,
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "escuro",
+  "efeitos": "completo",
+  "dados": [
+    {
+      "id": "marianas",
+      "rotulo": "Fossa das Marianas (m)",
+      "valor": 10900,
+      "unidade": "m"
+    },
+    {
+      "id": "everest",
+      "rotulo": "Monte Everest (m)",
+      "valor": 8849,
+      "unidade": "m"
+    },
+    {
+      "id": "pressao",
+      "rotulo": "Pressão no ponto mais fundo (atm)",
+      "valor": 1100,
+      "unidade": "atm"
+    },
+    {
+      "id": "z200",
+      "rotulo": "Zona solar",
+      "valor": 200,
+      "unidade": "m"
+    },
+    {
+      "id": "z1000",
+      "rotulo": "Zona do crepúsculo",
+      "valor": 1000,
+      "unidade": "m"
+    },
+    {
+      "id": "z4000",
+      "rotulo": "Zona da meia-noite",
+      "valor": 4000,
+      "unidade": "m"
+    },
+    {
+      "id": "z6000",
+      "rotulo": "Zona abissal",
+      "valor": 6000,
+      "unidade": "m"
+    },
+    {
+      "id": "z10900",
+      "rotulo": "Zona hadal",
+      "valor": 10900,
+      "unidade": "m"
+    },
+    {
+      "id": "mapeado",
+      "rotulo": "Fundo do mar mapeado em alta resolução",
+      "valor": 25,
+      "unidade": "%"
+    },
+    {
+      "id": "bio",
+      "rotulo": "Animais da zona escura que produzem luz",
+      "valor": 80,
+      "unidade": "%"
+    },
+    {
+      "id": "a1960",
+      "rotulo": "Primeira descida tripulada",
+      "valor": 1960,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2012",
+      "rotulo": "James Cameron desce sozinho",
+      "valor": 2012,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2019",
+      "rotulo": "Victor Vescovo bate o recorde",
+      "valor": 2019,
+      "unidade": "ano"
+    }
+  ],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "11 mil metros abaixo do mar",
+      "subtitulo": "O lugar mais profundo da Terra",
+      "narracao": "Aposto que você não sabe o que existe a onze mil metros abaixo do mar.",
+      "transicao": "zoom",
+      "somBusca": "ocean waves",
+      "fotoBusca": "ocean waves horizon",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/FMIB_38008_Undulating_Horizon_of_a_Rough_Sea.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/8/85/FMIB_38008_Undulating_Horizon_of_a_Rough_Sea.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:FMIB_38008_Undulating_Horizon_of_a_Rough_Sea.jpeg",
+        "autor": "Vaughan Cornish",
+        "licenca": "Public domain",
+        "titulo": "FMIB 38008 Undulating Horizon of a Rough Sea",
+        "largura": 1097,
+        "altura": 929
+      }
+    },
+    {
+      "tipo": "numero",
+      "dado": "marianas",
+      "titulo": "O ponto mais fundo do planeta",
+      "narracao": "A Fossa das Marianas desce mais de dez mil metros.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Everest x Fossa das Marianas",
+      "dados": [
+        "everest",
+        "marianas"
+      ],
+      "narracao": "O Everest tem quase nove mil metros. A fossa tem mais de dez mil.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Coloque o Everest lá dentro: o pico ainda ficaria dois mil metros abaixo da água.",
+      "narracao": "Coloque o Everest lá dentro: o pico ainda ficaria dois mil metros abaixo da água.",
+      "transicao": "corte",
+      "fotoBusca": "Mount Everest summit",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Bhawna_Dehariya_Mount_Everest_Summit_Photo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Bhawna_Dehariya_Mount_Everest_Summit_Photo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Bhawna_Dehariya_Mount_Everest_Summit_Photo.jpg",
+        "autor": "Mahim6785",
+        "licenca": "CC BY-SA 4.0",
+        "titulo": "Bhawna Dehariya Mount Everest Summit Photo",
+        "largura": 1280,
+        "altura": 960
+      }
+    },
+    {
+      "tipo": "numero",
+      "dado": "pressao",
+      "titulo": "A pressão lá embaixo",
+      "narracao": "A pressão chega a mil e cem atmosferas.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "texto",
+      "texto": "É mais de uma tonelada esmagando cada centímetro do seu corpo.",
+      "narracao": "É mais de uma tonelada esmagando cada centímetro do seu corpo.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "barras",
+      "titulo": "Os andares do oceano",
+      "dados": [
+        "z200",
+        "z1000",
+        "z4000",
+        "z6000",
+        "z10900"
+      ],
+      "narracao": "O oceano tem andares. E o último só começa a seis mil metros.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Abaixo de mil metros, a luz do sol nunca chega.",
+      "narracao": "Abaixo de mil metros, a luz do sol nunca chega.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "icones",
+      "dado": "mapeado",
+      "titulo": "Quanto já mapeamos",
+      "narracao": "E só vinte e cinco por cento do fundo foi mapeado em detalhe.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Quem mora lá embaixo",
+      "itens": [
+        "Peixe-diabo com uma luz na testa",
+        "Água-viva que brilha no escuro",
+        "Vermes gigantes nas fontes quentes",
+        "Bactérias que vivem sem sol"
+      ],
+      "narracao": "Lá embaixo, os animais criam a própria luz.",
+      "transicao": "deslizar",
+      "somBusca": "underwater bubbles",
+      "fotoBusca": "deep sea jellyfish",
+      "foto": {
+        "url": "https://pixabay.com/get/g3c2537bdb25b9b8f9721fafa8f7f73cd64662956fa621b576461ecf51fc38783b0d804cb07193a7acc7901f5c8ce93234dcd099de605f485d435faad4c1687d3_1280.jpg",
+        "miniatura": "https://pixabay.com/get/g24cd75792e8f81bf4368129eb897e083fca4c4d7c722c39b58a57fb16e166c43cfa5ff18d13abd4dd2483411b6610ce3845057638cec764d7caf46c2b4f42762_640.jpg",
+        "pagina": "https://pixabay.com/photos/jellyfish-sea-underwater-7320516/",
+        "autor": "Leonhard_Niederwimmer",
+        "licenca": "Licença Pixabay",
+        "titulo": "jellyfish, sea, underwater, underwater world, sea animals, nature, ocean, animals, wildlife, atlantic ocean, deep sea",
+        "largura": 4612,
+        "altura": 7000,
+        "fonte": "Pixabay"
+      }
+    },
+    {
+      "tipo": "numero",
+      "dado": "bio",
+      "titulo": "Luz própria",
+      "narracao": "Oitenta por cento dos bichos daquela zona brilham no escuro.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Sabemos mais sobre a superfície de Marte do que sobre o nosso próprio fundo.",
+      "narracao": "Sabemos mais sobre a superfície de Marte do que sobre o nosso próprio fundo.",
+      "transicao": "subir"
+    },
+    {
+      "tipo": "linhaTempo",
+      "titulo": "Três descidas históricas",
+      "eventos": [
+        {
+          "dado": "a1960",
+          "texto": "O batiscafo Trieste desce com duas pessoas a bordo"
+        },
+        {
+          "dado": "a2012",
+          "texto": "James Cameron desce sozinho e volta com imagens"
+        },
+        {
+          "dado": "a2019",
+          "texto": "Victor Vescovo bate o recorde de profundidade"
+        }
+      ],
+      "narracao": "Pouquíssimas pessoas na história chegaram perto desse fundo.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "animacao",
+      "titulo": "Descida até o fundo",
+      "dados": [
+        "marianas"
+      ],
+      "codigo": "const desc = entre(0, 1, 0.05, 0.85);\nconst sai = entre(1, 0, 0.9, 1);\nconst zoom = 1 + 0.06 * p;\nconst kSub = mola(0, 18);\nconst cy = 180 + 640 * desc;\nconst resp = 1 + 0.02 * onda(0.5);\nreturn h(\"svg\", {viewBox:\"0 0 1000 1000\", width:L, height:A},\n  h(\"defs\", {},\n    h(\"linearGradient\", {id:\"agua\", x1:0, y1:0, x2:0, y2:1},\n      h(\"stop\", {offset:0, stopColor:cor.cartao}),\n      h(\"stop\", {offset:1, stopColor:cor.fundo})),\n    h(\"radialGradient\", {id:\"vin\", cx:0.5, cy:0.5, r:0.75},\n      h(\"stop\", {offset:0.6, stopColor:cor.fundo, stopOpacity:0}),\n      h(\"stop\", {offset:1, stopColor:cor.fundo, stopOpacity:0.75}))),\n  h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#agua)\"}),\n  h(\"g\", {opacity:sai, transform:`translate(500 500) scale(${zoom}) translate(-500 -500)`},\n    h(\"line\", {x1:500, y1:150, x2:500, y2:900, stroke:cor.borda, strokeWidth:5, strokeDasharray:\"14 26\"}),\n    h(\"g\", {transform:`translate(500 ${cy}) scale(${resp})`},\n      h(\"path\", {d:\"M -110 30 L -210 140 L 40 42 Z\", fill:cor.destaque, opacity:0.22 * kSub}),\n      h(\"ellipse\", {cx:0, cy:0, rx:130, ry:46, fill:cor.destaque, opacity:0.95 * kSub}),\n      h(\"ellipse\", {cx:0, cy:-16, rx:76, ry:28, fill:cor.brilho, opacity:0.7 * kSub}),\n      h(\"circle\", {cx:98, cy:0, r:20, fill:cor.texto, opacity:kSub})),\n    h(\"text\", {x:500, y:958, fill:cor.destaque, fontSize:86, textAnchor:\"middle\"}, conta(\"marianas\", desc))),\n  h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#vin)\"}));",
+      "narracao": "Descer até lá leva quase cinco horas. Subir, outras tantas.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Por que isso importa",
+      "itens": [
+        "Espécies novas e remédios novos",
+        "O fundo do mar guarda carbono",
+        "A mineração ameaça esse mundo",
+        "Mapear ajuda a entender terremotos"
+      ],
+      "narracao": "Cada descida encontra uma espécie que ninguém conhecia.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "O oceano ainda é o maior mistério do planeta. Qual dessas te surpreendeu mais?",
+      "narracao": "O oceano ainda é o maior mistério do planeta. Qual dessas te surpreendeu mais?",
+      "transicao": "subir",
+      "fotoBusca": "deep sea anglerfish",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Ceratioidea_from_Northeastern_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Ceratioidea_from_Northeastern_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Ceratioidea_from_Northeastern_Brazil.jpg",
+        "autor": "Michael Maia Mincarone",
+        "licenca": "CC BY 4.0",
+        "titulo": "Ceratioidea from Northeastern Brazil",
+        "largura": 850,
+        "altura": 1115
+      }
+    }
+  ],
+  "sonsVolume": 50
+}
