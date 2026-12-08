@@ -60,7 +60,15 @@ export const Sobe = ({ atraso = 0, children, style }) => {
 export const Rodape = ({ lista }) => {
   const u = useU();
   const vertical = useVertical();
-  const fontes = [...new Set(lista.filter(Boolean).map(d => `${d.fonte} (${d.data})`))];
+  // sem fonte não há o que mostrar (modo sem conferência: o dado vem sem fonte/data) nem o texto padrão antigo
+  const fontes = [
+    ...new Set(
+      lista
+        .filter(Boolean)
+        .filter(d => d.fonte && d.fonte !== 'Sem fonte conferida')
+        .map(d => `${d.fonte}${d.data ? ` (${d.data})` : ''}`)
+    )
+  ];
   if (!fontes.length) return null;
   return (
     <Sobe
