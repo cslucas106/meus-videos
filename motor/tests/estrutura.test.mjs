@@ -59,6 +59,13 @@ test('imagens/: cada pasta tem uma imagem e o LEIAME', () => {
   }
 });
 
+test('transição "corte" é corte seco: sem flash branco no começo da cena', () => {
+  const cena = readFileSync(new URL('../src/Cena.jsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(cena, /background: '#fff'/, 'sem overlay branco no começo da cena');
+  assert.match(cena, /TRANSICOES = \['deslizar', 'zoom', 'subir', 'corte'\]/, '"corte" continua sendo uma transição válida');
+  assert.match(cena, /TRANSICOES\[indice % TRANSICOES\.length\]/, 'sem transição válida, o rodízio continua');
+});
+
 test('LEIAME: título, fontes e uma linha por versão (sem repetir)', () => {
   const p = ler('videos', 'exemplo', 'pedido.json');
   const l1 = linhaVersao('video-x-3', 'https://github.com/a/b/releases/tag/video-x-3', 'pt-BR-AntonioNeural', new Date('2026-11-23T21:40:00Z'));
