@@ -59,6 +59,7 @@ FONTES_SEG = 5  # tela final com as fontes (sem voz; com falarFontes, o tempo da
 VOZ_PADRAO = "pt-BR-FranciscaNeural"
 PAUSA_FRASE = 0.35  # segundos de voz que ficam depois da última palavra de cada frase; com o silêncio inicial do trecho seguinte (~0,15 s), a pausa entre frases fica ~0,5 s
 TTS_PROXY_URL_PADRAO = "https://pocket-code-ai.pages.dev/api/tts"  # o workflow passa TTS_PROXY_URL; sem ela, vale este endereço
+UA_NAVEGADOR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"  # o Cloudflare barra o UA padrão do urllib com 403 (error 1010, Browser Integrity Check); um UA de navegador passa
 TTS_TIMEOUT_SEG = 60  # o proxy sugere 60 s por chamada (TTS demora; o passo do Actions tem 30 min de teto)
 TOLERANCIA_TEMPOS = 0.5  # segundos: o fim da última palavra do Fish tem que ficar perto da duração medida do mp3
 
@@ -304,7 +305,9 @@ def chama_proxy_fish(texto, ref, speed):
     qualquer falha: HTTP 4xx/5xx, timeout, JSON inválido ou resposta sem áudio.
     O token vai no cabeçalho X-Video-Token (variável de ambiente
     TTS_CALLER_KEY) e nunca aparece em log nem em mensagem de erro; sem token,
-    o proxy responde 401 e quem chama cai no Edge. Só urllib da stdlib."""
+    o proxy responde 401 e quem chama cai no Edge. O pedido leva User-Agent de
+    navegador (UA_NAVEGADOR): o Cloudflare barra o UA padrão do urllib com 403
+    antes de chegar à Function. Só urllib da stdlib."""
     url = os.environ.get("TTS_PROXY_URL") or TTS_PROXY_URL_PADRAO
     corpo = {"text": texto, "speed": speed, "language": "pt-BR"}
     if ref:
@@ -312,7 +315,7 @@ def chama_proxy_fish(texto, ref, speed):
     req = urllib.request.Request(
         url,
         data=json.dumps(corpo).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "User-Agent": UA_NAVEGADOR},
         method="POST",
     )
     token = os.environ.get("TTS_CALLER_KEY")
