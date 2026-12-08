@@ -1,0 +1,313 @@
+{
+  "versao": 1,
+  "titulo": "O que existe 11 mil metros abaixo do mar",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": null,
+  "velocidade": "+0%",
+  "musica": "animada",
+  "musicaVolume": 50,
+  "legenda": "animada",
+  "livre": true,
+  "avisoIA": false,
+  "semConferencia": true,
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "natureza",
+  "efeitos": "completo",
+  "dados": [
+    {
+      "id": "prof",
+      "rotulo": "Fossa das Marianas",
+      "valor": 10935,
+      "unidade": "m"
+    },
+    {
+      "id": "everest",
+      "rotulo": "Monte Everest",
+      "valor": 8849,
+      "unidade": "m"
+    },
+    {
+      "id": "luz",
+      "rotulo": "Limite da luz do sol",
+      "valor": 200,
+      "unidade": "m"
+    },
+    {
+      "id": "pct",
+      "rotulo": "Oceano nunca mapeado",
+      "valor": 80,
+      "unidade": "%"
+    },
+    {
+      "id": "bicuda",
+      "rotulo": "Baleia-bicuda",
+      "valor": 3000,
+      "unidade": "m"
+    },
+    {
+      "id": "cachalote",
+      "rotulo": "Cachalote",
+      "valor": 2000,
+      "unidade": "m"
+    },
+    {
+      "id": "elefante",
+      "rotulo": "Elefante-marinho",
+      "valor": 1500,
+      "unidade": "m"
+    },
+    {
+      "id": "pinguim",
+      "rotulo": "Pinguim-imperador",
+      "valor": 564,
+      "unidade": "m"
+    },
+    {
+      "id": "pressao",
+      "rotulo": "Pressão no fundo",
+      "valor": 1000,
+      "unidade": "atm"
+    },
+    {
+      "id": "a1960",
+      "rotulo": "Batiscafo Trieste",
+      "valor": 1960,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2012",
+      "rotulo": "James Cameron",
+      "valor": 2012,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2019",
+      "rotulo": "Victor Vescovo",
+      "valor": 2019,
+      "unidade": "ano"
+    },
+    {
+      "id": "temp",
+      "rotulo": "Temperatura no fundo",
+      "valor": 2,
+      "unidade": "°C"
+    },
+    {
+      "id": "peixe",
+      "rotulo": "Peixe mais profundo filmado",
+      "valor": 8336,
+      "unidade": "m"
+    },
+    {
+      "id": "titanic",
+      "rotulo": "Naufrágio do Titanic",
+      "valor": 3800,
+      "unidade": "m"
+    }
+  ],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "O que existe 11 mil metros abaixo do mar?",
+      "subtitulo": "A Fossa das Marianas",
+      "narracao": "O que existe onze mil metros abaixo do mar?",
+      "transicao": "corte",
+      "somBusca": "ocean waves",
+      "fotoBusca": "Pacific Ocean waves aerial",
+      "foto": {
+        "url": "https://pixabay.com/get/gd16cd885d856131590d78000115ca30d1c3cdd063353d71ff6c83fc3d961fd1372f0285ac1699a0117e6ecf6670e14218aff3f056bb344a22d5f61b655c259f8_1280.jpg",
+        "miniatura": "https://pixabay.com/get/gbcd06c0107278aee2d720274a4b81edadf40bac0d45b6812f7d4123ca3e9d18e60a3b39d7bfbd8450b123ccff4a9a5674ac456a43c29e5b93a6fce97aa8758c5_640.jpg",
+        "pagina": "https://pixabay.com/photos/california-pacific-ocean-lighthouse-4280574/",
+        "autor": "PeterBowers",
+        "licenca": "Licença Pixabay",
+        "titulo": "california, pacific ocean, nature, lighthouse, coastline, sea, landscape",
+        "largura": 5473,
+        "altura": 3276,
+        "fonte": "Pixabay"
+      }
+    },
+    {
+      "tipo": "numero",
+      "dado": "prof",
+      "titulo": "Fossa das Marianas",
+      "narracao": "Quase onze mil metros. É o ponto mais profundo de todo o planeta.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Everest x Fossa",
+      "dados": [
+        "everest",
+        "prof"
+      ],
+      "narracao": "O Everest tem oito mil e oitocentos metros. Lá embaixo, ele ficaria submerso.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "numero",
+      "dado": "luz",
+      "titulo": "Até onde a luz chega",
+      "narracao": "A luz do sol só atravessa os primeiros duzentos metros.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Depois disso, é noite permanente.",
+      "narracao": "Depois disso, é noite permanente.",
+      "transicao": "subir"
+    },
+    {
+      "tipo": "icones",
+      "dado": "pct",
+      "titulo": "Oceano nunca mapeado",
+      "narracao": "E olha: cerca de oitenta por cento do oceano nunca foi mapeado.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "ranking",
+      "titulo": "Campeões do mergulho",
+      "dados": [
+        "bicuda",
+        "cachalote",
+        "elefante",
+        "pinguim"
+      ],
+      "narracao": "Alguns animais descem milhares de metros. A baleia-bicuda chega a três mil.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "numero",
+      "dado": "pressao",
+      "titulo": "Pressão no fundo",
+      "narracao": "A pressão lá embaixo passa de mil atmosferas.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "animacao",
+      "titulo": "Descida até o fundo",
+      "dados": [
+        "prof"
+      ],
+      "narracao": "E o ser humano já desceu até lá numa cápsula de aço.",
+      "codigo": "const k = mola(0, 14); const sai = entre(1, 0, 0.9, 1); const zoom = 1 + 0.06 * p; const descida = entre(0, 1, 0.05, 0.85); const y = 700 - 520 * descida; return h(\"svg\", {viewBox:\"0 0 1000 1000\", width:L, height:A}, h(\"defs\", {}, h(\"linearGradient\", {id:\"agua\", x1:0, y1:0, x2:0, y2:1}, h(\"stop\", {offset:0, stopColor:cor.suave}), h(\"stop\", {offset:1, stopColor:cor.fundo})), h(\"radialGradient\", {id:\"vin\", cx:0.5, cy:0.5, r:0.75}, h(\"stop\", {offset:0.6, stopColor:cor.fundo, stopOpacity:0}), h(\"stop\", {offset:1, stopColor:cor.fundo, stopOpacity:0.75}))), h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#agua)\"}), h(\"g\", {opacity:sai, transform:`translate(500 500) scale(${zoom}) translate(-500 -500)`}, faixa(6).map(i => { const kb = mola(i * 4, 16); return h(\"circle\", {cx:640 + 30 * onda(0.3 + i * 0.12), cy:920 - i * 110 - 180 * descida, r:8 + i * 3, fill:cor.brilho, opacity:0.35 * kb}); }), h(\"g\", {opacity:k, transform:`translate(500 ${y}) scale(${0.9 + 0.15 * k})`}, h(\"rect\", {x:-14, y:-96, width:12, height:44, rx:6, fill:cor.destaque}), h(\"ellipse\", {cx:0, cy:0, rx:120, ry:44, fill:cor.cartao}), h(\"rect\", {x:-46, y:-62, width:92, height:32, rx:16, fill:cor.cartao}), h(\"circle\", {cx:66, cy:-6, r:16, fill:cor.destaque})), h(\"text\", {x:500, y:190, fill:cor.texto, fontSize:96, textAnchor:\"middle\"}, conta(\"prof\", entre(0, 1, 0.05, 0.85))), h(\"text\", {x:500, y:265, fill:cor.destaque, fontSize:46, textAnchor:\"middle\"}, \"metros\")), h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#vin)\"}));",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "linhaTempo",
+      "titulo": "Quem já esteve lá",
+      "eventos": [
+        {
+          "dado": "a1960",
+          "texto": "Dois mergulhadores descem no batiscafo Trieste"
+        },
+        {
+          "dado": "a2012",
+          "texto": "James Cameron desce sozinho e filma o fundo"
+        },
+        {
+          "dado": "a2019",
+          "texto": "Victor Vescovo repete a descida várias vezes"
+        }
+      ],
+      "narracao": "Isso aconteceu pouquíssimas vezes na história.",
+      "transicao": "corte",
+      "fotoBusca": "Bathyscaphe Trieste",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/USN_1044872_Bathyscaphe_Trieste.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/e/ed/USN_1044872_Bathyscaphe_Trieste.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:USN_1044872_Bathyscaphe_Trieste.jpg",
+        "autor": "United States Navy",
+        "licenca": "Public domain",
+        "titulo": "USN 1044872 Bathyscaphe Trieste",
+        "largura": 1280,
+        "altura": 1012
+      }
+    },
+    {
+      "tipo": "numero",
+      "dado": "temp",
+      "titulo": "Temperatura no fundo",
+      "narracao": "A água lá embaixo fica perto de dois graus. Gélida o ano inteiro.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Criaturas do abismo",
+      "itens": [
+        "Peixe-fantasma, quase transparente",
+        "Anfípodes gigantes que comem carcaças",
+        "Pepino-do-mar que brilha no escuro",
+        "Bactérias que vivem sem nenhum sol"
+      ],
+      "narracao": "E lá vivem criaturas que parecem de outro planeta.",
+      "transicao": "corte",
+      "somBusca": "underwater ambience",
+      "fotoBusca": "anglerfish deep sea",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Ha_-_Melanocetus_johnsonii_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Ha_-_Melanocetus_johnsonii_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Ha_-_Melanocetus_johnsonii_1.jpg",
+        "autor": "Emőke Dénes",
+        "licenca": "CC BY-SA 4.0",
+        "titulo": "Ha - Melanocetus johnsonii 1",
+        "largura": 800,
+        "altura": 600
+      }
+    },
+    {
+      "tipo": "numero",
+      "dado": "peixe",
+      "titulo": "O peixe mais fundo já filmado",
+      "narracao": "O peixe mais profundo já filmado apareceu a oito mil e trezentos metros.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "barras",
+      "titulo": "Onde cada coisa está",
+      "dados": [
+        "titanic",
+        "peixe",
+        "prof"
+      ],
+      "narracao": "O Titanic está a três mil e oitocentos metros. Menos da metade do caminho.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que já acharam no fundo",
+      "itens": [
+        "Sacolas plásticas",
+        "Latas de alumínio",
+        "Redes de pesca perdidas",
+        "Microplástico no sedimento"
+      ],
+      "narracao": "E o pior: já acharam sacola plástica no ponto mais fundo.",
+      "transicao": "corte",
+      "fotoBusca": "plastic bag ocean pollution",
+      "foto": {
+        "url": "https://pixabay.com/get/gf8f08eb9422b2951baca9ba7728487c8a0dff0ba1f0ed3f81bde50d3bff5fa64100c5ccbbc0b385b149edc2363ea3a880e2de7cc4293953912b88aa1015ded4b_1280.jpg",
+        "miniatura": "https://pixabay.com/get/g48f29a62e898384681008018586444663b511c67720c7f55bbc9824c7c51ef9789f46f2c613a219892b872ce2af23af7f07c9ae2231f09a976b452eb14e3f581_640.jpg",
+        "pagina": "https://pixabay.com/photos/volunteer-pollution-bottle-plastic-7788809/",
+        "autor": "chaiyananuwatmongkolchai",
+        "licenca": "Licença Pixabay",
+        "titulo": "volunteer, pollution, bottle plastic, environment, sea, beach, dirty, problem, global warming, ecology, junk, person, wa",
+        "largura": 6693,
+        "altura": 4462,
+        "fonte": "Pixabay"
+      }
+    },
+    {
+      "tipo": "texto",
+      "texto": "Conhecemos mais a superfície de Marte do que o fundo do nosso oceano.",
+      "narracao": "Conhecemos mais a superfície de Marte do que o fundo do nosso oceano.",
+      "transicao": "subir",
+      "somBusca": "deep ocean"
+    }
+  ],
+  "sonsVolume": 50
+}
