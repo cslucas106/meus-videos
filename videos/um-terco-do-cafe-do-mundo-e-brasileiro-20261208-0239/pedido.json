@@ -1,0 +1,344 @@
+{
+  "versao": 1,
+  "titulo": "Um terço do café do mundo é brasileiro",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": null,
+  "velocidade": "+0%",
+  "musica": "animada",
+  "musicaVolume": 50,
+  "legenda": "animada",
+  "livre": true,
+  "avisoIA": false,
+  "semConferencia": true,
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "natureza",
+  "efeitos": "completo",
+  "dados": [
+    {
+      "id": "parte",
+      "rotulo": "Fatia do Brasil na produção mundial de café",
+      "valor": 33,
+      "unidade": "%"
+    },
+    {
+      "id": "prodBrasil",
+      "rotulo": "Brasil",
+      "valor": 3,
+      "unidade": "milhões de toneladas"
+    },
+    {
+      "id": "prodVietna",
+      "rotulo": "Vietnã",
+      "valor": 1.8,
+      "unidade": "milhões de toneladas"
+    },
+    {
+      "id": "prodColombia",
+      "rotulo": "Colômbia",
+      "valor": 0.8,
+      "unidade": "milhões de toneladas"
+    },
+    {
+      "id": "prodIndonesia",
+      "rotulo": "Indonésia",
+      "valor": 0.7,
+      "unidade": "milhões de toneladas"
+    },
+    {
+      "id": "ufMG",
+      "rotulo": "Minas Gerais",
+      "valor": 50,
+      "unidade": "%",
+      "uf": "MG"
+    },
+    {
+      "id": "ufES",
+      "rotulo": "Espírito Santo",
+      "valor": 20,
+      "unidade": "%",
+      "uf": "ES"
+    },
+    {
+      "id": "ufSP",
+      "rotulo": "São Paulo",
+      "valor": 10,
+      "unidade": "%",
+      "uf": "SP"
+    },
+    {
+      "id": "ufBA",
+      "rotulo": "Bahia",
+      "valor": 8,
+      "unidade": "%",
+      "uf": "BA"
+    },
+    {
+      "id": "ufRO",
+      "rotulo": "Rondônia",
+      "valor": 7,
+      "unidade": "%",
+      "uf": "RO"
+    },
+    {
+      "id": "sacas",
+      "rotulo": "Produção brasileira de café por ano",
+      "valor": 60,
+      "unidade": "milhões de sacas"
+    },
+    {
+      "id": "percapita",
+      "rotulo": "Consumo médio por brasileiro",
+      "valor": 5.5,
+      "unidade": "kg/ano"
+    },
+    {
+      "id": "lares",
+      "rotulo": "Lares brasileiros com café em casa",
+      "valor": 90,
+      "unidade": "%"
+    },
+    {
+      "id": "arabica",
+      "rotulo": "Arábica",
+      "valor": 70,
+      "unidade": "%"
+    },
+    {
+      "id": "conilon",
+      "rotulo": "Conilon",
+      "valor": 30,
+      "unidade": "%"
+    },
+    {
+      "id": "exporta",
+      "rotulo": "Exportações brasileiras de café por ano",
+      "valor": 9,
+      "unidade": "bilhões de US$"
+    },
+    {
+      "id": "a1727",
+      "rotulo": "1727",
+      "valor": 1727,
+      "unidade": "ano"
+    },
+    {
+      "id": "a1800",
+      "rotulo": "1800",
+      "valor": 1800,
+      "unidade": "ano"
+    },
+    {
+      "id": "a1888",
+      "rotulo": "1888",
+      "valor": 1888,
+      "unidade": "ano"
+    },
+    {
+      "id": "a1906",
+      "rotulo": "1906",
+      "valor": 1906,
+      "unidade": "ano"
+    },
+    {
+      "id": "a2024",
+      "rotulo": "Hoje",
+      "valor": 2024,
+      "unidade": "ano"
+    }
+  ],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "Um terço do café do mundo é brasileiro",
+      "subtitulo": "E começou com uma muda escondida num buquê",
+      "narracao": "Um terço de todo o café do mundo é brasileiro. E tudo começou com uma muda escondida num buquê.",
+      "transicao": "corte",
+      "fotoBusca": "coffee beans roasted",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Roasted_coffee_beans_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Roasted_coffee_beans_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_(Unsplash).jpg",
+        "autor": "Daniel Ruswick danielruswick",
+        "licenca": "CC0",
+        "titulo": "Roasted coffee beans (Unsplash)",
+        "largura": 959,
+        "altura": 635
+      }
+    },
+    {
+      "tipo": "numero",
+      "dado": "parte",
+      "titulo": "do café do planeta sai do Brasil",
+      "narracao": "Trinta e três por cento. É a fatia do Brasil na produção mundial.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "barras",
+      "titulo": "Maiores produtores de café",
+      "dados": [
+        "prodBrasil",
+        "prodVietna",
+        "prodColombia",
+        "prodIndonesia"
+      ],
+      "narracao": "O Vietnã, segundo colocado, produz pouco mais da metade disso.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Mas como um país tropical virou o maior produtor do mundo?",
+      "narracao": "Mas como um país tropical virou o maior produtor do mundo?",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "linhaTempo",
+      "titulo": "A história do café no Brasil",
+      "eventos": [
+        {
+          "dado": "a1727",
+          "texto": "Mudas chegam ao Pará vindas da Guiana Francesa"
+        },
+        {
+          "dado": "a1800",
+          "texto": "O café se espalha pelo Vale do Paraíba"
+        },
+        {
+          "dado": "a1888",
+          "texto": "A abolição muda a mão de obra das fazendas"
+        },
+        {
+          "dado": "a1906",
+          "texto": "Governo compra safras para segurar o preço"
+        },
+        {
+          "dado": "a2024",
+          "texto": "Brasil lidera a produção mundial há décadas"
+        }
+      ],
+      "narracao": "Essa história começa há quase trezentos anos.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Diz a lenda que as primeiras mudas saíram escondidas da Guiana Francesa.",
+      "narracao": "Diz a lenda que as primeiras mudas saíram escondidas da Guiana Francesa.",
+      "transicao": "corte",
+      "fotoBusca": "coffee plant cherries",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Yemeni_Coffee_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/6/62/Yemeni_Coffee_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Yemeni_Coffee_Plant.jpg",
+        "autor": "Luai Al-Mamari",
+        "licenca": "CC BY-SA 4.0",
+        "titulo": "Yemeni Coffee Plant",
+        "largura": 1170,
+        "altura": 1550
+      }
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "Onde o café é plantado",
+      "dados": [
+        "ufMG",
+        "ufES",
+        "ufSP",
+        "ufBA",
+        "ufRO"
+      ],
+      "narracao": "Hoje, cinco estados respondem por quase todo o café do país.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "numero",
+      "dado": "ufMG",
+      "titulo": "da produção nacional vem de Minas Gerais",
+      "narracao": "Minas Gerais sozinha responde por cerca de metade do café brasileiro.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "texto",
+      "texto": "E não é só quantidade: o café também é rotina na mesa do brasileiro.",
+      "narracao": "E não é só quantidade: café é rotina na mesa do brasileiro.",
+      "transicao": "deslizar",
+      "somBusca": "coffee pouring"
+    },
+    {
+      "tipo": "animacao",
+      "titulo": "A produção brasileira por ano",
+      "dados": [
+        "sacas"
+      ],
+      "narracao": "A produção passa de sessenta milhões de sacas por ano.",
+      "codigo": "const zoom = 1 + 0.06 * p; const sai = entre(1, 0, 0.9, 1); const resp = 1 + 0.015 * onda(0.5); return h(\"svg\", {viewBox:\"0 0 1000 1000\", width:L, height:A}, h(\"defs\", {}, h(\"linearGradient\", {id:\"bg\", x1:0, y1:0, x2:1, y2:1}, h(\"stop\", {offset:0, stopColor:cor.fundo}), h(\"stop\", {offset:1, stopColor:cor.cartao})), h(\"radialGradient\", {id:\"vg\", cx:0.5, cy:0.5, r:0.75}, h(\"stop\", {offset:0.6, stopColor:cor.fundo, stopOpacity:0}), h(\"stop\", {offset:1, stopColor:cor.fundo, stopOpacity:0.7}))), h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#bg)\"}), h(\"g\", {opacity:sai, transform:`translate(500 500) scale(${zoom * resp}) translate(-500 -500)`}, faixa(6).map(i => { const k = mola(i * 4, 18); return h(\"rect\", {x:340, y:790 - i * 76 - 40 * k, width:320, height:60, rx:14, fill:i % 2 ? cor.destaque : cor.cartao, opacity:k}); }), h(\"text\", {x:500, y:230, fill:cor.destaque, fontSize:118, textAnchor:\"middle\", fontWeight:\"bold\"}, conta(\"sacas\", entre(0, 1, 0.05, 0.75))), h(\"text\", {x:500, y:310, fill:cor.texto, fontSize:46, textAnchor:\"middle\"}, \"sacas de café por ano\")), h(\"rect\", {x:0, y:0, width:1000, height:1000, fill:\"url(#vg)\"}));",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "numero",
+      "dado": "percapita",
+      "titulo": "de café por pessoa, todo ano",
+      "narracao": "O brasileiro bebe, em média, mais de cinco quilos de café por ano.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Curiosidades sobre o café",
+      "itens": [
+        "O grão é, na verdade, a semente de uma fruta",
+        "Na Europa, o café já foi chamado de vinho da Arábia",
+        "Existe café com notas de frutas, flores e chocolate",
+        "A cafeína é uma defesa natural da planta",
+        "São Paulo já foi conhecida como a terra do café"
+      ],
+      "narracao": "E tem curiosidade que quase ninguém conta.",
+      "transicao": "deslizar",
+      "fotoBusca": "coffee cup saucer",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Porcelain_coffee_cup_and_saucer%2C_Walker_Art_Gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Porcelain_coffee_cup_and_saucer%2C_Walker_Art_Gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Porcelain_coffee_cup_and_saucer,_Walker_Art_Gallery.jpg",
+        "autor": "Reptonix free Creative Commons licensed photos",
+        "licenca": "CC BY 3.0",
+        "titulo": "Porcelain coffee cup and saucer, Walker Art Gallery",
+        "largura": 800,
+        "altura": 600
+      }
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Arábica x Conilon",
+      "dados": [
+        "arabica",
+        "conilon"
+      ],
+      "narracao": "Cerca de setenta por cento é arábica, mais delicado. O resto é conilon, mais forte.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "icones",
+      "dado": "lares",
+      "titulo": "dos lares brasileiros têm café em casa",
+      "narracao": "Cerca de nove em cada dez casas brasileiras têm café na despensa.",
+      "transicao": "zoom"
+    },
+    {
+      "tipo": "numero",
+      "dado": "exporta",
+      "titulo": "em exportações de café por ano",
+      "narracao": "E o café rende ao Brasil cerca de nove bilhões de dólares por ano.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Da próxima vez que você tomar café, lembra: tem um pedaço do Brasil na xícara.",
+      "narracao": "Qual dessas histórias te surpreendeu mais? Conta aqui embaixo.",
+      "transicao": "subir"
+    }
+  ],
+  "sonsVolume": 50
+}
