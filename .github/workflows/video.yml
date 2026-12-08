@@ -1,7 +1,9 @@
 # Gera um vídeo a partir de videos/<nome>/pedido.json (imagens de fundo em videos/<nome>/fundos/).
 # Quem dispara é o PocketCode AI (ou você, na aba Actions > Gerar vídeo > Run workflow).
-# Não usa nenhuma chave secreta: a voz do Edge é grátis e o Release usa o token
+# Não usa a chave do Fish: a voz do Edge é grátis e o Release usa o token
 # automático do próprio GitHub Actions, que só vale para este repositório.
+# A voz do Fish usa só o secret TTS_CALLER_KEY (token estreito para o proxy
+# /api/tts); sem ele, a narração cai no Edge sozinho.
 name: Gerar vídeo
 
 on:
@@ -90,6 +92,11 @@ jobs:
           node scripts/malhas.mjs out/pedido.json
 
       - name: 2/4 Gera a narração
+        # Voz do Fish via proxy /api/tts: o token estreito vem do secret do repo;
+        # sem ele, o narrar.py cai no Edge sozinho.
+        env:
+          TTS_CALLER_KEY: ${{ secrets.TTS_CALLER_KEY }}
+          TTS_PROXY_URL: https://pocket-code-ai.pages.dev/api/tts
         run: python scripts/narrar.py out/pedido.json out
 
       # Storyboard: uma foto de cada cena + a narração, num Release storyboard-<nome>-<execução> (o app mostra e pergunta se gera o vídeo)
