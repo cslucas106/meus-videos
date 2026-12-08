@@ -546,6 +546,14 @@ export function validaPedido(p) {
   if (!p.titulo || typeof p.titulo !== 'string') e('falta o título do vídeo');
   if (!(p.formato in FORMATOS)) e(`formato deve ser ${Object.keys(FORMATOS).join(' ou ')}`);
   if (p.voz && !VOZES.includes(p.voz)) e(`voz desconhecida: ${p.voz}`);
+  // voz do Fish Audio: provedorVoz "fish" usa vozFish (o reference_id da voz);
+  // sem os campos, o pedido continua no Edge como antes (pedidos antigos valem)
+  if (p.provedorVoz != null && !['fish', 'edge'].includes(p.provedorVoz))
+    e('provedorVoz deve ser "fish" ou "edge"');
+  if (p.vozFish != null && !/^[A-Za-z0-9_-]{8,64}$/.test(p.vozFish))
+    e('vozFish deve ser um id de voz do Fish (8 a 64 letras, números, _ ou -)');
+  if (p.vozFish != null && p.provedorVoz !== 'fish')
+    e('vozFish só vale com provedorVoz "fish"');
   if (p.velocidade && !/^[+-]\d{1,2}%$/.test(p.velocidade))
     e('velocidade deve ser tipo "+10%" ou "-5%"');
   if (p.musica != null && !MUSICAS.includes(p.musica)) e(`musica deve ser ${MUSICAS.join(', ')}`);

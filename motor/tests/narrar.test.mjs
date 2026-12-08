@@ -1,4 +1,4 @@
-// Testes do narrar.py (SSML e divisão em frases): rodam sem rede, sem edge-tts
+// Testes do narrar.py (SSML, divisão em frases e voz do Fish): rodam sem rede, sem edge-tts
 // e sem ffmpeg, só com o python3 do runner. O áudio de verdade (pausas, tempos
 // das palavras, duração da cena) é validado localmente; veja a descrição do PR.
 import { test } from 'node:test';
@@ -12,6 +12,15 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const py = expr =>
   JSON.parse(
     execFileSync('python3', ['-c', `import sys, json; sys.path.insert(0, 'scripts'); import narrar; print(json.dumps(${expr}))`], {
+      cwd: RAIZ,
+      encoding: 'utf-8'
+    })
+  );
+// roda um programa python inteiro (várias linhas) e devolve o JSON impresso:
+// para os testes do Fish, que precisam trocar a função de rede por um dublê
+const pyProg = prog =>
+  JSON.parse(
+    execFileSync('python3', ['-c', prog], {
       cwd: RAIZ,
       encoding: 'utf-8'
     })
@@ -80,4 +89,206 @@ test('blocos_legenda: a pausa entre frases (~0,5 s) quebra o bloco da legenda', 
 test('sem_colchetes: tira indicação de emoção sem comer o texto', () => {
   assert.equal(py(`narrar.sem_colchetes('Oi [raivoso] tudo bem?')`), 'Oi tudo bem?');
   assert.equal(py(`narrar.sem_colchetes('2 < 3 & 4 > 1')`), '2 < 3 & 4 > 1');
+});
+
+test('velocidade_para_speed: "+10%" vira 1.1, "-5%" vira 0.95, fora do teto do proxy trava', () => {
+  assert.equal(py(`narrar.velocidade_para_speed('+10%')`), 1.1);
+  assert.equal(py(`narrar.velocidade_para_speed('-5%')`), 0.95);
+  assert.equal(py(`narrar.velocidade_para_speed('+0%')`), 1.0);
+  assert.equal(py(`narrar.velocidade_para_speed('-20%')`), 0.8);
+  assert.equal(py(`narrar.velocidade_para_speed('+99%')`), 1.99);
+  assert.equal(py(`narrar.velocidade_para_speed('-99%')`), 0.5); // o proxy só aceita de 0,5 a 2,0
+  assert.equal(py(`narrar.velocidade_para_speed('ruim')`), 1.0);
+  assert.equal(py(`narrar.velocidade_para_speed('')`), 1.0);
+  assert.equal(py(`narrar.velocidade_para_speed(None)`), 1.0);
+});
+
+test('segmentos_para_palavras: segmentos do Fish viram palavras no formato do Edge', () => {
+  assert.deepEqual(
+    py(
+      `narrar.segmentos_para_palavras([{"text": "No", "start": 0.0, "end": 0.08}, {"text": "Censo", "start": 0.08, "end": 0.5}, {"text": "2022", "start": 0.64, "end": 1.76}, {"text": "...", "start": 1.76, "end": 1.9}, {"text": " ", "start": 1.9, "end": 2.0}, {"text": "fim.", "start": 2.0, "end": 1.5}])`
+    ),
+    [
+      [0.0, 0.08, 'No'],
+      [0.08, 0.5, 'Censo'],
+      [0.64, 1.76, '2022']
+    ]
+  );
+  // "..." e " " são só pontuação e caem fora; "fim." tem fim antes do início e cai fora
+  assert.deepEqual(py(`narrar.segmentos_para_palavras(None)`), []);
+  assert.deepEqual(py(`narrar.segmentos_para_palavras([])`), []);
+});
+
+test('tempos_validos: o fim da última palavra tem que ficar perto da duração medida', () => {
+  assert.equal(py(`narrar.tempos_validos([(0.0, 0.5, 'a'), (0.5, 1.8, 'b')], 1.9)`), true);
+  assert.equal(py(`narrar.tempos_validos([(0.0, 0.5, 'a')], 1.0)`), true); // na tolerância (0,5 s)
+  assert.equal(py(`narrar.tempos_validos([(0.0, 0.5, 'a')], 5.0)`), false);
+  assert.equal(py(`narrar.tempos_validos([], 1.0)`), false);
+});
+
+test('decide_provedor e trava_fish: Fish só quando pedido e sem falha; a primeira falha trava o resto', () => {
+  assert.equal(py(`narrar.decide_provedor('fish')`), 'fish');
+  assert.equal(py(`narrar.decide_provedor('edge')`), 'edge');
+  assert.equal(py(`narrar.decide_provedor(None)`), 'edge');
+  assert.equal(py(`narrar.decide_provedor('')`), 'edge');
+  assert.equal(py(`narrar.fish_travado()`), false);
+  // a trava entra na primeira falha e não sai mais nesta execução
+  assert.equal(py(`(narrar.trava_fish('proxy respondeu HTTP 502'), narrar.decide_provedor('fish'))[1]`), 'edge');
+  assert.equal(py(`(narrar.trava_fish('proxy respondeu HTTP 502'), narrar.fish_travado())[1]`), true);
+});
+
+test('provedor_efetivo e nome_voz_legivel: o que de fato narrou vai para props.json e notas.md', () => {
+  assert.equal(py(`narrar.provedor_efetivo(['fish', 'fish'], 'fish')`), 'fish');
+  assert.equal(py(`narrar.provedor_efetivo(['edge', 'edge'], 'fish')`), 'edge');
+  assert.equal(py(`narrar.provedor_efetivo(['fish', 'edge'], 'fish')`), 'misto');
+  assert.equal(py(`narrar.provedor_efetivo([], 'fish')`), 'fish');
+  assert.equal(py(`narrar.provedor_efetivo([], None)`), 'edge');
+  assert.equal(py(`narrar.nome_voz_legivel('pt-BR-AntonioNeural', 'fish', '0ba1afd27db44eb2b4cb27fd331b93aa')`), 'Fish (0ba1afd27db44eb2b4cb27fd331b93aa)');
+  assert.equal(py(`narrar.nome_voz_legivel('pt-BR-AntonioNeural', 'fish')`), 'Fish (voz padrão)');
+  assert.equal(py(`narrar.nome_voz_legivel('pt-BR-AntonioNeural', 'edge')`), 'pt-BR-AntonioNeural (Edge)');
+  assert.equal(
+    py(`(narrar.trava_fish('proxy respondeu HTTP 502'), narrar.nome_voz_legivel('pt-BR-AntonioNeural', 'edge'))[1]`),
+    'pt-BR-AntonioNeural (Edge — Fish indisponível: proxy respondeu HTTP 502)'
+  );
+});
+
+test('_sintetiza_fish: chama o proxy com token no cabeçalho e converte segmentos em palavras', () => {
+  const r = pyProg(`
+import sys, json, base64, tempfile, os
+sys.path.insert(0, 'scripts')
+import narrar
+
+class Resp:
+    def __init__(self, payload): self.payload = payload
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self): return json.dumps(self.payload).encode()
+
+audio = base64.b64encode(b'\\xff\\xfb\\x90\\x00' * 100).decode()
+payload = {"ok": True, "provider": "fish", "model": "s3-pro-free", "audio_base64": audio,
+           "segments": [{"text": "No", "start": 0.0, "end": 0.08},
+                        {"text": "Censo", "start": 0.08, "end": 0.5},
+                        {"text": "2022", "start": 0.64, "end": 1.76}],
+           "duration_s": 1.9}
+vistos = {}
+def falso_urlopen(req, timeout=None):
+    vistos['url'] = req.full_url
+    vistos['token'] = req.get_header('X-video-token')
+    vistos['corpo'] = json.loads(req.data.decode())
+    return Resp(payload)
+narrar.urllib.request.urlopen = falso_urlopen
+narrar.duracao = lambda arq: 1.9
+os.environ['TTS_CALLER_KEY'] = 'token-de-teste'
+tmp = tempfile.mktemp(suffix='.mp3')
+palavras = narrar._sintetiza_fish('No Censo 2022.', '0ba1afd27db44eb2b4cb27fd331b93aa', '+10%', tmp)
+print(json.dumps({"palavras": palavras, "url": vistos['url'], "token": vistos['token'],
+                  "corpo": vistos['corpo'], "bytes": os.path.getsize(tmp)}))
+`);
+  assert.deepEqual(r.palavras, [
+    [0.0, 0.08, 'No'],
+    [0.08, 0.5, 'Censo'],
+    [0.64, 1.76, '2022']
+  ]);
+  assert.equal(r.url, 'https://pocket-code-ai.pages.dev/api/tts');
+  assert.equal(r.token, 'token-de-teste');
+  assert.equal(r.corpo.text, 'No Censo 2022.');
+  assert.equal(r.corpo.reference_id, '0ba1afd27db44eb2b4cb27fd331b93aa');
+  assert.equal(r.corpo.speed, 1.1);
+  assert.equal(r.corpo.language, 'pt-BR');
+  assert.equal(r.bytes, 400);
+});
+
+test('_sintetiza_fish: proxy com erro ou tempos que não batem viram ErroFish (sem vazar o token)', () => {
+  const r = pyProg(`
+import sys, json, os, tempfile
+sys.path.insert(0, 'scripts')
+import narrar, urllib.error
+
+os.environ['TTS_CALLER_KEY'] = 'token-de-teste'
+def erro_urlopen(req, timeout=None):
+    raise urllib.error.HTTPError(req.full_url, 502, 'Bad Gateway', {}, None)
+narrar.urllib.request.urlopen = erro_urlopen
+saida = {}
+try:
+    narrar.chama_proxy_fish('Oi', None, 1.0)
+    saida['http'] = None
+except narrar.ErroFish as e:
+    saida['http'] = str(e)
+saida['http_tem_token'] = 'token-de-teste' in (saida['http'] or '')
+
+class Resp:
+    def __init__(self, payload): self.payload = payload
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self): return json.dumps(self.payload).encode()
+import base64
+payload = {"ok": True, "audio_base64": base64.b64encode(b'\\xff\\xfb\\x90\\x00' * 10).decode(),
+           "segments": [{"text": "Oi", "start": 0.0, "end": 0.4}], "duration_s": 0.4}
+narrar.urllib.request.urlopen = lambda req, timeout=None: Resp(payload)
+narrar.duracao = lambda arq: 5.0  # a duração medida não bate com o fim do segmento
+try:
+    narrar._sintetiza_fish('Oi', None, '+0%', tempfile.mktemp(suffix='.mp3'))
+    saida['tempos'] = None
+except narrar.ErroFish as e:
+    saida['tempos'] = str(e)
+print(json.dumps(saida))
+`);
+  assert.equal(r.http, 'proxy respondeu HTTP 502');
+  assert.equal(r.http_tem_token, false);
+  assert.equal(r.tempos, 'tempos do Fish não batem com a duração do áudio');
+});
+
+test('fala: Fish falha -> a cena sai no Edge na hora e a trava impede nova tentativa', () => {
+  const r = pyProg(`
+import sys, json, asyncio, os
+sys.path.insert(0, 'scripts')
+import narrar
+os.environ.pop('SEM_VOZ', None)
+
+async def falha(*a, **k):
+    raise narrar.ErroFish('proxy respondeu HTTP 502')
+async def ok_edge(*a, **k):
+    return [(0.0, 0.5, 'Oi.')]
+narrar._fala_trechos_fish = falha
+narrar._fala_trechos = ok_edge
+p1, u1 = asyncio.run(narrar.fala('Oi.', 'pt-BR-AntonioNeural', '+0%', '/tmp/x.mp3', 'fish', None))
+travado = narrar.fish_travado()
+p2, u2 = asyncio.run(narrar.fala('Oi.', 'pt-BR-AntonioNeural', '+0%', '/tmp/x.mp3', 'fish', None))
+print(json.dumps({"p1": p1, "u1": u1, "travado": travado, "p2": p2, "u2": u2}))
+`);
+  assert.deepEqual(r.p1, [[0.0, 0.5, 'Oi.']]);
+  assert.equal(r.u1, 'edge');
+  assert.equal(r.travado, true);
+  assert.deepEqual(r.p2, [[0.0, 0.5, 'Oi.']]);
+  assert.equal(r.u2, 'edge');
+});
+
+test('fala: Fish funciona -> a cena sai no Fish; com Edge, o Fish nem é tentado', () => {
+  const r = pyProg(`
+import sys, json, asyncio, os
+sys.path.insert(0, 'scripts')
+import narrar
+os.environ.pop('SEM_VOZ', None)
+
+async def ok_fish(*a, **k):
+    return [(0.0, 0.4, 'Oi.'), (0.4, 0.9, 'Tudo?')]
+async def nunca_fish(*a, **k):
+    raise AssertionError('o Fish não devia ser chamado com provedor edge')
+async def ok_edge(*a, **k):
+    return [(0.0, 0.5, 'Oi.')]
+narrar._fala_trechos_fish = ok_fish
+narrar._fala_trechos = ok_edge
+p1, u1 = asyncio.run(narrar.fala('Oi. Tudo?', 'pt-BR-AntonioNeural', '+0%', '/tmp/x.mp3', 'fish', '0ba1afd27db44eb2b4cb27fd331b93aa'))
+narrar._fala_trechos_fish = nunca_fish
+p2, u2 = asyncio.run(narrar.fala('Oi.', 'pt-BR-AntonioNeural', '+0%', '/tmp/x.mp3', 'edge', None))
+print(json.dumps({"p1": p1, "u1": u1, "travado": narrar.fish_travado(), "p2": p2, "u2": u2}))
+`);
+  assert.deepEqual(r.p1, [
+    [0.0, 0.4, 'Oi.'],
+    [0.4, 0.9, 'Tudo?']
+  ]);
+  assert.equal(r.u1, 'fish');
+  assert.equal(r.travado, false);
+  assert.deepEqual(r.p2, [[0.0, 0.5, 'Oi.']]);
+  assert.equal(r.u2, 'edge');
 });

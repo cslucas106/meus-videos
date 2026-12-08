@@ -215,6 +215,26 @@ test('fotos: Wikimedia Commons, Pixabay e NASA valem (com autor, licença e pág
   mal({ url: 'https://pixabay.com/get/a.jpg', pagina: 'https://pixabay.com/x', autor: 'X', licenca: 'Licença Pixabay', fonte: 'x'.repeat(41) });
 });
 
+test('voz do Fish: provedorVoz "fish" com vozFish válido; pedido antigo sem os campos continua válido', () => {
+  const base = JSON.parse(readFileSync(new URL('../../videos/exemplo/pedido.json', import.meta.url), 'utf8'));
+  const ok = x => assert.deepEqual(validaPedido({ ...base, ...x }).erros, [], JSON.stringify(x));
+  const mal = (x, re) => assert.ok(validaPedido({ ...base, ...x }).erros.some(m => re.test(m)), JSON.stringify(x));
+  ok({ provedorVoz: 'fish', vozFish: '0ba1afd27db44eb2b4cb27fd331b93aa' });
+  ok({ provedorVoz: 'fish' }); // voz padrão do Fish, sem reference_id
+  ok({ provedorVoz: 'fish', vozFish: null });
+  ok({ provedorVoz: 'edge' });
+  ok({}); // pedido antigo, sem os campos novos, continua válido
+  ok({ voz: 'pt-BR-AntonioNeural', provedorVoz: 'fish', vozFish: '0ba1afd27db44eb2b4cb27fd331b93aa' });
+  mal({ voz: 'pt-BR-InexistenteNeural' }, /voz desconhecida/); // a voz de fallback continua validada
+  mal({ provedorVoz: 'cartesia' }, /provedorVoz/);
+  mal({ provedorVoz: 'FISH' }, /provedorVoz/);
+  mal({ provedorVoz: 'fish', vozFish: 'curto' }, /vozFish/);
+  mal({ provedorVoz: 'fish', vozFish: 'tem espaço!' }, /vozFish/);
+  mal({ provedorVoz: 'fish', vozFish: 'a'.repeat(65) }, /vozFish/);
+  mal({ vozFish: '0ba1afd27db44eb2b4cb27fd331b93aa' }, /vozFish/); // vozFish sem provedorVoz "fish"
+  mal({ provedorVoz: 'edge', vozFish: '0ba1afd27db44eb2b4cb27fd331b93aa' }, /vozFish/);
+});
+
 test('sons de ambiente: Freesound CC0 ou CC BY, até 3 por vídeo, arquivo som-N.mp3', async () => {
   const { somValido, MAX_SONS } = await import('../scripts/regras.mjs');
   const base = JSON.parse(readFileSync(new URL('../../videos/exemplo/pedido.json', import.meta.url), 'utf8'));

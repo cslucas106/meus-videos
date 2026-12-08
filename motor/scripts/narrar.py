@@ -1,4 +1,5 @@
-"""Gera a narração do vídeo com as vozes grátis do Microsoft Edge (edge-tts).
+"""Gera a narração do vídeo com as vozes grátis do Microsoft Edge (edge-tts)
+ou com o Fish Audio, via o proxy /api/tts do app (quando o pedido pede Fish).
 
 Uso: python scripts/narrar.py out/pedido.json out
 
@@ -17,25 +18,38 @@ só aceita <speak>/<voice>/<prosody>; <break>, <emphasis>, <say-as> e 3 ou
 mais <prosody> no mesmo documento são rejeitados com erro 1007 ("SSML is
 invalid"). Por isso não há <break> aqui: a pausa vem do pedido por frase.
 
+Com o Fish (provedorVoz "fish" no pedido, vozFish com o reference_id ou
+ausente para a voz padrão): cada pedaço vira um POST no proxy /api/tts, que
+devolve o mp3 e os tempos por palavra; os tempos são validados contra a
+duração medida do mp3 (tolerância 0,5 s) e a cauda de silêncio é cortada
+igual à do Edge. Na primeira falha do Fish (proxy fora do ar, sem chave,
+voz inválida, limite ou tempos inválidos), o resto da execução usa o Edge
+e a cena que falhou já sai no Edge — o vídeo nunca trava por causa do Fish.
+O proxy é chamado com o token de TTS_CALLER_KEY (variável de ambiente, só
+para este processo); sem proxy ou sem token, tudo cai no Edge sozinho.
+
 Grava em out/:
   narracao.mp3   a voz do vídeo inteiro, separada (para usar em outro editor)
   legendas.srt   legendas frase por frase, já no tempo certo
   props.json     o pedido + a duração de cada cena (o Remotion lê este arquivo)
   notas.md       texto da página do Release, com as fontes
 
-Pedido do tipo "voz" (modo Mídia do PocketCode): {"tipo": "voz", "titulo", "texto", "voz", "velocidade"}
-vira só narracao.mp3 + legendas.srt + notas.md, sem vídeo.
+Pedido do tipo "voz" (modo Mídia do PocketCode): {"tipo": "voz", "titulo", "texto", "voz", "velocidade",
+"provedorVoz", "vozFish"} vira só narracao.mp3 + legendas.srt + notas.md, sem vídeo.
 
 Para testar sem internet: SEM_VOZ=1 cria silêncio no lugar da voz.
 """
 
 import asyncio
+import base64
 import json
 import math
 import os
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from xml.sax.saxutils import escape
 
 FPS = 30
@@ -44,6 +58,56 @@ MIN_CENA = 2.0  # nenhuma cena fica menor que isso
 FONTES_SEG = 5  # tela final com as fontes (sem voz; com falarFontes, o tempo da fala, se for maior)
 VOZ_PADRAO = "pt-BR-FranciscaNeural"
 PAUSA_FRASE = 0.35  # segundos de voz que ficam depois da última palavra de cada frase; com o silêncio inicial do trecho seguinte (~0,15 s), a pausa entre frases fica ~0,5 s
+TTS_PROXY_URL_PADRAO = "https://pocket-code-ai.pages.dev/api/tts"  # o workflow passa TTS_PROXY_URL; sem ela, vale este endereço
+TTS_TIMEOUT_SEG = 60  # o proxy sugere 60 s por chamada (TTS demora; o passo do Actions tem 30 min de teto)
+TOLERANCIA_TEMPOS = 0.5  # segundos: o fim da última palavra do Fish tem que ficar perto da duração medida do mp3
+
+
+class ErroFish(Exception):
+    """O Fish (via proxy /api/tts) não entregou áudio+tempos usáveis: quem chama cai no Edge."""
+
+
+_FISH_TRAVADO = None  # motivo da primeira falha do Fish nesta execução; None = o Fish ainda pode ser tentado
+
+
+def fish_travado():
+    """True depois da primeira falha do Fish: o resto da execução usa o Edge."""
+    return _FISH_TRAVADO is not None
+
+
+def trava_fish(motivo):
+    """Trava (latch) por execução: a partir da primeira falha, não tenta o Fish de novo."""
+    global _FISH_TRAVADO
+    if _FISH_TRAVADO is None:
+        _FISH_TRAVADO = str(motivo)
+        print(f"Fish indisponível ({motivo}); o resto da narração sai no Edge.", file=sys.stderr)
+
+
+def decide_provedor(provedor_pedido):
+    """Fish só quando o pedido pediu fish e a trava ainda não entrou; o resto é Edge."""
+    return "fish" if (provedor_pedido or "edge") == "fish" and not fish_travado() else "edge"
+
+
+def provedor_efetivo(usados, pedido):
+    """O que de fato narrou o vídeo: fish, edge ou misto (a trava entrou no meio)."""
+    if not usados:
+        return pedido or "edge"
+    if all(u == "fish" for u in usados):
+        return "fish"
+    if all(u == "edge" for u in usados):
+        return "edge"
+    return "misto"
+
+
+def nome_voz_legivel(voz_edge, provedor, ref=None):
+    """O que vai no notas.md: 'Antonio (Edge)', 'Fish (voz padrão)' ou o misto, com o motivo da queda."""
+    if provedor == "fish":
+        return f"Fish ({ref or 'voz padrão'})"
+    if provedor == "misto":
+        return f"Fish ({ref or 'voz padrão'}) e {voz_edge} (Edge — Fish indisponível: {_FISH_TRAVADO})"
+    if fish_travado():
+        return f"{voz_edge} (Edge — Fish indisponível: {_FISH_TRAVADO})"
+    return f"{voz_edge} (Edge)"
 
 
 def roda(*args):
@@ -196,27 +260,152 @@ async def _fala_trechos(pedacos, voz, velocidade, arq, ssml):
     return palavras or [(0.0, duracao(arq), " ".join(pedacos))]
 
 
-async def fala(texto, voz, velocidade, arq):
-    """Gera o mp3 e devolve as palavras com início/fim em segundos (para a legenda animada)."""
+def velocidade_para_speed(velocidade="+0%"):
+    """'+10%' -> 1.1, '-5%' -> 0.95: o proxy recebe speed numérico (0,5 a 2,0).
+    Função pura, para o teste rodar sem rede."""
+    m = re.match(r"^([+-])(\d{1,2})%$", (velocidade or "+0%").strip())
+    if not m:
+        return 1.0
+    pct = int(m.group(2)) * (1 if m.group(1) == "+" else -1)
+    return round(min(2.0, max(0.5, 1 + pct / 100)), 3)
+
+
+def segmentos_para_palavras(segments):
+    """segments do Fish [{text, start, end}] -> [(ini, fim, texto), ...] no
+    formato do Edge. Descarta segmento vazio, só pontuação ou sem tempo válido
+    (o Fish não devolve tempos para eles). O texto do segmento vai como está:
+    ele cobre a palavra escrita, mesmo quando a fala normaliza números
+    ("2022" falado como "dois mil e vinte e dois"). Função pura."""
+    palavras = []
+    for s in segments or []:
+        txt = str(s.get("text") or "").strip()
+        if not txt or re.fullmatch(r"[^\w]+", txt):
+            continue
+        try:
+            ini, fim = float(s["start"]), float(s["end"])
+        except (TypeError, ValueError, KeyError):
+            continue
+        if fim <= ini:
+            continue
+        palavras.append((ini, fim, txt))
+    return palavras
+
+
+def tempos_validos(palavras, duracao_medida, tolerancia=TOLERANCIA_TEMPOS):
+    """O fim da última palavra tem que ficar perto da duração medida do mp3.
+    Se divergir (ou não houver palavra nenhuma), o pedaço é refeito no Edge."""
+    if not palavras:
+        return False
+    return abs(palavras[-1][1] - duracao_medida) <= tolerancia
+
+
+def chama_proxy_fish(texto, ref, speed):
+    """POST /api/tts -> (audio_bytes, segments, duration_s). ErroFish em
+    qualquer falha: HTTP 4xx/5xx, timeout, JSON inválido ou resposta sem áudio.
+    O token vai no cabeçalho X-Video-Token (variável de ambiente
+    TTS_CALLER_KEY) e nunca aparece em log nem em mensagem de erro; sem token,
+    o proxy responde 401 e quem chama cai no Edge. Só urllib da stdlib."""
+    url = os.environ.get("TTS_PROXY_URL") or TTS_PROXY_URL_PADRAO
+    corpo = {"text": texto, "speed": speed, "language": "pt-BR"}
+    if ref:
+        corpo["reference_id"] = ref
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(corpo).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    token = os.environ.get("TTS_CALLER_KEY")
+    if token:
+        req.add_header("X-Video-Token", token)
+    try:
+        with urllib.request.urlopen(req, timeout=TTS_TIMEOUT_SEG) as resp:
+            dados = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise ErroFish(f"proxy respondeu HTTP {e.code}") from e
+    except (urllib.error.URLError, TimeoutError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise ErroFish(f"não consegui falar com o proxy: {e}") from e
+    if not dados.get("ok") or not dados.get("audio_base64"):
+        raise ErroFish(f"proxy respondeu sem áudio ({dados.get('error') or 'resposta inválida'})")
+    try:
+        audio = base64.b64decode(dados["audio_base64"], validate=True)
+    except Exception as e:
+        raise ErroFish("áudio do proxy não é base64 válido") from e
+    return audio, dados.get("segments") or [], dados.get("duration_s")
+
+
+def _sintetiza_fish(pedaco, ref, velocidade, arq):
+    """Um pedido ao proxy: recebe mp3 + segmentos, valida os tempos contra a
+    duração medida e devolve as palavras relativas ao trecho. ErroFish se o
+    proxy falhar ou os tempos não baterem (quem chama refaz no Edge)."""
+    audio, segments, _dur = chama_proxy_fish(pedaco, ref, velocidade_para_speed(velocidade))
+    with open(arq, "wb") as f:
+        f.write(audio)
+    palavras = segmentos_para_palavras(segments)
+    if not tempos_validos(palavras, duracao(arq)):
+        raise ErroFish("tempos do Fish não batem com a duração do áudio")
+    return palavras
+
+
+async def _fala_trechos_fish(pedacos, ref, velocidade, arq):
+    """Espelho de _fala_trechos para o Fish: um pedido ao proxy por pedaço,
+    corta a cauda de silêncio igual (PAUSA_FRASE depois da última palavra) e
+    junta tudo no mp3 final. ErroFish no primeiro pedaço que falhar."""
+    base = arq[:-4] if arq.endswith(".mp3") else arq
+    palavras, partes = [], []
+    relogio = 0.0
+    for i, pedaco in enumerate(pedacos):
+        bruto = f"{base}-trecho{i}.mp3"
+        ditas = _sintetiza_fish(pedaco, ref, velocidade, bruto)
+        # corta a cauda de silêncio do pedido: deixa PAUSA_FRASE depois da última palavra
+        fim_voz = ditas[-1][1] if ditas else 0.0
+        corte = f"{base}-trecho{i}-corto.mp3"
+        alvo = min(fim_voz + PAUSA_FRASE, duracao(bruto))
+        roda("ffmpeg", "-y", "-i", bruto, "-t", f"{alvo:.3f}", "-c:a", "libmp3lame", "-b:a", "128k", corte)
+        seg = duracao(corte)
+        for ini, fim, txt in ditas:
+            palavras.append((relogio + ini, relogio + min(fim, seg), txt))
+        partes.append(corte)
+        relogio += seg
+    lista = f"{base}-lista.txt"
+    with open(lista, "w", encoding="utf-8") as f:
+        for p in partes:
+            f.write(f"file '{os.path.abspath(p)}'\n")
+    roda("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c:a", "libmp3lame", "-b:a", "128k", arq)
+    return palavras or [(0.0, duracao(arq), " ".join(pedacos))]
+
+
+async def fala(texto, voz, velocidade, arq, provedor="edge", ref=None):
+    """Gera o mp3 e devolve (palavras, provedor_usado): as palavras com
+    início/fim em segundos (para a legenda animada) e "fish" ou "edge"
+    conforme o que de fato narrou. Com provedor "fish", a primeira falha do
+    Fish trava o resto da execução no Edge — e a cena que falhou já sai no
+    Edge, na hora. `voz` é a voz do Edge (o fallback); `ref` é o reference_id
+    da voz do Fish (None = voz padrão do Fish)."""
     texto = sem_colchetes(texto) or "..."
     if os.environ.get("SEM_VOZ"):
         ditas = texto.split()
         seg = max(1.0, len(ditas) / 2.6)
         roda("ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{seg:.2f}", "-q:a", "9", arq)
         passo = seg / max(1, len(ditas))
-        return [(i * passo, (i + 0.9) * passo, p) for i, p in enumerate(ditas)]
+        return [(i * passo, (i + 0.9) * passo, p) for i, p in enumerate(ditas)], "edge"
 
     pedacos = divide_texto(texto)
+    if decide_provedor(provedor) == "fish":
+        try:
+            return await _fala_trechos_fish(pedacos, ref, velocidade, arq), "fish"
+        except Exception as erro:  # qualquer falha do caminho Fish trava o resto no Edge
+            trava_fish(erro)
     for tentativa in range(3):
         try:
-            return await _fala_trechos(pedacos, voz, velocidade, arq, ssml=True)
+            return await _fala_trechos(pedacos, voz, velocidade, arq, ssml=True), "edge"
         except Exception as erro:  # a conexão com o Edge às vezes cai; tenta de novo
             print(f"Tentativa {tentativa + 1} falhou: {erro}", file=sys.stderr)
             await asyncio.sleep(3 * (tentativa + 1))
     # o serviço rejeitou o SSML (ou mudou o que aceita): gera com texto puro, como antes, sem perder o vídeo
     print("SSML rejeitado 3 vezes; gerando com texto puro.", file=sys.stderr)
     try:
-        return await _fala_trechos(pedacos, voz, velocidade, arq, ssml=False)
+        return await _fala_trechos(pedacos, voz, velocidade, arq, ssml=False), "edge"
     except Exception as erro:
         raise SystemExit(f"Não consegui gerar a voz depois de 3 tentativas. ({erro})")
 
@@ -260,12 +449,14 @@ async def so_voz(pedido, pasta, tmp):
     if not texto or len(texto) > 3000:
         raise SystemExit("O texto da narração precisa ter de 1 a 3000 letras.")
     voz = pedido.get("voz") or VOZ_PADRAO
+    provedor = pedido.get("provedorVoz") or "edge"
+    ref = pedido.get("vozFish")
     bruto = os.path.join(tmp, "voz.mp3")
-    palavras = await fala(texto, voz, pedido.get("velocidade") or "+0%", bruto)
+    palavras, usado = await fala(texto, voz, pedido.get("velocidade") or "+0%", bruto, provedor, ref)
     roda("ffmpeg", "-y", "-i", bruto, "-c:a", "libmp3lame", "-b:a", "128k", os.path.join(pasta, "narracao.mp3"))
     grava_srt(pasta, blocos_legenda(palavras))
     with open(os.path.join(pasta, "notas.md"), "w", encoding="utf-8") as f:
-        f.write(f"**{pedido.get('titulo') or 'Narração'}**\n\nVoz: {voz} · {duracao(bruto):.0f} s\n\n")
+        f.write(f"**{pedido.get('titulo') or 'Narração'}**\n\nVoz: {nome_voz_legivel(voz, usado, ref)} · {duracao(bruto):.0f} s\n\n")
         f.write("Arquivos: `narracao.mp3` e `legendas.srt`.\n")
     print(f"Narração pronta: {duracao(bruto):.1f} s")
 
@@ -361,12 +552,16 @@ async def principal(entrada, pasta):
 
     voz = pedido.get("voz") or VOZ_PADRAO
     velocidade = pedido.get("velocidade") or "+0%"
+    provedor = pedido.get("provedorVoz") or "edge"
+    ref = pedido.get("vozFish")
     cenas, partes, legendas = [], [], []
+    usados = []  # o provedor que de fato narrou cada fala ("fish" ou "edge")
     relogio = 0.0
 
     for i, cena in enumerate(pedido["cenas"]):
         mp3 = os.path.join(tmp, f"cena{i}.mp3")
-        palavras = await fala(cena["narracao"], voz, velocidade, mp3)
+        palavras, usado = await fala(cena["narracao"], voz, velocidade, mp3, provedor, ref)
+        usados.append(usado)
         voz_seg = duracao(mp3)
         frames = math.ceil(max(MIN_CENA, voz_seg + PAUSA) * FPS)
         exato = frames / FPS
@@ -381,7 +576,7 @@ async def principal(entrada, pasta):
             print(f"Aviso: a imagem {nova['imagem']} não chegou; a cena {i + 1} fica sem fundo.")
             nova.pop("imagem")
         cenas.append(nova)
-        print(f"Cena {i + 1}: {voz_seg:.1f}s de voz -> {exato:.1f}s no vídeo, {len(palavras)} palavras com tempo")
+        print(f"Cena {i + 1} ({usado}): {voz_seg:.1f}s de voz -> {exato:.1f}s no vídeo, {len(palavras)} palavras com tempo")
         if not palavras:
             print(f"Aviso: a cena {i + 1} veio sem o tempo das palavras; ela fica sem legenda animada.")
         relogio += exato
@@ -393,7 +588,8 @@ async def principal(entrada, pasta):
         texto_final = fala_final(pedido)
         if texto_final:
             mp3 = os.path.join(tmp, "fontes.mp3")
-            await fala(texto_final, voz, velocidade, mp3)
+            _palavras_final, usado = await fala(texto_final, voz, velocidade, mp3, provedor, ref)
+            usados.append(usado)
             fontes_seg = math.ceil(max(FONTES_SEG, duracao(mp3) + 0.8) * FPS) / FPS
             roda("ffmpeg", "-y", "-i", mp3, "-af", f"apad=whole_dur={fontes_seg:.3f}", "-t", f"{fontes_seg:.3f}", "-ar", "24000", "-ac", "1", final)
             print(f"Tela final com voz: {texto_final} ({fontes_seg:.1f}s)")
@@ -410,7 +606,8 @@ async def principal(entrada, pasta):
 
     grava_srt(pasta, legendas)
 
-    props = {**pedido, "voz": voz, "fps": FPS, "cenas": cenas, "fontesFrames": round(fontes_seg * FPS)}
+    efetivo = provedor_efetivo(usados, provedor)
+    props = {**pedido, "voz": voz, "provedorVoz": efetivo, "vozFish": ref or None, "fps": FPS, "cenas": cenas, "fontesFrames": round(fontes_seg * FPS)}
     with open(os.path.join(pasta, "props.json"), "w", encoding="utf-8") as f:
         json.dump(props, f, ensure_ascii=False, indent=2)
 
@@ -424,7 +621,7 @@ async def principal(entrada, pasta):
         f.write(f"**{pedido['titulo']}**\n\n")
         if pedido.get("livre"):
             f.write("✍️ **Roteiro livre: texto escrito com IA, sem fonte conferida.** Só as datas e os números listados abaixo foram conferidos.\n\n")
-        f.write(f"Duração: {relogio + fontes_seg:.0f} s · voz: {voz}\n\n### Fontes dos dados\n\n")
+        f.write(f"Duração: {relogio + fontes_seg:.0f} s · voz: {nome_voz_legivel(voz, efetivo, ref)}\n\n### Fontes dos dados\n\n")
         for (fonte, url), rotulos in fontes.items():
             f.write(f"- [{fonte}]({url}): {', '.join(rotulos)}\n" if url else f"- {fonte}: {', '.join(rotulos)}\n")
         if not fontes:
