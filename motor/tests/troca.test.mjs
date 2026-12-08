@@ -8,7 +8,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { duracoesDeProps, duracoesDeSrt, montaTroca, parseSrt } from '../scripts/troca.mjs';
+import { duracoesDeProps, duracoesDeSrt, montaTroca, normalizaPalavra, parseSrt } from '../scripts/troca.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pedido = () => ({
@@ -87,6 +87,51 @@ Tudo bem?
   assert.throws(() => duracoesDeSrt(pedido(), parseSrt(curto), 10.7), /tem 4 palavras.*têm 5/);
   const trocada = SRT.replace('cruel', 'grande');
   assert.throws(() => duracoesDeSrt(pedido(), parseSrt(trocada), 10.7), /não é a da narração/);
+});
+
+test('normalizaPalavra: tira pontuação do início/fim e ignora caixa', () => {
+  assert.equal(normalizaPalavra('flores.'), 'flores');
+  assert.equal(normalizaPalavra('Flores,'), 'flores');
+  assert.equal(normalizaPalavra('Brasil?'), 'brasil');
+  assert.equal(normalizaPalavra('Fim:'), 'fim');
+  assert.equal(normalizaPalavra('tudo;'), 'tudo');
+  assert.equal(normalizaPalavra('agora…'), 'agora');
+  assert.equal(normalizaPalavra('«Olá»'), 'olá');
+  assert.equal(normalizaPalavra('17,'), '17');
+  assert.equal(normalizaPalavra('café'), 'café');
+});
+
+test('duracoesDeSrt: SRT sem pontuação final (tempos do Edge) vs narração com pontuação -> passa', () => {
+  // O SRT real traz as palavras sem a pontuação final (WordBoundary do Edge);
+  // a narração do pedido mantém-na. Antes disto, a guarda rebentava na 1ª
+  // palavra de fim de frase (regressão da run #55: "flores" vs "flores.").
+  const semPontuacao = SRT.replace('cruel.', 'cruel').replace('bem?', 'bem');
+  const { duracoes, fontesSeg } = duracoesDeSrt(pedido(), parseSrt(semPontuacao), 10.7);
+  assert.deepEqual(duracoes, [3.7, 2.0]);
+  assert.equal(fontesSeg, 5.0);
+});
+
+test('duracoesDeSrt: pontuação . , ! ? : ; … e caixa diferente -> passa; palavra mesmo trocada -> falha', () => {
+  const p = {
+    titulo: 'T',
+    voz: 'pt-BR-AntonioNeural',
+    cenas: [{ narracao: 'Flores, café! Brasil?' }, { narracao: 'Fim: tudo; agora…' }],
+    dados: []
+  };
+  const srt = `1
+00:00:00,100 --> 00:00:03,000
+Flores café Brasil
+
+2
+00:00:03,800 --> 00:00:05,000
+Fim tudo agora
+`;
+  const { duracoes, fontesSeg } = duracoesDeSrt(p, parseSrt(srt), 10.7);
+  assert.deepEqual(duracoes, [3.7, 2.0]);
+  assert.equal(fontesSeg, 5.0);
+  // a guarda continua a barrar palavra mesmo trocada (só a pontuação/caixa é ignorada)
+  const trocada = { ...p, cenas: [{ narracao: 'Rosas, café! Brasil?' }, p.cenas[1]] };
+  assert.throws(() => duracoesDeSrt(trocada, parseSrt(srt), 10.7), /não é a da narração/);
 });
 
 test('duracoesDeSrt: fontesSeg negativo (total não bate com as cenas) -> erro claro', () => {

@@ -40,6 +40,20 @@ export function palavrasDoTexto(texto) {
   return limpo ? limpo.split(/\s+/) : [];
 }
 
+/**
+ * Normaliza uma palavra para a guarda do caminho legado: tira a pontuação do
+ * início/fim e ignora maiúsculas/minúsculas. O SRT traz as palavras sem a
+ * pontuação final — os tempos de palavra do Edge (WordBoundary) devolvem
+ * "flores", não "flores." — por isso a comparação exata rebentava em fim de
+ * frase mesmo com o roteiro igual. Palavra trocada, acrescentada ou removida
+ * continua a falhar (a contagem e o resto da comparação não mudam).
+ */
+export function normalizaPalavra(palavra) {
+  return String(palavra || '')
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+    .toLowerCase();
+}
+
 function segundosDoTempo(t) {
   const m = /^(\d+):(\d{2}):(\d{2}),(\d{3})$/.exec(t.trim());
   if (!m) erro(`tempo de legenda inválido: ${t}`);
@@ -110,7 +124,7 @@ export function duracoesDeSrt(pedido, blocos, totalSeg) {
       `o legendas.srt tem ${palavrasSrt.length} palavras e as narrações do pedido têm ${esperadas.length}: os tempos não batem com o roteiro. Gere o vídeo de novo em vez de trocar só a narração.`
     );
   for (let i = 0; i < esperadas.length; i++)
-    if (palavrasSrt[i].palavra !== esperadas[i])
+    if (normalizaPalavra(palavrasSrt[i].palavra) !== normalizaPalavra(esperadas[i]))
       erro(
         `a palavra ${i + 1} do legendas.srt ("${palavrasSrt[i].palavra}") não é a da narração ("${esperadas[i]}"): o roteiro mudou depois do vídeo. Gere o vídeo de novo em vez de trocar só a narração.`
       );
