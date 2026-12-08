@@ -76,3 +76,24 @@ test('LEIAME: título, fontes e uma linha por versão (sem repetir)', () => {
   assert.deepEqual(versoesDe(t), [l1]);
   assert.match(montaLeiame({ tipo: 'voz', titulo: 'Oi', texto: 'a\nb' }, []), /> a\n> b[\s\S]*Nenhuma versão publicada/);
 });
+
+test('Rodape: sem fonte não imprime nada (modo sem conferência)', () => {
+  const base = readFileSync(new URL('../src/base.jsx', import.meta.url), 'utf8');
+  // o dado sem fonte/data (modo sem conferência) não entra na lista; o texto padrão antigo também não
+  assert.match(
+    base,
+    /\.filter\(d => d\.fonte && d\.fonte !== 'Sem fonte conferida'\)/,
+    'só dado com fonte entra no rodapé'
+  );
+  assert.doesNotMatch(
+    base,
+    /\$\{d\.fonte\} \(\$\{d\.data\}\)/,
+    'sem "undefined (undefined)" quando falta fonte/data'
+  );
+  assert.match(
+    base,
+    /d\.data \? ` \(\$\{d\.data\}\)` : ''/,
+    'a data só aparece quando existe'
+  );
+  assert.match(base, /if \(!fontes\.length\) return null/, 'lista vazia não imprime "Fonte:"');
+});
