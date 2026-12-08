@@ -4,7 +4,7 @@
   "formato": "vertical",
   "voz": "pt-BR-AntonioNeural",
   "provedorVoz": "fish",
-  "vozFish": null,
+  "vozFish": "eb81775a43bc469dafda02de59d13cb7",
   "velocidade": "+0%",
   "musica": "animada",
   "musicaVolume": 50,
