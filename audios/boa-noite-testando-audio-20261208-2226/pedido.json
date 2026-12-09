@@ -1,0 +1,10 @@
+{
+  "versao": 1,
+  "tipo": "voz",
+  "titulo": "boa noite, testando audio.",
+  "texto": "boa noite, testando audio.",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": null,
+  "velocidade": "+0%"
+}
