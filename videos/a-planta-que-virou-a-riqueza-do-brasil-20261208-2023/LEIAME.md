@@ -14,4 +14,3 @@ Vídeo feito pelo modo Vídeo do PocketCode AI. O pedido completo está em `pedi
 
 - [video-a-planta-que-virou-a-riqueza-do-brasil-20261208-2023-53](https://github.com/cslucas106/meus-videos/releases/tag/video-a-planta-que-virou-a-riqueza-do-brasil-20261208-2023-53) · 08/12/2026 20:29 · voz Antonio
 - [video-a-planta-que-virou-a-riqueza-do-brasil-20261208-2023-57](https://github.com/cslucas106/meus-videos/releases/tag/video-a-planta-que-virou-a-riqueza-do-brasil-20261208-2023-57) · 08/12/2026 20:57 · voz Antonio
-- [video-a-planta-que-virou-a-riqueza-do-brasil-20261208-2023-58](https://github.com/cslucas106/meus-videos/releases/tag/video-a-planta-que-virou-a-riqueza-do-brasil-20261208-2023-58) · 08/12/2026 21:00 · voz Thalita
