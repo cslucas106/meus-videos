@@ -386,3 +386,104 @@ print(json.dumps(saida))
   assert.match(r.fontes_negativa, /fontesSeg precisa ser um número/);
 });
 
+
+test('so_voz: Fish funciona -> pede o mp3, legendas.srt com os tempos e notas.md diz Fish', () => {
+  const r = pyProg(`
+import sys, json, asyncio, os, tempfile, io, contextlib
+sys.path.insert(0, 'scripts')
+import narrar
+os.environ.pop('SEM_VOZ', None)
+
+async def ok_fish(*a, **k):
+    return [(0.0, 0.4, 'Oi.'), (0.4, 0.9, 'Tudo?')]
+async def nunca_edge(*a, **k):
+    raise AssertionError('o Edge não devia ser chamado com o Fish a funcionar')
+chamadas = []
+narrar._fala_trechos_fish = ok_fish
+narrar._fala_trechos = nunca_edge
+narrar.roda = lambda *a, **k: chamadas.append([str(x) for x in a])
+narrar.duracao = lambda arq: 0.9
+pasta = tempfile.mkdtemp()
+tmp = tempfile.mkdtemp()
+pedido = {"tipo": "voz", "titulo": "Teste", "texto": "Oi. Tudo?", "voz": "pt-BR-AntonioNeural", "provedorVoz": "fish", "vozFish": "eb81775a43bc469dafda02de59d13cb7", "velocidade": "+0%"}
+with contextlib.redirect_stdout(io.StringIO()):
+    asyncio.run(narrar.so_voz(pedido, pasta, tmp))
+srt = open(os.path.join(pasta, 'legendas.srt')).read()
+notas = open(os.path.join(pasta, 'notas.md')).read()
+print(json.dumps({"srt": srt, "notas": notas, "chamadas": chamadas, "travado": narrar.fish_travado()}))
+`);
+  assert.ok(r.chamadas.some(c => c[c.length - 1].endsWith('narracao.mp3')), 'pede o ffmpeg para o narracao.mp3');
+  assert.match(r.srt, /1\n00:00:00,000 --> 00:00:00,400\nOi\.\n\n2\n00:00:00,400 --> 00:00:00,900\nTudo\?\n/);
+  assert.match(r.notas, /Voz: Fish \(eb81775a43bc469dafda02de59d13cb7\) · 1 s/);
+  assert.equal(r.travado, false);
+});
+
+test('so_voz: voz Fish inválida (proxy 400) -> cai no Edge e o notas.md regista o motivo', () => {
+  const r = pyProg(`
+import sys, json, asyncio, os, tempfile, io, contextlib
+sys.path.insert(0, 'scripts')
+import narrar
+os.environ.pop('SEM_VOZ', None)
+
+async def voz_invalida(*a, **k):
+    raise narrar.ErroFish('proxy respondeu HTTP 400: Voz inválida.')
+async def ok_edge(*a, **k):
+    return [(0.0, 0.5, 'Oi.')]
+narrar._fala_trechos_fish = voz_invalida
+narrar._fala_trechos = ok_edge
+narrar.roda = lambda *a, **k: None
+narrar.duracao = lambda arq: 0.5
+pasta = tempfile.mkdtemp()
+tmp = tempfile.mkdtemp()
+pedido = {"tipo": "voz", "titulo": "Teste", "texto": "Oi.", "voz": "pt-BR-AntonioNeural", "provedorVoz": "fish", "vozFish": "id-invalido", "velocidade": "+0%"}
+with contextlib.redirect_stdout(io.StringIO()):
+    asyncio.run(narrar.so_voz(pedido, pasta, tmp))
+srt = open(os.path.join(pasta, 'legendas.srt')).read()
+notas = open(os.path.join(pasta, 'notas.md')).read()
+print(json.dumps({"srt": srt, "notas": notas, "travado": narrar.fish_travado()}))
+`);
+  assert.match(r.srt, /Oi\./, 'a legenda sai na mesma, com a voz do Edge');
+  assert.match(
+    r.notas,
+    /Voz: pt-BR-AntonioNeural \(Edge — Fish indisponível: proxy respondeu HTTP 400: Voz inválida\.\)/
+  );
+  assert.equal(r.travado, true);
+});
+
+test('so_voz: com provedor edge o Fish nem é tentado; Fish 502 -> cai no Edge', () => {
+  const r = pyProg(`
+import sys, json, asyncio, os, tempfile, io, contextlib
+sys.path.insert(0, 'scripts')
+import narrar
+os.environ.pop('SEM_VOZ', None)
+
+async def nunca_fish(*a, **k):
+    raise AssertionError('o Fish não devia ser chamado com provedor edge')
+async def falha_502(*a, **k):
+    raise narrar.ErroFish('proxy respondeu HTTP 502: O Fish demorou demais. Tente de novo.')
+async def ok_edge(*a, **k):
+    return [(0.0, 0.5, 'Oi.')]
+narrar._fala_trechos = ok_edge
+narrar.roda = lambda *a, **k: None
+narrar.duracao = lambda arq: 0.9
+narrar._fala_trechos_fish = nunca_fish
+pasta_a = tempfile.mkdtemp()
+with contextlib.redirect_stdout(io.StringIO()):
+    asyncio.run(narrar.so_voz({"tipo": "voz", "titulo": "Teste", "texto": "Oi.", "voz": "pt-BR-AntonioNeural", "velocidade": "+0%"}, pasta_a, tempfile.mkdtemp()))
+notas_a = open(os.path.join(pasta_a, 'notas.md')).read()
+travado_a = narrar.fish_travado()
+narrar._fala_trechos_fish = falha_502
+pasta_b = tempfile.mkdtemp()
+with contextlib.redirect_stdout(io.StringIO()):
+    asyncio.run(narrar.so_voz({"tipo": "voz", "titulo": "Teste", "texto": "Oi.", "voz": "pt-BR-AntonioNeural", "provedorVoz": "fish", "vozFish": "eb81775a43bc469dafda02de59d13cb7", "velocidade": "+0%"}, pasta_b, tempfile.mkdtemp()))
+notas_b = open(os.path.join(pasta_b, 'notas.md')).read()
+print(json.dumps({"notas_a": notas_a, "travado_a": travado_a, "notas_b": notas_b, "travado_b": narrar.fish_travado()}))
+`);
+  assert.match(r.notas_a, /Voz: pt-BR-AntonioNeural \(Edge\) · 1 s/);
+  assert.equal(r.travado_a, false);
+  assert.match(
+    r.notas_b,
+    /Voz: pt-BR-AntonioNeural \(Edge — Fish indisponível: proxy respondeu HTTP 502: O Fish demorou demais\. Tente de novo\.\)/
+  );
+  assert.equal(r.travado_b, true);
+});
