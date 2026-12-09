@@ -1,6 +1,6 @@
 // Cena "animacao": o que o código da IA pode usar (a API) e como ele roda.
-// O mesmo arquivo serve ao Remotion (no Chrome, criar = React.createElement) e ao teste isolado do Node (scripts/animacao-teste.mjs),
-// que roda o código antes do vídeo. As regras do código (o que ele pode escrever) ficam em scripts/regras.mjs (checaCodigo).
+// A API é compartilhada pelo Worker do Remotion e pelo teste isolado do Node (scripts/animacao-teste.mjs).
+// O Worker devolve uma árvore serializável; React cria os elementos na thread principal. Regras em scripts/regras.mjs.
 import { NEGADOS, bateComTabela, numerosDoTexto } from '../scripts/regras.mjs';
 import { COR, comUnidade, ehAno } from './estilo.js';
 
