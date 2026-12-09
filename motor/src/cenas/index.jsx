@@ -2,7 +2,7 @@
 // As animações dos números começam quando a voz chega ao número (momentoNumero), para imagem e fala andarem juntas.
 import React from 'react';
 import brasil from '@svg-maps/brazil';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { continueRender, delayRender, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { compila, montaApi } from '../animacao.js';
 import { COR, comUnidade, curto, ehAno, formata, urlBonita } from '../estilo.js';
 import { ufDoMunicipio } from '../../scripts/regras.mjs';
