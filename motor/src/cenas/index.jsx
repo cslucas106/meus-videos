@@ -598,57 +598,91 @@ export const Fontes = ({ dados, titulo, temMapa, temMalha, musica, livre, fotos 
   );
 };
 
-/* Cena "animacao": desenho feito pelo código da IA (src/animacao.js). Se o código der erro em qualquer quadro, a cena mostra só o
-   título, como a cena texto (o vídeo nunca para por causa dela). */
-const compiladas = new Map();
-class Guarda extends React.Component {
-  constructor(p) {
-    super(p);
-    this.state = { erro: false };
-  }
-  static getDerivedStateFromError() {
-    return { erro: true };
-  }
-  render() {
-    return this.state.erro ? this.props.reserva : this.props.children;
-  }
-}
+/* Cena "animacao": o código da IA roda em Web Worker, nunca na thread que desenha o vídeo.
+   Se exceder o tempo, falhar ou devolver uma estrutura inválida, a cena usa o título como reserva. */
+const TEMPO_MAXIMO_MS = 400;
+const reconstrui = no => {
+  if (no == null || typeof no === 'string' || typeof no === 'number' || typeof no === 'boolean') return no;
+  if (!no || typeof no !== 'object' || typeof no.tag !== 'string' || !Array.isArray(no.filhos)) return null;
+  return React.createElement(no.tag, no.props || {}, ...no.filhos.map(reconstrui));
+};
+
 export const Animacao = ({ cena, dados }) => {
   const u = useU();
   const vertical = useVertical();
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
+  const [resultado, setResultado] = React.useState(null);
   const reserva = <Texto cena={{ texto: cena.titulo }} />;
   const L = width - 180 * u,
     A = vertical ? height - 900 * u : height - 520 * u;
-  let el = null;
-  try {
-    if (!compiladas.has(cena.codigo)) compiladas.set(cena.codigo, compila(cena.codigo));
-    const { api, ehPeca } = montaApi({
-      f: frame,
-      fps,
-      dur: cena.frames || 4 * fps,
-      L,
-      A,
-      u,
-      vertical,
-      cor: { ...COR, barras: [...COR.barras] },
-      tabela: Object.values(dados),
-      ids: cena.dados || [],
-      criar: React.createElement,
-      spring
-    });
-    const r = compiladas.get(cena.codigo)(api);
-    if (ehPeca(r)) el = r;
-  } catch (e) {
-    console.error('Animação da IA com erro:', e && e.message);
+
+  React.useEffect(() => {
+    let encerrado = false;
+    let concluido = false;
+    let worker;
+    const handle = delayRender('Executando animação isolada');
+    const finalizar = resultado => {
+      if (encerrado || concluido) return;
+      concluido = true;
+      setResultado({ frame, codigo: cena.codigo, ...resultado });
+      continueRender(handle);
+    };
+    try {
+      worker = new Worker(new URL('../animacao.worker.js', import.meta.url), { type: 'module' });
+      const limite = setTimeout(() => {
+        worker.terminate();
+        finalizar({ erro: 'tempo máximo de execução excedido' });
+      }, TEMPO_MAXIMO_MS);
+      worker.onmessage = evento => {
+        clearTimeout(limite);
+        worker.terminate();
+        if (evento.data?.erro) finalizar({ erro: evento.data.erro });
+        else finalizar({ arvore: evento.data?.arvore ?? null });
+      };
+      worker.onerror = evento => {
+        clearTimeout(limite);
+        worker.terminate();
+        finalizar({ erro: evento.message || 'falha no worker de animação' });
+      };
+      worker.postMessage({
+        codigo: cena.codigo,
+        frame,
+        fps,
+        dur: cena.frames || 4 * fps,
+        L,
+        A,
+        u,
+        vertical,
+        cor: { ...COR, barras: [...COR.barras] },
+        tabela: Object.values(dados),
+        ids: cena.dados || []
+      });
+    } catch (erro) {
+      worker?.terminate();
+      finalizar({ erro: erro?.message || 'não foi possível iniciar o worker' });
+    }
+    return () => {
+      encerrado = true;
+      worker?.terminate();
+      if (!concluido) {
+        concluido = true;
+        continueRender(handle);
+      }
+    };
+  }, [frame, cena.codigo, cena.frames, cena.dados, fps, L, A, u, vertical, dados]);
+
+  const atual = resultado?.frame === frame && resultado?.codigo === cena.codigo;
+  const el = atual && resultado.arvore ? reconstrui(resultado.arvore) : null;
+  if (!el) {
+    if (atual && resultado.erro) console.warn('Animação da IA substituída:', resultado.erro);
+    return reserva;
   }
-  if (!el) return reserva;
   return (
     <Palco>
       <Cabeca texto={cena.titulo} />
       <div style={{ width: L, height: A, position: 'relative', overflow: 'hidden', flex: 'none' }}>
-        <Guarda reserva={null}>{el}</Guarda>
+        {el}
       </div>
       <Rodape lista={lista(cena, dados)} />
     </Palco>
