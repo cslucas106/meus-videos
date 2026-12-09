@@ -74,11 +74,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: motor/requirements.txt
 
       - name: Instala as ferramentas
         timeout-minutes: 10
         run: |
-          bash scripts/instala.sh edge-tts==7.3.1 "numpy>=2,<3"
+          bash scripts/instala.sh -r requirements.txt
           npm ci --no-audit --no-fund
 
       - name: 1/4 Confere os números do roteiro
@@ -164,7 +166,7 @@ jobs:
 
       - name: 3/4 Desenha as cenas (Remotion)
         if: env.MODO != 'storyboard' && env.MODO != 'trocar-narracao'
-        run: npx remotion render src/index.jsx Video out/video-sem-audio.mp4 --props=out/props.json
+        run: npx remotion render src/index.jsx Video out/video-sem-audio.mp4 --props=out/props.json --concurrency=4
 
       - name: 4/4 Junta vídeo, voz e trilha
         if: env.MODO != 'storyboard'
