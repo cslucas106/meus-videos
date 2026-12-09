@@ -600,7 +600,7 @@ export const Fontes = ({ dados, titulo, temMapa, temMalha, musica, livre, fotos 
 
 /* Cena "animacao": o código da IA roda em Web Worker, nunca na thread que desenha o vídeo.
    Se exceder o tempo, falhar ou devolver uma estrutura inválida, a cena usa o título como reserva. */
-const TEMPO_MAXIMO_MS = 400;
+const TEMPO_MAXIMO_MS = 1000;
 const reconstrui = no => {
   if (no == null || typeof no === 'string' || typeof no === 'number' || typeof no === 'boolean') return no;
   if (!no || typeof no !== 'object' || typeof no.tag !== 'string' || !Array.isArray(no.filhos)) return null;
