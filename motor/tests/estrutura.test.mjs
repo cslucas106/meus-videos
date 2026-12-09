@@ -97,3 +97,17 @@ test('Rodape: sem fonte não imprime nada (modo sem conferência)', () => {
   );
   assert.match(base, /if \(!fontes\.length\) return null/, 'lista vazia não imprime "Fonte:"');
 });
+
+
+test('animações geradas são executadas em Worker com prazo e fallback', () => {
+  const cena = readFileSync(new URL('../src/cenas/index.jsx', import.meta.url), 'utf8');
+  const worker = readFileSync(new URL('../src/animacao.worker.js', import.meta.url), 'utf8');
+  assert.match(cena, /new Worker\(new URL\('\.\.\/animacao\.worker\.js', import\.meta\.url\)/);
+  assert.match(cena, /TEMPO_MAXIMO_MS = 400/);
+  assert.match(cena, /worker\.terminate\(\)/);
+  assert.match(cena, /continueRender\(handle\)/);
+  assert.match(worker, /self\.onmessage/);
+  assert.match(worker, /compila\(p\.codigo\)\(api\)/);
+  assert.match(worker, /self\.postMessage\(\{ arvore \}\)/);
+  assert.match(cena, /<Texto cena=\{\{ texto: cena\.titulo \}\} \/>/);
+});
