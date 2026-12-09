@@ -1,11 +1,12 @@
-// Baixa as fotos do Wikimedia Commons das cenas (cena.foto) para public/fundos/foto-N.jpg e marca cena.imagem.
+// Baixa as fotos do Wikimedia Commons, Pixabay ou NASA das cenas para public/fundos e marca cena.imagem.
 // Uso: node scripts/fotos.mjs out/pedido.json public/fundos
 // O app (1.13.0+) já baixa as fotos e grava em videos/<nome>/fundos/foto-N.jpg (com cena.imagem): essas ficam como estão.
 // A Wikimedia costuma responder 429 aos servidores do GitHub, por isso o app baixa antes; aqui é só a segunda chance.
-// Só baixa de https://upload.wikimedia.org (o resto é recusado). Foto que não baixar: a cena fica sem imagem, com aviso.
+// Só aceita HTTPS dos hosts autorizados; cada redirecionamento é validado e o limite de 15 MB é aplicado durante o download.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fotoValida } from './regras.mjs';
+import { baixaFotoSegura } from './baixar-foto.mjs';
 
 const [arq, pasta] = process.argv.slice(2);
 if (!arq || !pasta) {
@@ -14,7 +15,6 @@ if (!arq || !pasta) {
 }
 const pedido = JSON.parse(readFileSync(arq, 'utf8'));
 mkdirSync(pasta, { recursive: true });
-const MAX = 15 * 1024 * 1024;
 // numeração das fotos baixadas aqui continua depois das que o app mandou (foto-1, foto-2…)
 let n = Math.max(
   0,
@@ -38,22 +38,15 @@ for (const [i, c] of (pedido.cenas || []).entries()) {
   let ok = false;
   for (let t = 1; t <= 3 && !ok; t++) {
     try {
-      const r = await fetch(c.foto.url, {
-        headers: { 'User-Agent': 'meus-videos/1.0 (PocketCode AI; github.com/cslucas106/meus-videos)' },
-        signal: AbortSignal.timeout(30000)
-      });
-      const tipo = r.headers.get('content-type') || '';
-      if (!r.ok || !/^image\/(jpeg|png)/.test(tipo)) throw new Error(`resposta ${r.status} ${tipo}`);
-      const buf = Buffer.from(await r.arrayBuffer());
-      if (buf.length > MAX) throw new Error('arquivo grande demais');
-      const nome = `foto-${++n}.${/png/.test(tipo) ? 'png' : 'jpg'}`;
-      writeFileSync(join(pasta, nome), buf);
+      const { buffer, contentType } = await baixaFotoSegura(c.foto.url);
+      const nome = `foto-${++n}.${contentType === 'image/png' ? 'png' : 'jpg'}`;
+      writeFileSync(join(pasta, nome), buffer);
       c.imagem = nome;
       ok = true;
-      console.log(`Cena ${i + 1}: ${nome} (${Math.round(buf.length / 1024)} KB) · ${c.foto.autor} · ${c.foto.licenca}`);
+      console.log(`Cena ${i + 1}: ${nome} (${Math.round(buffer.length / 1024)} KB) · ${c.foto.autor} · ${c.foto.licenca}`);
     } catch (e) {
       console.log(`Cena ${i + 1}: tentativa ${t} falhou: ${e.message}`);
-      // 429 = a Wikimedia pediu para esperar: espera mais (até 20 s)
+      // 429 = a fonte pediu para esperar: espera mais (até 20 s)
       const espera = /resposta 429/.test(e.message) ? 7000 * t : 2000 * t;
       await new Promise(ok2 => setTimeout(ok2, Math.min(20000, espera)));
     }
