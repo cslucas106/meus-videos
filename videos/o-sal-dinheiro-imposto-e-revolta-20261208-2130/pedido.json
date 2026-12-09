@@ -1,0 +1,227 @@
+{
+  "versao": 1,
+  "titulo": "O sal: dinheiro, imposto e revolta",
+  "formato": "vertical",
+  "voz": "pt-BR-ThalitaMultilingualNeural",
+  "velocidade": "+0%",
+  "musica": "lofi",
+  "musicaVolume": 100,
+  "legenda": "animada",
+  "livre": true,
+  "avisoIA": false,
+  "falarFontes": false,
+  "mostrarFontes": true,
+  "tema": "jornal",
+  "efeitos": "suave",
+  "dados": [],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "Por que o sal já foi motivo de imposto e de revolta?",
+      "subtitulo": "Uma história de dinheiro, poder e comida",
+      "narracao": "Por que o sal já foi motivo de imposto e de revolta?",
+      "transicao": "deslizar",
+      "fotoBusca": "salt evaporation pond",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Salt_evaporation_pond_in_Sabu_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/6/61/Salt_evaporation_pond_in_Sabu_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Salt_evaporation_pond_in_Sabu_Island.jpg",
+        "autor": "Government of Sabu Raijua Regency",
+        "licenca": "Public domain",
+        "titulo": "Salt evaporation pond in Sabu Island",
+        "largura": 1200,
+        "altura": 900
+      }
+    },
+    {
+      "tipo": "texto",
+      "texto": "Antes da geladeira, o sal era o que segurava a comida por mais tempo.",
+      "narracao": "Antes da geladeira, o sal era o que segurava a comida por mais tempo.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que o sal já foi",
+      "itens": [
+        "Conservante de carne e de peixe",
+        "Moeda: barras de sal na Etiópia",
+        "Rota: caravanas cruzavam o deserto",
+        "Imposto: o sal pagou reis"
+      ],
+      "narracao": "O sal já foi conservante, moeda, rota e imposto.",
+      "transicao": "subir",
+      "fotoBusca": "salt crystal",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Rock_crystal_salt_lamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/4/46/Rock_crystal_salt_lamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Rock_crystal_salt_lamp.jpg",
+        "autor": "Luz",
+        "licenca": "CC BY 2.0",
+        "titulo": "Rock crystal salt lamp",
+        "largura": 1200,
+        "altura": 1600
+      }
+    },
+    {
+      "tipo": "texto",
+      "texto": "Quem controlava o sal controlava o mapa.",
+      "narracao": "Quem controlava o sal controlava o mapa.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Roma e o sal",
+      "itens": [
+        "A Via Salária levava sal do Tibre ao Adriático",
+        "A palavra salário vem do latim sal",
+        "Sal era item de despensa do império"
+      ],
+      "narracao": "Em Roma, o sal virou estrada, palavra e rotina.",
+      "transicao": "subir",
+      "fotoBusca": "ancient Roman road",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Via_Flaminia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/6/65/Via_Flaminia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Via_Flaminia.jpg",
+        "autor": "it:Utente:EH101",
+        "licenca": "CC BY-SA 3.0",
+        "titulo": "Via Flaminia",
+        "largura": 888,
+        "altura": 877
+      }
+    },
+    {
+      "tipo": "texto",
+      "texto": "No Saara, o sal viajava em placas cortadas em bloco.",
+      "narracao": "No Saara, o sal viajava em placas cortadas em bloco.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Sal no deserto",
+      "itens": [
+        "Placas de sal seguiam em caravanas de camelos",
+        "Sal do Saara trocado por ouro e tecido",
+        "Barras de sal como dinheiro na Etiópia"
+      ],
+      "narracao": "No deserto, o sal era carga, troca e dinheiro.",
+      "transicao": "subir",
+      "somBusca": "desert wind",
+      "fotoBusca": "camel caravan Sahara",
+      "foto": {
+        "url": "https://pixabay.com/get/g33f5def0e4a5ee5fc324d5c0fc1bda5816745ce71b1882cbb1067ec5cded39359dcf5fef821802fc2dc7e112f4e1c14deb2c14348a7887a52f791421a9c81b2a_1280.jpg",
+        "miniatura": "https://pixabay.com/get/g3a5a6a5d32b355311c6306fa823acd76a8143646d57f731821bf9a72de05850749cbd629f2cc4030a0fa3b0ed7e05405596a3c19c39fa9cf8b503e4210c7b457_640.jpg",
+        "pagina": "https://pixabay.com/photos/camels-sand-dunes-desert-sahara-4134934/",
+        "autor": "Wolfgang_Hasselmann",
+        "licenca": "Licença Pixabay",
+        "titulo": "camels, sand dunes, desert, sahara, animals, sand, dry, hot, nature, dune, morocco, africa, adventure, barren, hike, tra",
+        "largura": 6000,
+        "altura": 4000,
+        "fonte": "Pixabay"
+      }
+    },
+    {
+      "tipo": "texto",
+      "texto": "Na Europa, o sal virou imposto. E o imposto virou raiva.",
+      "narracao": "Na Europa, o sal virou imposto. E o imposto virou raiva.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O imposto do sal",
+      "itens": [
+        "Na França, a gabelle cobrava o sal do rei",
+        "O preço mudava de província para província",
+        "Contrabandistas de sal eram perseguidos"
+      ],
+      "narracao": "Na França, a gabelle transformou o sal em símbolo de privilégio.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Mas foi na Índia que o sal virou protesto.",
+      "narracao": "Mas foi na Índia que o sal virou protesto.",
+      "transicao": "subir"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "A marcha do sal",
+      "itens": [
+        "Gandhi caminhou até a costa para colher sal do mar",
+        "A caminhada desafiou o monopólio britânico",
+        "Aconteceu nos anos 30, e virou marco da independência"
+      ],
+      "narracao": "Nos anos 30, Gandhi caminhou até o mar e colheu sal para desafiar um império.",
+      "transicao": "deslizar",
+      "fotoBusca": "Gandhi salt march",
+      "foto": {
+        "url": "https://pixabay.com/get/g00001f8ac9ecda3a055076df27ac348c08b142517631a93db9ab81c8ae33eca643331d6e0fa5600adc479d6cecf52576a56b17df2188e125b1e5ed48f1d55e09_1280.jpg",
+        "miniatura": "https://pixabay.com/get/g9b27d1c2294f90b53400520af4c3a48394342c52f56eef8dfb8be3b73d4975c0882f86ca30e4fa567557b895d61820eb6401b93396fee25e81be818bb0505351_640.jpg",
+        "pagina": "https://pixabay.com/photos/salt-field-province-vietnam-work-3344508/",
+        "autor": "Quangpraha",
+        "licenca": "Licença Pixabay",
+        "titulo": "salt, field, province, vietnam, work, sunlight, workers, farm, morning, tradition, labor, harvest, evaporation, salt, sa",
+        "largura": 5760,
+        "altura": 3840,
+        "fonte": "Pixabay"
+      }
+    },
+    {
+      "tipo": "texto",
+      "texto": "Colher o próprio sal virou um ato político.",
+      "narracao": "Colher o próprio sal virou um ato político.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "De onde vem o sal",
+      "itens": [
+        "Sal marinho: a água do mar evapora e deixa cristais",
+        "Sal-gema: minas de mares que secaram",
+        "Sal de cozinha é cloreto de sódio"
+      ],
+      "narracao": "Todo sal vem do mar ou de mares que já secaram.",
+      "transicao": "subir",
+      "somBusca": "ocean waves",
+      "fotoBusca": "halite crystal",
+      "foto": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Halite_crystals_%28four%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "miniatura": "https://upload.wikimedia.org/wikipedia/commons/6/67/Halite_crystals_%28four%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "fonte": "Wikimedia Commons",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Halite_crystals_(four).jpg",
+        "autor": "James St. John",
+        "licenca": "CC BY 2.0",
+        "titulo": "Halite crystals (four)",
+        "largura": 1092,
+        "altura": 1003
+      }
+    },
+    {
+      "tipo": "texto",
+      "texto": "Hoje o sal custa pouco. E por isso esquecemos o que ele já foi.",
+      "narracao": "Hoje o sal custa pouco. E por isso esquecemos o que ele já foi.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O sal hoje",
+      "itens": [
+        "Tempera e conserva",
+        "Derrete gelo nas estradas no inverno",
+        "É matéria-prima da indústria química"
+      ],
+      "narracao": "Hoje o sal tempera, derrete gelo e alimenta a indústria.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Da Via Salária ao saleiro: o sal já foi dinheiro, imposto e revolta. Vale lembrar disso ao temperar.",
+      "narracao": "Da Via Salária ao saleiro: o sal já foi dinheiro, imposto e revolta. Vale lembrar disso ao temperar.",
+      "transicao": "subir"
+    }
+  ],
+  "sonsVolume": 50
+}
