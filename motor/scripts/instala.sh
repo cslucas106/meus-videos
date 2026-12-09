@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instala o ffmpeg (apt) e as bibliotecas Python pedidas (pip) no GitHub Actions.
-# Uso: bash scripts/instala.sh edge-tts==7.3.1 "numpy>=2,<3"
+# Uso: bash scripts/instala.sh -r requirements.txt (as versões vivem em motor/requirements.txt)
 #
 # Os espelhos do apt às vezes travam (uma narração ficou mais de 8 minutos parada no apt-get update).
 # Por isso cada comando tem tempo máximo e é repetido até 4 vezes (num teste, o 1º download travou e o 2º levou 50 s);
