@@ -38,7 +38,9 @@ test('permite redirecionamento entre hosts autorizados', async () => {
 
 test('recusa content-length acima do limite antes de ler o corpo', async () => {
   let lido = false;
-  const body = new ReadableStream({ pull(c) { lido = true; c.enqueue(new Uint8Array([1])); c.close(); } });
+  const body = new ReadableStream({
+    pull(c) { lido = true; c.enqueue(new Uint8Array([1])); c.close(); }
+  }, { highWaterMark: 0 });
   const fakeFetch = async () => new Response(body, { status: 200, headers: {
     'content-type': 'image/jpeg', 'content-length': '11'
   }});
@@ -51,7 +53,7 @@ test('interrompe o stream assim que excede o limite, mesmo sem content-length', 
   const body = new ReadableStream({
     pull(c) { c.enqueue(new Uint8Array(8)); },
     cancel() { cancelado = true; }
-  });
+  }, { highWaterMark: 0 });
   const fakeFetch = async () => new Response(body, { status: 200, headers: { 'content-type': 'image/png' } });
   await assert.rejects(() => baixaFotoSegura(URL_OK, { fetchImpl: fakeFetch, maxBytes: 10 }), /maior que 15 MB/);
   assert.equal(cancelado, true);
