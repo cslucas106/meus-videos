@@ -567,7 +567,10 @@ export const Fontes = ({ dados, titulo, temMapa, temMalha, musica, livre, fotos 
           <div style={{ fontSize: 26 * u, color: COR.suave, lineHeight: 1.35 }}>
             <b style={{ color: COR.texto }}>Fotos:</b>{' '}
             {[...new Map(fotos.map(f => [f.pagina, f])).values()]
-              .map(f => `${f.autor} (${f.licenca}, ${f.fonte || 'Wikimedia Commons'})`)
+              .map(
+                f =>
+                  `${f.autor} (${[f.licenca && !/^confira a licença na fonte$/i.test(f.licenca) ? f.licenca : '', f.fonte || 'Wikimedia Commons'].filter(Boolean).join(', ')})`
+              )
               .join(' · ')}
           </div>
         </Sobe>

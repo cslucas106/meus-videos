@@ -500,6 +500,12 @@ def url_bonita(u):
     return f"https://{m.group(1)}/wiki/{urllib.parse.unquote(m.group(2)).replace(' ', '_')}" if m else (u or "")
 
 
+def licenca_credito(ft):
+    """Licença que vai no crédito; vazia ou a frase antiga do Brave não aparece."""
+    lic = str(ft.get("licenca") or "").strip()
+    return "" if lic.lower() == "confira a licença na fonte" else lic
+
+
 def fotos_do_pedido(pedido):
     """Fotos do Commons que entraram no vídeo (uma vez cada), para o crédito."""
     vistas, out = set(), []
@@ -563,7 +569,7 @@ def texto_do_post(pedido, fontes):
         partes.append("Fontes: " + "; ".join(sorted({fonte for (fonte, _url) in fontes})))
     fotos = fotos_do_pedido(pedido)
     if fotos:
-        partes.append("Fotos: " + "; ".join(f"{ft['autor']} ({ft['licenca']}, {ft.get('fonte') or 'Wikimedia Commons'})" for ft in fotos))
+        partes.append("Fotos: " + "; ".join(f"{ft['autor']} ({', '.join(x for x in [licenca_credito(ft), ft.get('fonte') or 'Wikimedia Commons'] if x)})" for ft in fotos))
     sons = sons_do_pedido(pedido)
     if sons:
         partes.append("Sons: " + "; ".join(f"{s['autor']} ({s['licenca']}, Freesound)" for s in sons))
@@ -721,7 +727,7 @@ async def principal_troca(pedido, pasta):
         if fotos:
             f.write("\n### Fotos\n\n")
             for ft in fotos:
-                f.write(f"- [{ft['autor']}]({ft['pagina']}) · {ft['licenca']} · {ft.get('fonte') or 'Wikimedia Commons'}\n")
+                f.write(f"- [{ft['autor']}]({ft['pagina']}){' · ' + licenca_credito(ft) if licenca_credito(ft) else ''} · {ft.get('fonte') or 'Wikimedia Commons'}\n")
         sons = sons_do_pedido(pedido)
         if sons:
             f.write("\n### Sons de ambiente (Freesound)\n\n")
@@ -827,7 +833,7 @@ async def principal(entrada, pasta):
         if fotos:
             f.write("\n### Fotos\n\n")
             for ft in fotos:
-                f.write(f"- [{ft['autor']}]({ft['pagina']}) · {ft['licenca']} · {ft.get('fonte') or 'Wikimedia Commons'}\n")
+                f.write(f"- [{ft['autor']}]({ft['pagina']}){' · ' + licenca_credito(ft) if licenca_credito(ft) else ''} · {ft.get('fonte') or 'Wikimedia Commons'}\n")
         sons = sons_do_pedido(pedido)
         if sons:
             f.write("\n### Sons de ambiente (Freesound)\n\n")

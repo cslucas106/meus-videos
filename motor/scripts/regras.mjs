@@ -92,12 +92,13 @@ export const MAX_ITENS = 6; // eventos da linha do tempo e itens da lista
 export const MAX_ITEM = 120; // letras de cada evento/item
 export const MAX_POST = 700; // letras do texto do post (kit para postar)
 export const TEMAS = ['escuro', 'neon', 'jornal', 'natureza', 'pop'];
-export const MAX_FOTOS = 6;
+export const MAX_FOTOS = MAX_CENAS; // uma foto por cena, no máximo (antes eram 6 por vídeo; o upload já aceitava 10)
 /**
  * Foto de uma cena (o app baixa; o crédito vai na cena e no fim do vídeo). Duas formas:
  * - Wikimedia Commons, Pixabay ou NASA: só licença livre, dos domínios dessas fontes;
- * - Brave (motor principal): qualquer imagem dos resultados, de qualquer site público https, com a página de origem,
- *   o site como autor e a licença para conferir na fonte (o Brave não garante licença livre).
+ * - Brave (motor principal): qualquer imagem dos resultados, de qualquer site público https, com a página de origem
+ *   e o site como autor. A licenca vai vazia (o aviso de conferir a licença fica só na tela de busca do app, não no
+ *   crédito do vídeo); pedidos antigos, com a frase "Confira a licença na fonte", continuam válidos.
  */
 export function fotoValida(f) {
   if (!f || typeof f !== 'object') return false;
@@ -117,7 +118,7 @@ export function fotoValida(f) {
     return (
       publico(f.url) &&
       publico(f.pagina) &&
-      /^confira a licença na fonte$/i.test(f.licenca.trim()) &&
+      /^(|confira a licença na fonte)$/i.test(f.licenca.trim()) &&
       (f.assinatura == null ||
         (typeof f.assinatura === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(f.assinatura))) &&
       (f.miniatura == null ||

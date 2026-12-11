@@ -70,7 +70,10 @@ export function montaLeiame(pedido, versoes) {
     const fotos = [...new Map((pedido.cenas || []).filter(c => c && c.foto).map(c => [c.foto.pagina, c.foto])).values()];
     if (fotos.length) {
       l.push('## Fotos', '');
-      for (const f of fotos) l.push(`- [${f.autor}](${f.pagina}) · ${f.licenca} · ${f.fonte || 'Wikimedia Commons'}`);
+      for (const f of fotos)
+      l.push(
+        `- [${f.autor}](${f.pagina})${f.licenca && !/^confira a licença na fonte$/i.test(f.licenca) ? ' · ' + f.licenca : ''} · ${f.fonte || 'Wikimedia Commons'}`
+      );
       l.push('');
     }
     const sons = [...new Map((pedido.cenas || []).filter(c => c && c.som).map(c => [c.som.pagina, c.som])).values()];

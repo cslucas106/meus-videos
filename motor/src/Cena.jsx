@@ -6,7 +6,8 @@ import { Legenda } from './Legenda.jsx';
 
 export const TRANSICOES = ['deslizar', 'zoom', 'subir', 'corte'];
 
-/** Crédito da foto (Wikimedia Commons, Pixabay ou NASA: foto.fonte), pequeno, no pé da tela (abaixo da legenda) */
+/** Crédito da foto, pequeno, no pé da tela (abaixo da legenda). Licença vazia ou a frase antiga do Brave
+    ("Confira a licença na fonte") não aparece: fica só autor/site e a fonte. */
 const Credito = ({ foto }) => {
   const { width, height } = useVideoConfig();
   const u = Math.min(width, height) / 1080;
@@ -26,7 +27,9 @@ const Credito = ({ foto }) => {
         textOverflow: 'ellipsis'
       }}
     >
-      Foto: {foto.autor} · {foto.licenca} · {foto.fonte || 'Wikimedia Commons'}
+      Foto: {foto.autor}
+      {foto.licenca && !/^confira a licença na fonte$/i.test(foto.licenca) ? ` · ${foto.licenca}` : ''} ·{' '}
+      {foto.fonte || 'Wikimedia Commons'}
     </div>
   );
 };
