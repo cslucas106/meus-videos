@@ -1,0 +1,379 @@
+{
+  "versao": 1,
+  "titulo": "Curiosidades sobre o Tocantins",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": "0ba1afd27db44eb2b4cb27fd331b93aa",
+  "velocidade": "+10%",
+  "musica": "lofi",
+  "musicaVolume": 100,
+  "legenda": "simples",
+  "livre": true,
+  "avisoIA": false,
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "natureza",
+  "efeitos": "completo",
+  "dados": [],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "O estado mais jovem",
+      "subtitulo": "Conheça o Tocantins",
+      "narracao": "Você sabe qual é o estado mais jovem da Região Norte do Brasil?",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "texto",
+      "texto": "História recente",
+      "narracao": "O Tocantins nasceu oficialmente nos anos oitenta, desmembrado do estado de Goiás.",
+      "transicao": "zoom",
+      "fotoBusca": "Tocantins state map outline Brazil geography",
+      "fotoBuscaPt": "Mapa com o contorno do estado do Tocantins na geografia do Brasil",
+      "foto": {
+        "url": "https://stesa.com/images/500X0/2018-12-21-15471/Political_map_of_the_State_of_Tocantins_Brazil.jpg",
+        "miniatura": "https://imgs.search.brave.com/lm-5Ubz4RPlI-d0oWduQJcskdmY8HFZYpRAB4mezToA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGVz/YS5jb20vaW1hZ2Vz/LzUwMFgwLzIwMTgt/MTItMjEtMTU0NzEv/UG9saXRpY2FsX21h/cF9vZl90aGVfU3Rh/dGVfb2ZfVG9jYW50/aW5zX0JyYXppbC5q/cGc",
+        "pagina": "https://stesa.com/South-America/Brazil/Tocantins/index_en.html",
+        "autor": "stesa.com",
+        "licenca": "",
+        "titulo": "Political map of the State of Tocantins, Brazil",
+        "largura": 480,
+        "altura": 679,
+        "fonte": "Brave",
+        "assinatura": "Q_LooKx06JKXpQX4YQkqbzTxR6a73bTrK20PaLGEuYE"
+      },
+      "imagem": "foto-1.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Capital planejada",
+      "itens": [
+        "Palmas foi totalmente planejada",
+        "Construída do zero no meio do estado",
+        "Ruas largas e praças gigantescas"
+      ],
+      "narracao": "Sua capital, Palmas, é uma cidade planejada, construída do zero para ser o centro administrativo.",
+      "transicao": "deslizar",
+      "fotoBusca": "Palmas Tocantins Brazil aerial city grid streets",
+      "fotoBuscaPt": "Vista aérea da cidade de Palmas Tocantins mostrando o planejamento das ruas",
+      "foto": {
+        "url": "https://www.brol.com/wp-content/uploads/2014/09/palmas.jpg",
+        "miniatura": "https://imgs.search.brave.com/ZjNxc2YvddBPPaJ0A-AJZUG_nC9c28zHzEc1l5eDc4Q/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/YnJvbC5jb20vd3At/Y29udGVudC91cGxv/YWRzLzIwMTQvMDkv/cGFsbWFzLmpwZw",
+        "pagina": "https://www.brol.com/brazil-destinations/palmas-tocantins/",
+        "autor": "brol.com",
+        "licenca": "",
+        "titulo": "palmas",
+        "largura": 800,
+        "altura": 450,
+        "fonte": "Brave",
+        "assinatura": "_owpeAQWNpwRNENNy3B2aP78wTtpig2REhj4VYtercU"
+      },
+      "imagem": "foto-2.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "O coração do Jalapão",
+      "narracao": "O estado abriga o Jalapão, um verdadeiro oásis de cerrado com paisagens únicas.",
+      "transicao": "corte",
+      "fotoBusca": "Jalapao Tocantins Brazil sand dunes landscape",
+      "fotoBuscaPt": "Dunas de areia dourada na região do Jalapão no Tocantins Brasil",
+      "foto": {
+        "url": "https://media.gettyimages.com/id/1180282674/photo/aerial-view-of-sand-dunes-in-jalap%C3%A3o-tocantins-brazil.jpg?s=612x612&w=0&k=20&c=I0VmkQcxQ0CnOf_7WHwpFvuxAsPi4C-PY6bNJGZxsdE=",
+        "miniatura": "https://imgs.search.brave.com/urERs879NVcYx2X-w3tAVo-96wjjOrHCznVHi65711I/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTE4/MDI4MjY3NC9waG90/by9hZXJpYWwtdmll/dy1vZi1zYW5kLWR1/bmVzLWluLWphbGFw/JUMzJUEzby10b2Nh/bnRpbnMtYnJhemls/LmpwZz9zPTYxMng2/MTImdz0wJms9MjAm/Yz1JMFZta1FjeFEw/Q25PZl83V0h3cEZ2/dXhBc1BpNEMtUFk2/Yk5KR1p4c2RFPQ",
+        "pagina": "https://gettyimages.com/photos/jalapao-state-park",
+        "autor": "gettyimages.com",
+        "licenca": "",
+        "titulo": "aerial view of sand dunes in jalapão, tocantins, brazil - jalapao state park stock pictures, royalty-free photos & image",
+        "largura": 612,
+        "altura": 344,
+        "fonte": "Brave",
+        "assinatura": "dHfid79dDMSBSxATpB6eALwRLcY1BQRfKwwJKxxm2hc"
+      },
+      "imagem": "foto-3.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Paraíso das águas",
+      "itens": [
+        "Fervedouros de água cristalina",
+        "Impossível afundar devido à pressão",
+        "Rios cercados por veredas verdes"
+      ],
+      "narracao": "Lá ficam os famosos fervedouros, nascentes onde a água brota com tanta força que ninguém afunda.",
+      "transicao": "zoom",
+      "fotoBusca": "Fervedouro Bela Vista Jalapao Tocantins crystal water",
+      "fotoBuscaPt": "Fervedouro Bela Vista no Jalapao Tocantins com agua cristalina",
+      "foto": {
+        "url": "https://www.vamostrilhar.com.br/wp-content/uploads/2026/06/Tomando-banho-no-Fervedouro-Bela-Vista-Jalapao-TO-Vamos-Trilhar.avif",
+        "miniatura": "https://imgs.search.brave.com/YyNOkUSpRMYkUs9J8_-IS0os6M8_1PvjiVm4hhuW558/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dmFtb3N0cmlsaGFy/LmNvbS5ici93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyNi8wNi9U/b21hbmRvLWJhbmhv/LW5vLUZlcnZlZG91/cm8tQmVsYS1WaXN0/YS1KYWxhcGFvLVRP/LVZhbW9zLVRyaWxo/YXIuYXZpZg",
+        "pagina": "https://www.vamostrilhar.com.br/aventuras/fervedouro-bela-vista-jalapao-to/",
+        "autor": "vamostrilhar.com.br",
+        "licenca": "",
+        "titulo": "Tomando banho no Fervedouro Bela Vista - Jalapão - TO - Vamos Trilhar",
+        "largura": 768,
+        "altura": 1024,
+        "fonte": "Brave",
+        "assinatura": "l6fP7qAoppq8cdPE7TL6OwbwuFUHDG7_Wdnqn1VNoa4"
+      },
+      "imagem": "foto-4.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Artesanato de capim dourado",
+      "narracao": "Outro tesouro local é o capim dourado, um capim que brilha como ouro e vira artesanato.",
+      "transicao": "deslizar",
+      "fotoBusca": "Capim dourado handicrafts Tocantins Brazil baskets",
+      "fotoBuscaPt": "Artesanato feito de capim dourado do Tocantins em cestas e bolsas",
+      "foto": {
+        "url": "https://www.meer.com/attachments/914da0a2699c113e9c7f9cddca5f7658d445ad74/store/fill/410/615/f69fc8fd7587c3392084a737086644db9a7678481f296cf36cf01c8c9cf4/O-artesanato-com-Capim-Dourado-e-fonte-de-renda-para-comunidades-do-Jalapao-As-pecas-exclusivas.jpg",
+        "miniatura": "https://imgs.search.brave.com/-XnESK3JInK_kSSPJKmoMDyg3O2xCT-ash25Wpxrsew/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/bWVlci5jb20vYXR0/YWNobWVudHMvOTE0/ZGEwYTI2OTljMTEz/ZTljN2Y5Y2RkY2E1/Zjc2NThkNDQ1YWQ3/NC9zdG9yZS9maWxs/LzQxMC82MTUvZjY5/ZmM4ZmQ3NTg3YzMz/OTIwODRhNzM3MDg2/NjQ0ZGI5YTc2Nzg0/ODFmMjk2Y2YzNmNm/MDFjOGM5Y2Y0L08t/YXJ0ZXNhbmF0by1j/b20tQ2FwaW0tRG91/cmFkby1lLWZvbnRl/LWRlLXJlbmRhLXBh/cmEtY29tdW5pZGFk/ZXMtZG8tSmFsYXBh/by1Bcy1wZWNhcy1l/eGNsdXNpdmFzLmpw/Zw",
+        "pagina": "https://www.meer.com/pt/82793-o-artesanato-de-capim-dourado-no-tocantins",
+        "autor": "meer.com",
+        "licenca": "",
+        "titulo": "O artesanato com Capim Dourado é fonte de renda para comunidades do Jalapão. As peças exclusivas, como bijuterias e bols",
+        "largura": 410,
+        "altura": 615,
+        "fonte": "Brave",
+        "assinatura": "YrJpIcGBznBrl80wmwjeFQULlJ6lfib8KRwf9WugKx4"
+      },
+      "imagem": "foto-5.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Cultura única",
+      "itens": [
+        "Tradição passada entre gerações",
+        "Uso exclusivo da região do Jalapão",
+        "Peças valorizadas no mundo todo"
+      ],
+      "narracao": "O manejo dessa planta é protegido por leis ambientais para garantir a sustentabilidade da arte.",
+      "transicao": "subir",
+      "fotoBusca": "Matingueira village Jalapao Tocantins golden grass production",
+      "fotoBuscaPt": "Comunidade tradicional no Jalapao Tocantins produzindo peças de capim dourado",
+      "foto": {
+        "url": "https://cdn.oantagonista.com/uploads/2026/10/Artisans_producing_golden_grass_%E2%80%A6_2K_20261021144204-1280x714.jpg",
+        "miniatura": "https://imgs.search.brave.com/pMZeTwBH_ODV9825PXPvtbeFa1cUlBCKaB0147F_bbI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/b2FudGFnb25pc3Rh/LmNvbS91cGxvYWRz/LzIwMjYvMTAvQXJ0/aXNhbnNfcHJvZHVj/aW5nX2dvbGRlbl9n/cmFzc18lRTIlODAl/QTZfMktfMjAyNjEw/MjExNDQyMDQtMTI4/MHg3MTQuanBn",
+        "pagina": "https://oantagonista.com.br/ladooa/turismo/a-cidade-tocantinense-do-jalapao-famosa-mundialmente-por-concentrar-a-colheita-e-o-artesanato-exclusivo-feito-de-capim-dourado/",
+        "autor": "oantagonista.com.br",
+        "licenca": "",
+        "titulo": "A colheita e o artesanato exclusivo de capim-dourado na cidade de Mateiros, no Jalapão.",
+        "largura": 1280,
+        "altura": 714,
+        "fonte": "Brave",
+        "assinatura": "1sVv3M5rfcMrSu9xiokncdGtojcLFsgmQrAlG20uWnA"
+      },
+      "imagem": "foto-6.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Encanto do Norte",
+      "narracao": "O Tocantins mistura a vastidão do cerrado com a exuberância da Amazônia.",
+      "transicao": "corte",
+      "fotoBusca": "Ilha do Bananal Tocantins Brazil river wildlife",
+      "fotoBuscaPt": "Ilha do Bananal no Tocantins rio cercado pela natureza silvestre",
+      "foto": {
+        "url": "https://media.gettyimages.com/id/615873200/photo/bananal-island-tocantins-state-brazil-butterflies-by-the-javae-river-bananal-island-tocantins.jpg?s=612x612&w=0&k=20&c=gi9WyLo14QUdpFEnnDWFUYdIh5WRObxTGe7rXf3Gnmg=",
+        "miniatura": "https://imgs.search.brave.com/vDSh1UkrhcvCQecp-BToAPAg0Ywgp3lDOwgSFkPMN1Q/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvNjE1/ODczMjAwL3Bob3Rv/L2JhbmFuYWwtaXNs/YW5kLXRvY2FudGlu/cy1zdGF0ZS1icmF6/aWwtYnV0dGVyZmxp/ZXMtYnktdGhlLWph/dmFlLXJpdmVyLWJh/bmFuYWwtaXNsYW5k/LXRvY2FudGlucy5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/Z2k5V3lMbzE0UVVk/cEZFbm5EV0ZVWWRJ/aDVXUk9ieFRHZTdy/WGYzR25tZz0",
+        "pagina": "https://gettyimages.com/photos/tocantins-river",
+        "autor": "gettyimages.com",
+        "licenca": "",
+        "titulo": "Butterflies by the Javae River, Bananal Island, Tocantins State, Amazon, Brazil.",
+        "largura": 612,
+        "altura": 283,
+        "fonte": "Brave",
+        "assinatura": "QArOk9ZPCacavc9abtU8GwKQAeErhAzPcJpKOdZLVwk"
+      },
+      "imagem": "foto-7.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Biodiversidade",
+      "itens": [
+        "Maior ilha fluvial do mundo",
+        "Fauna rica com botos e jacarés",
+        "Refúgio ecológico intocado"
+      ],
+      "narracao": "Na Ilha do Bananal, considerada a maior ilha fluvial do planeta, a natureza reina absoluta.",
+      "transicao": "zoom",
+      "fotoBusca": "Bananal Island Tocantins aerial river forest",
+      "fotoBuscaPt": "Ilha do Bananal vista de cima mostrando rios e floresta tropical",
+      "foto": {
+        "url": "https://media.gettyimages.com/id/524047114/photo/bananal-island-tocantins-state-brazil-preserved-riverside-and-dense-forest-along-javae-river.jpg?s=612x612&w=0&k=20&c=o37wlxe6wRe2hIwj06Q6gFk0VzSSBSafUCJxe8eNwy0=",
+        "miniatura": "https://imgs.search.brave.com/jn3e15yaXGDSpGxsvyZipp6jj5Nj831GNFKXyRjILnE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvNTI0/MDQ3MTE0L3Bob3Rv/L2JhbmFuYWwtaXNs/YW5kLXRvY2FudGlu/cy1zdGF0ZS1icmF6/aWwtcHJlc2VydmVk/LXJpdmVyc2lkZS1h/bmQtZGVuc2UtZm9y/ZXN0LWFsb25nLWph/dmFlLXJpdmVyLmpw/Zz9zPTYxMng2MTIm/dz0wJms9MjAmYz1v/Mzd3bHhlNndSZTJo/SXdqMDZRNmdGazBW/elNTQlNhZlVDSnhl/OGVOd3kwPQ",
+        "pagina": "https://gettyimages.com/photos/tocantins-river",
+        "autor": "gettyimages.com",
+        "licenca": "",
+        "titulo": "Preserved riverside and dense forest along Javae River bank in Bananal Island, Tocantins State, Amazon rainforest, Brazi",
+        "largura": 612,
+        "altura": 254,
+        "fonte": "Brave",
+        "assinatura": "hrPskdvWBbIjGJq-znn1K2XvKzi6FQcF1CHAoW8RTwo"
+      },
+      "imagem": "foto-8.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Praias de água doce",
+      "narracao": "Mesmo sem litoral marinho, o estado surpreende com praias fluviais de água doce.",
+      "transicao": "deslizar",
+      "fotoBusca": "Araguaia river beach Tocantins Brazil sunset",
+      "fotoBuscaPt": "Praia de agua doce no rio Araguaia no Tocantins ao pôr do sol",
+      "foto": {
+        "url": "https://media.gettyimages.com/id/1404555325/photo/sunset-graciosa-beach-palmas-lake-tocantins-river-palmas-tocantins-brazil.jpg?s=612x612&w=0&k=20&c=Ew-aA3VVlo52rtlhcanw2R4kBkpKmj6GNlIdY5dxkiM=",
+        "miniatura": "https://imgs.search.brave.com/7Xh_Og0kDFPrvedn9QGYimlkFd8jkr3w0F1T_EaiI9c/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTQw/NDU1NTMyNS9waG90/by9zdW5zZXQtZ3Jh/Y2lvc2EtYmVhY2gt/cGFsbWFzLWxha2Ut/dG9jYW50aW5zLXJp/dmVyLXBhbG1hcy10/b2NhbnRpbnMtYnJh/emlsLmpwZz9zPTYx/Mng2MTImdz0wJms9/MjAmYz1Fdy1hQTNW/VmxvNTJydGxoY2Fu/dzJSNGtCa3BLbWo2/R05sSWRZNWR4a2lN/PQ",
+        "pagina": "https://gettyimages.com/photos/tocantins-river?page=2",
+        "autor": "gettyimages.com",
+        "licenca": "",
+        "titulo": "Sunset, Graciosa Beach, Palmas Lake, Tocantins River, Palmas, Tocantins, Brazil.",
+        "largura": 612,
+        "altura": 406,
+        "fonte": "Brave",
+        "assinatura": "yQJf7G3frDb19dfo9HDQ-K8YUbG6Msijk6kvBzJ9500"
+      },
+      "imagem": "foto-9.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Rio Araguaia",
+      "itens": [
+        "Temporada de praias no meio do ano",
+        "Areias brancas e sol forte",
+        "Destino turístico muito procurado"
+      ],
+      "narracao": "Durante a estação seca, o Rio Araguaia revela praias paradisíacas que atraem milhares de visitantes.",
+      "transicao": "subir",
+      "fotoBusca": "Araguaia river sand banks Tocantins Brazil vacation",
+      "fotoBuscaPt": "Bancos de areia no rio Araguaia no Tocantins durante a temporada de praias",
+      "foto": {
+        "url": "https://media.gettyimages.com/id/2218645667/photo/traditional-colored-canoes-anchored-on-the-banks-of-tocantins-river-amazon-region-brazil.jpg?s=612x612&w=0&k=20&c=zySquRmm4pmGTZcBSzx4_sSqfCgsDcZA56mccZyYSoA=",
+        "miniatura": "https://imgs.search.brave.com/DUdMUn-0TQekuqlyasEnPWjABpiTkTqgfmrbe4yQx6k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMjIx/ODY0NSY2Ny9waG90/by90cmFkaXRpb25h/bC1jb2xvcmVkLWNh/bm9lcy1hbmNob3Jl/ZC1vbi10aGUtYmFu/a3Mtb2YtdG9jYW50/aW5zLXJpdmVyLWFt/YXpvbi1yZWdpb24t/YnJhemlsLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz1v/Mzd3bHhlNndSZTJo/SXdqMDZRNmdGazBW/elNTQlNhZlVDSnhl/OGVOd3kwPQ",
+        "pagina": "https://gettyimages.com/photos/tocantins-river?page=2",
+        "autor": "gettyimages.com",
+        "licenca": "",
+        "titulo": "traditional colored canoes anchored on the banks of tocantins river - amazon region, brazil - tocantins river stock pict",
+        "largura": 612,
+        "altura": 459,
+        "fonte": "Brave",
+        "assinatura": "3jHwZCpC16i5kOC8WGxfHMzsMpxjPlsNBpKe0pgBxlQ"
+      },
+      "imagem": "foto-10.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Cultura e história",
+      "narracao": "A cidade histórica de Natividade preserva construções do ciclo do ouro.",
+      "transicao": "corte",
+      "fotoBusca": "Natividade Tocantins historic church old town",
+      "fotoBuscaPt": "Igreja historica na cidade antiga de Natividade no Tocantins",
+      "foto": {
+        "url": "https://www.topensandoemviajar.com/wp-content/uploads/2019/09/fazer-natividade-igreja-exterior.jpg",
+        "miniatura": "https://imgs.search.brave.com/GOE_eq-OANsVWsMRdOYUfUIgi0trw8rrEy_V5j4CJBk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dG9wZW5zYW5kb2Vt/dmlhamFyLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMjAxOS8w/OS9mYXplci1uYXRp/dmlkYWRlLWlncmVq/YS1leHRlcmlvci5q/cGc",
+        "pagina": "https://curtamais.com.br/goiania/cidade-mais-antiga-do-tocantins-abriga-misticismo-arquitetura-exuberante-e-gastronomia-deliciosa",
+        "autor": "curtamais.com.br",
+        "licenca": "",
+        "titulo": "O que fazer em Natividade, TO: Igreja Matriz",
+        "largura": 950,
+        "altura": 534,
+        "fonte": "Brave",
+        "assinatura": "725X6tlqGMpR5MOEIYfnJd2tmShOoB836kH7pMbp6mw"
+      },
+      "imagem": "foto-11.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Tradições centenárias",
+      "itens": [
+        "Arquitetura colonial preservada",
+        "Festa do Senhor do Bonfim",
+        "Sabores da culinária típica"
+      ],
+      "narracao": "As ruínas e ladeiras de pedra contam histórias de séculos passados na região.",
+      "transicao": "zoom",
+      "fotoBusca": "Natividade Tocantins stone street colonial houses",
+      "fotoBuscaPt": "Rua de pedra e casas coloniais na cidade historica de Natividade",
+      "foto": {
+        "url": "https://www.topensandoemviajar.com/wp-content/uploads/2019/09/fazer-natividade-rua-centro.jpg",
+        "miniatura": "https://imgs.search.brave.com/vHqIsZG8BFlr2nsaKbwQKqUdwHSqf5dY2u-ud9z6l6E/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dG9wZW5zYW5kb2Vt/dmlhamFyLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMjAxOS8w/OS9mYXplci1uYXRp/dmlkYWRlLXJ1YS1j/ZW50cm8uanBn",
+        "pagina": "https://www.topensandoemviajar.com/natividade-tocantins/",
+        "autor": "topensandoemviajar.com",
+        "licenca": "",
+        "titulo": "O que fazer em Natividade, TO: Caminhar pelas ruas com casas antigas",
+        "largura": 950,
+        "altura": 534,
+        "fonte": "Brave",
+        "assinatura": "g0XSaERJuWtKy9mZ-Lj3FxGyu2rqvNYlu5f7a5dztdw"
+      },
+      "imagem": "foto-12.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Sol e calor",
+      "narracao": "O clima do Tocantins é marcante, com muito sol e altas temperaturas o ano todo.",
+      "transicao": "deslizar",
+      "fotoBusca": "Tocantins sunset horizon savanna dry season",
+      "fotoBuscaPt": "Pôr do sol no horizonte do cerrado do Tocantins na seca",
+      "foto": {
+        "url": "https://images.stockcake.com/public/f/8/1/f8141cb6-2bba-42f8-bb5b-be3174681781_large/savanna-sunset-silhouettes-stockcake.jpg",
+        "miniatura": "https://imgs.search.brave.com/lIYYhLJR-RtNXbaLK22xhLGxCl3bFUrxNNPruV48TQ8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuc3RvY2tjYWtl/LmNvbS9wdWJsaWMv/Zi84LzEvZjgxNDFj/YjYtMmJiYS00MmY4/LWJiNWItYmUzMTc0/NjgxNzgxX2xhcmdl/L3NhdmFubmEtc3Vu/c2V0LXNpbGhvdWV0/dGVzLXN0b2NrY2Fr/ZS5qcGc",
+        "pagina": "https://stockcake.com/i/sunset-over-savannah_1417001_637497",
+        "autor": "stockcake.com",
+        "licenca": "",
+        "titulo": "Golden sunlight bathes the African savanna as silhouetted acacia trees frame the horizon where traditional settlements r",
+        "largura": 384,
+        "altura": 672,
+        "fonte": "Brave",
+        "assinatura": "Ks5dh_1fdRPD6qt_ZHUd_AxES6p62MR7xlMPpiQHghw"
+      },
+      "imagem": "foto-13.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Futuro promissor",
+      "itens": [
+        "Forte expansão agrícola",
+        "Logística e portos fluviais",
+        "Crescimento acelerado na região"
+      ],
+      "narracao": "Hoje, o estado se destaca na economia brasileira com a força do agronegócio e novas rotas.",
+      "transicao": "subir",
+      "fotoBusca": "Tocantins agribusiness soybean plantation tractor harvest",
+      "fotoBuscaPt": "Plantação de soja no Tocantins mostrando a força do agronegócio",
+      "foto": {
+        "url": "https://www.ft.com/__origami/service/image/v2/images/raw/http://com.ft.imagepublish.upp-prod-eu.s3.amazonaws.com/89270e30-ce0d-11e8-8d0b-a6539b949662?source=next-article&fit=scale-down&quality=highest&width=700&dpr=1",
+        "miniatura": "https://imgs.search.brave.com/JKgrSbeG6oElGA4BL4SrPIFBUa6tzXYHjRa621tqWfg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/ZnQuY29tL19fb3Jp/Z2FtaS9zZXJ2aWNl/L2ltYWdlL3YyL2lt/YWdlcy9yYXcvaHR0/cDovL2NvbS5mdC5p/bWFnZXB1Ymxpc2gu/dXBwLXByb2QtZXUu/czMuYW1hem9uYXdz/LmNvbS84OTI3MGUz/MC1jZTBkLTExZTgt/OGQwYi1hNjUzOWI5/NDk2NjI_c291cmNl/PW5leHQtYXJ0aWNs/ZSZmaXQ9c2NhbGUt/ZG93biZxdWFsaXR5/PWhpZ2hlc3Qmd2lk/dGg9NzAwJmRwcj0x",
+        "pagina": "https://www.ft.com/content/c54abafe-ad30-11e8-8253-48106866cd8a",
+        "autor": "ft.com",
+        "licenca": "",
+        "titulo": "A worker inspects soybeans during the soy harvest near the town of Campos Lindos, Tocantins, Brazil February 18, 2018. P",
+        "largura": 700,
+        "altura": 394,
+        "fonte": "Brave",
+        "assinatura": "FjEmjUq5qPsCG3g4iqZgaiyzXE8ddMf4OUOOPO_43G0"
+      },
+      "imagem": "foto-14.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Um estado que surpreende",
+      "narracao": "O Tocantins une juventude, natureza selvagem e muita hospitalidade em um só lugar.",
+      "transicao": "corte",
+      "fotoBusca": "Tocantins landscape savanna sunset beauty Brazil",
+      "fotoBuscaPt": "Paisagem bonita do cerrado do Tocantins ao entardecer no Brasil",
+      "foto": {
+        "url": "https://images.pexels.com/photos/37755146/pexels-photo-37755146/free-photo-of-aerial-view-of-tocantins-serras-gerais-landscape.jpeg?auto=compress&w=1260&h=750&dpr=1",
+        "miniatura": "https://imgs.search.brave.com/nzjCu8ZsJsEb4Sl7dO4dKEpXBM6vPXzdUhxRnetyTgc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucGV4ZWxzLmNv/bS9waG90b3MvMzc3/NTUxNDYvcGV4ZWxz/LXBob3RvLTM3NzU1/MTQ2L2ZyZWUtcGhv/dG8tb2YtYWVyaWFs/LXZpZXctb2YtdG9j/YW50aW5zLXNlcnJh/cy1nZXJhaXMtbGFu/ZHNjYXBlLmpwZWc_/YXV0bz1jb21wcmVz/cyZ3PTEyNjAmaD03/NTAmZHByPTE",
+        "pagina": "https://pexels.com/photo/aerial-view-of-tocantins-serras-gerais-landscape-37755146",
+        "autor": "pexels.com",
+        "licenca": "",
+        "titulo": "Free Stunning aerial shot of Serras Gerais' lush landscape in Tocantins, Brazil, featuring expansive green plains and ru",
+        "largura": 1126,
+        "altura": 750,
+        "fonte": "Brave",
+        "assinatura": "Q3iVv40aRinR_rWs73kvN9wuFYBSZyweiMI9X3n7_28"
+      },
+      "imagem": "foto-15.jpg"
+    }
+  ],
+  "sonsVolume": 50
+}
