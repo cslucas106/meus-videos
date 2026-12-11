@@ -1,0 +1,187 @@
+{
+  "versao": 1,
+  "titulo": "Censo 2022 no Ceará",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": "0ba1afd27db44eb2b4cb27fd331b93aa",
+  "velocidade": "+10%",
+  "musica": "lofi",
+  "musicaVolume": 100,
+  "legenda": "simples",
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "jornal",
+  "efeitos": "completo",
+  "dados": [
+    {
+      "id": "sobral_pop",
+      "rotulo": "População de Sobral",
+      "rotuloCurto": "Sobral",
+      "valor": 203023,
+      "unidade": "habitantes",
+      "fonte": "IBGE · Censo Demográfico 2022",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[23]]",
+      "data": "2022"
+    },
+    {
+      "id": "tiangua_pop",
+      "rotulo": "População de Tianguá",
+      "rotuloCurto": "Tianguá",
+      "valor": 81506,
+      "unidade": "habitantes",
+      "fonte": "IBGE · Censo Demográfico 2022",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[23]]",
+      "data": "2022"
+    },
+    {
+      "id": "russas_pop",
+      "rotulo": "População de Russas",
+      "rotuloCurto": "Russas",
+      "valor": 72928,
+      "unidade": "habitantes",
+      "fonte": "IBGE · Censo Demográfico 2022",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[23]]",
+      "data": "2022"
+    },
+    {
+      "id": "acarau_pop",
+      "rotulo": "População de Acaraú",
+      "rotuloCurto": "Acaraú",
+      "valor": 65264,
+      "unidade": "habitantes",
+      "fonte": "IBGE · Censo Demográfico 2022",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[23]]",
+      "data": "2022"
+    },
+    {
+      "id": "sao_joao_pop",
+      "rotulo": "População de São João do Jaguaribe",
+      "rotuloCurto": "São João Jaguaribe",
+      "valor": 5855,
+      "unidade": "habitantes",
+      "fonte": "IBGE · Censo Demográfico 2022",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[23]]",
+      "data": "2022"
+    }
+  ],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "Censo 2022 no Ceará",
+      "subtitulo": "População revelada",
+      "narracao": "Quantos habitantes vivem nos municípios cearenses segundo o IBGE?",
+      "transicao": "corte",
+      "fotoBusca": "Ceará landscape map aerial view",
+      "fotoBuscaPt": "Vista aérea de paisagem e mapa do Ceará",
+      "foto": {
+        "url": "https://pixabay.com/get/gde6ca3ad6dcccb9b9fc5213dff338aee3f07598c07c722ce38718a9573f30309ba6cffe9954657ef1dd7a27594e1bd6c726ca7a042b955043fb2a71226a416c4_1280.jpg",
+        "miniatura": "https://pixabay.com/get/gbe1bc8a9851e95e6ef7f483e7693707e561840c6ceb73b0eec8d46de257b53c2b9c3f0889f62823352761bef5b228b298014cd9dc51b844ba07280cf000dcaec_640.jpg",
+        "pagina": "https://pixabay.com/photos/winding-dirt-road-10430189/",
+        "autor": "ahmetyuksek",
+        "licenca": "Licença Pixabay",
+        "titulo": "winding dirt road, terraced rice fields, aerial view, rural landscape, two people walking, green paddies, isolated path,",
+        "largura": 3070,
+        "altura": 4602,
+        "fonte": "Pixabay"
+      },
+      "imagem": "foto-1.jpg"
+    },
+    {
+      "tipo": "ranking",
+      "titulo": "Maiores Municípios em População",
+      "dados": [
+        "sobral_pop",
+        "tiangua_pop",
+        "russas_pop",
+        "acarau_pop"
+      ],
+      "narracao": "Entre os destaques do interior, Sobral lidera com mais de 200 mil habitantes.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "barras",
+      "titulo": "Comparando Cidades",
+      "dados": [
+        "tiangua_pop",
+        "russas_pop"
+      ],
+      "narracao": "Tianguá registra mais de 80 mil moradores, enquanto Russas ultrapassa 72 mil.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "numero",
+      "dado": "acarau_pop",
+      "titulo": "População de Acaraú",
+      "narracao": "O município de Acaraú conta com mais de 65 mil habitantes.",
+      "transicao": "zoom",
+      "fotoBusca": "Brazilian coastal city aerial view houses",
+      "fotoBuscaPt": "Vista aérea de cidade costeira brasileira e casas",
+      "foto": {
+        "url": "https://img.magnific.com/premium-photo/panoramic-view-coastal-city-marica-rio-de-janeiro-brazil-facing-atlantic-ocean-brazilian-coast-sea-from-lookout-elephant-rock-pedra-elefante_711387-2328.jpg?semt=ais_hybrid&w=740&q=80",
+        "miniatura": "https://imgs.search.brave.com/nZPOCu-FQhe5HRWxy3RPBMTaQ7pPxLm7z9wJb-97sRs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWcu/bWFnbmlmaWMuY29t/L3ByZW1pdW0tcGhv/dG8vcGFub3JhbWlj/LXZpZXctY29hc3Rh/bC1jaXR5LW1hcmlj/YS1yaW8tZGUtamFu/ZWlyby1icmF6aWwt/ZmFjaW5nLWF0bGFu/dGljLW9jZWFuLWJy/YXppbGlhbi1jb2Fz/dC1zZWEtZnJvbS1s/b29rb3V0LWVsZXBo/YW50LXJvY2stcGVk/cmEtZWxlZmFudGVf/NzExMzg3LTIzMjgu/anBnP3NlbXQ9YWlz/X2h5YnJpZCZ3PTc0/MCZxPTgw",
+        "pagina": "https://magnific.com/free-photos-vectors/brazilian-coastal-city",
+        "autor": "magnific.com",
+        "licenca": "Confira a licença na fonte",
+        "titulo": "Photo panoramic view of the coastal city of marica rio de janeiro brazil facing the atlantic ocean brazilian coast and s",
+        "largura": 740,
+        "altura": 416,
+        "fonte": "Brave",
+        "assinatura": "tygg0DUE9iXq1QQWhArB_uiTZJigP_kP1kLBjK8cWLI"
+      },
+      "imagem": "foto-2.jpg"
+    },
+    {
+      "tipo": "numero",
+      "dado": "sao_joao_pop",
+      "titulo": "Menor Município da Amostra",
+      "narracao": "E temos municípios menores, como São João do Jaguaribe, com 5 mil e 855 pessoas.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Diferença Populacional",
+      "dados": [
+        "sobral_pop",
+        "sao_joao_pop"
+      ],
+      "narracao": "A diferença entre os municípios mostra a grande diversidade demográfica da região.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Destaques do Censo",
+      "itens": [
+        "Sobral ultrapassa 200 mil pessoas",
+        "Tianguá com mais de 80 mil habitantes",
+        "Diversidade entre grandes e pequenos municípios"
+      ],
+      "narracao": "O Censo 2022 trouxe um raio-x completo do desenvolvimento cearense.",
+      "transicao": "corte",
+      "fotoBusca": "Brazilian rural town square church sunny day",
+      "fotoBuscaPt": "Praça de cidade do interior brasileiro com igreja em dia ensolarado",
+      "foto": {
+        "url": "https://previews.123rf.com/images/celli07/celli071912/celli07191200693/136144435-church-made-of-stone-with-belfry-and-cross-in-a-sunny-day-at-gramado-a-cute-european-influenced.jpg",
+        "miniatura": "https://imgs.search.brave.com/0MlTLTkzdnKYKfdbDUbZYA0Dsrhnp0TddpfxJS3bLRs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3cy4xMjNyZi5j/b20vaW1hZ2VzL2Nl/bGxpMDcvY2VsbGkw/NzE5MTIvY2VsbGkw/NzE5MTIwMDY5My8x/MzYxNDQ0MzUtY2h1/cmNoLW1hZGUtb2Yt/c3RvbmUtd2l0aC1i/ZWxmcnktYW5kLWNy/b3NzLWluLWEtc3Vu/bnktZGF5LWF0LWdy/YW1hZG8tYS1jdXRl/LWV1cm9wZWFuLWlu/Zmx1ZW5jZWQuanBn",
+        "pagina": "https://123rf.com/photo_136144435_church-made-of-stone-with-belfry-and-cross-in-a-sunny-day-at-gramado-a-cute-european-influenced.html",
+        "autor": "123rf.com",
+        "licenca": "Confira a licença na fonte",
+        "titulo": "Church made of stone with belfry and cross in a sunny day at Gramado. A cute european-influenced town in southern Brazil",
+        "largura": 1300,
+        "altura": 866,
+        "fonte": "Brave",
+        "assinatura": "7GhSL4vsjGK8AtuqIREscYpdAJqbWlkyi0QJMsmnII8"
+      },
+      "imagem": "foto-3.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Dados oficiais do Censo IBGE 2022",
+      "narracao": "Estes foram os principais números do Censo de 2022 para o Ceará.",
+      "transicao": "subir",
+      "fotoBusca": "IBGE census building office Brazil sign",
+      "fotoBuscaPt": "Prédio e placa de escritório do IBGE censo no Brasil"
+    }
+  ],
+  "sonsVolume": 50
+}
