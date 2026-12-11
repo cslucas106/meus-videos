@@ -136,7 +136,8 @@ export function fotoValida(f) {
   );
 }
 export const MAX_SONS = 3;
-/** Som de ambiente do Freesound (prévia MP3; licença CC0 ou CC BY, sem "não comercial"). O app baixa em sons/som-N.mp3 (cena.somArquivo). */
+/** Som de ambiente do Freesound (prévia MP3; licença CC0 ou CC BY, sem "não comercial"). O app baixa em sons/som-N.mp3 (cena.somArquivo).
+    tags/descricao/avaliacao/downloads são os metadados do ranking de ambiente (opcionais: som antigo, sem eles, continua válido). */
 export function somValido(s) {
   return (
     !!s &&
@@ -148,7 +149,17 @@ export function somValido(s) {
     s.autor.length <= 80 &&
     /^(CC0|CC BY \d(\.\d)?)$/.test(String(s.licenca || '')) &&
     (s.titulo == null || (typeof s.titulo === 'string' && s.titulo.length <= 120)) &&
-    (s.fonte == null || (typeof s.fonte === 'string' && s.fonte.length <= 40))
+    (s.fonte == null || (typeof s.fonte === 'string' && s.fonte.length <= 40)) &&
+    (s.duracao == null || (typeof s.duracao === 'number' && s.duracao >= 0 && s.duracao <= 30)) &&
+    (s.tags == null ||
+      (Array.isArray(s.tags) &&
+        s.tags.length <= 20 &&
+        s.tags.every(tag => typeof tag === 'string' && tag.length <= 40))) &&
+    (s.descricao == null || (typeof s.descricao === 'string' && s.descricao.length <= 300)) &&
+    (s.avaliacao == null ||
+      (typeof s.avaliacao === 'number' && s.avaliacao >= 0 && s.avaliacao <= 5)) &&
+    (s.downloads == null ||
+      (Number.isInteger(s.downloads) && s.downloads >= 0 && s.downloads <= 100000000))
   );
 }
 
@@ -574,11 +585,14 @@ export function validaPedido(p) {
     e('provedorVoz deve ser "fish" ou "edge"');
   if (p.vozFish != null && !/^[A-Za-z0-9_-]{8,64}$/.test(p.vozFish))
     e('vozFish deve ser um id de voz do Fish (8 a 64 letras, números, _ ou -)');
-  if (p.vozFish != null && p.provedorVoz !== 'fish')
-    e('vozFish só vale com provedorVoz "fish"');
+  if (p.vozFish != null && p.provedorVoz !== 'fish') e('vozFish só vale com provedorVoz "fish"');
   // trocar só a narração: o pedido leva as durações originais por cena (o vídeo já existe; a voz nova tem de caber nelas)
   if (p.tipo === 'trocar-narracao') {
-    if (!Array.isArray(p.duracoes) || !Array.isArray(p.cenas) || p.duracoes.length !== p.cenas.length)
+    if (
+      !Array.isArray(p.duracoes) ||
+      !Array.isArray(p.cenas) ||
+      p.duracoes.length !== p.cenas.length
+    )
       e('trocar-narracao: duracoes precisa ter uma duração por cena');
     else
       for (const [i, d] of p.duracoes.entries())
@@ -836,4 +850,3 @@ export function validaPedido(p) {
       if (!bateComTabela(n, prontos)) e(`post: o número "${n.texto}" não está na tabela de dados`);
   return { erros, dados: prontos };
 }
-
