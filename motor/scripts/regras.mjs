@@ -93,24 +93,45 @@ export const MAX_ITEM = 120; // letras de cada evento/item
 export const MAX_POST = 700; // letras do texto do post (kit para postar)
 export const TEMAS = ['escuro', 'neon', 'jornal', 'natureza', 'pop'];
 export const MAX_FOTOS = 6;
-/** Foto do Wikimedia Commons, do Pixabay ou da NASA (o app baixa; o crédito vai na cena e no fim do vídeo) */
+/**
+ * Foto de uma cena (o app baixa; o crédito vai na cena e no fim do vídeo). Duas formas:
+ * - Wikimedia Commons, Pixabay ou NASA: só licença livre, dos domínios dessas fontes;
+ * - Brave (motor principal): qualquer imagem dos resultados, de qualquer site público https, com a página de origem,
+ *   o site como autor e a licença para conferir na fonte (o Brave não garante licença livre).
+ */
 export function fotoValida(f) {
+  if (!f || typeof f !== 'object') return false;
+  const comum =
+    typeof f.autor === 'string' &&
+    !!f.autor.trim() &&
+    f.autor.length <= 200 &&
+    typeof f.licenca === 'string' &&
+    f.licenca.length <= 60 &&
+    (f.fonte == null || (typeof f.fonte === 'string' && f.fonte.length <= 40));
+  if (!comum) return false;
+  if (f.fonte === 'Brave') {
+    const publico = u =>
+      /^https:\/\/(?![^/]*@)(?!localhost(?:[/:]|$))(?![\d.]+(?:[/:]|$))[^\s"'<>]+\.[^\s"'<>]+$/.test(
+        String(u || '')
+      );
+    return (
+      publico(f.url) &&
+      publico(f.pagina) &&
+      /^confira a licença na fonte$/i.test(f.licenca.trim()) &&
+      (f.assinatura == null ||
+        (typeof f.assinatura === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(f.assinatura))) &&
+      (f.miniatura == null ||
+        /^https:\/\/imgs\.search\.brave\.com\/[^\s"'<>]+$/.test(String(f.miniatura)))
+    );
+  }
   return (
-    !!f &&
-    typeof f === 'object' &&
     /^https:\/\/(upload\.wikimedia\.org|pixabay\.com|cdn\.pixabay\.com|images-assets\.nasa\.gov)\/[^\s"'<>]+$/.test(
       String(f.url || '')
     ) &&
     /^https:\/\/(commons\.wikimedia\.org|pixabay\.com|images\.nasa\.gov)\/[^\s"'<>]+$/.test(
       String(f.pagina || '')
     ) &&
-    typeof f.autor === 'string' &&
-    !!f.autor.trim() &&
-    f.autor.length <= 200 &&
-    typeof f.licenca === 'string' &&
-    /^(cc0|cc[ -]by|public domain|pd\b|domínio público|licença pixabay)/i.test(f.licenca.trim()) &&
-    (f.fonte == null || (typeof f.fonte === 'string' && f.fonte.length <= 40)) &&
-    f.licenca.length <= 60
+    /^(cc0|cc[ -]by|public domain|pd\b|domínio público|licença pixabay)/i.test(f.licenca.trim())
   );
 }
 export const MAX_SONS = 3;
@@ -706,7 +727,7 @@ export function validaPedido(p) {
     const porId = Object.fromEntries(prontos.map(d => [d.id, d]));
     if (c.foto != null && !fotoValida(c.foto))
       e(
-        `${onde}: foto inválida (precisa ser do Wikimedia Commons, do Pixabay ou da NASA, com autor, licença livre e página)`
+        `${onde}: foto inválida (precisa ser do Brave, do Wikimedia Commons, do Pixabay ou da NASA, com autor, licença e página)`
       );
     if (c.som != null && !somValido(c.som))
       e(
