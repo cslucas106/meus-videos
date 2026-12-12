@@ -1,0 +1,221 @@
+{
+  "versao": 1,
+  "titulo": "Curiosidades sobre o cabelo masculino",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "provedorVoz": "fish",
+  "vozFish": "0ba1afd27db44eb2b4cb27fd331b93aa",
+  "velocidade": "+10%",
+  "musica": "lofi",
+  "musicaVolume": 100,
+  "legenda": "simples",
+  "livre": true,
+  "avisoIA": false,
+  "falarFontes": false,
+  "mostrarFontes": false,
+  "tema": "pop",
+  "efeitos": "completo",
+  "dados": [],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "Sabia disso?",
+      "subtitulo": "Segredos do cabelo masculino",
+      "narracao": "Voce sabe quantos fios de cabelo existem na cabeca de um homem?",
+      "transicao": "corte",
+      "fotoBusca": "Man short haircut grooming in barber shop mirror",
+      "fotoBuscaPt": "Corte de cabelo masculino curto em espelho de barbearia",
+      "foto": {
+        "url": "https://pixabay.com/get/g6a158108b8392a7843b75cabf9c7570608517b8819e955ee7c7d3019ca78f9fb10b566da8d95e43eb5194d559e81130605750f638d1990a60a4357d9a116a7c2_1280.jpg",
+        "miniatura": "https://pixabay.com/get/g68e80cb2e4451d47402528a694df89ccb8021a0b284fd1502f5f7961ed6d1ebf6d170473f2353a64bc587289bd95c63304f358a4572065766fcae9737906a3e5_640.jpg",
+        "pagina": "https://pixabay.com/pt/photos/corte-de-cabelo-taper-fade-barbearia-10552935/",
+        "autor": "louiscarter196",
+        "licenca": "Licença Pixabay",
+        "titulo": "corte de cabelo, taper fade, barbearia, corte masculino, cabelo curto, aparar, vista traseira, atrás curto, corte profis",
+        "largura": 3200,
+        "altura": 2133,
+        "fonte": "Pixabay"
+      },
+      "imagem": "foto-1.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Velocidade de crescimento",
+      "narracao": "Cada fio cresce devagar, avancando de forma constante ao longo dos meses.",
+      "transicao": "deslizar",
+      "fotoBusca": "Man measuring hair growth with a small ruler",
+      "fotoBuscaPt": "Homem medindo o crescimento do cabelo com uma pequena regua",
+      "foto": {
+        "url": "https://cdn.shopify.com/s/files/1/1322/5907/files/how-to-measure-hair-growth-measuring-tape.jpg?v=1789993562&width=1200",
+        "miniatura": "https://imgs.search.brave.com/0T86tk0kpkcC9IXtE-YUG-ErlMn5VJ9M3bvWCUSkQI8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/c2hvcGlmeS5jb20v/cy9maWxlcy8xLzEz/MjIvNTkwNy9maWxl/cy9ob3ctdG8tbWVh/c3VyZS1oYWlyLWdy/b3d0aC1tZWFzdXJp/bmctdGFwZS5qcGc_/dj0xNzg5OTkzNTYy/JndpZHRoPTEyMDA",
+        "pagina": "https://watermanshair.com/blogs/beauty-wellness-lifestyle-hair-loss-blog/unlocking-hair-growth-top-methods-to-measure-progress-and-boost-your-hair-health",
+        "autor": "watermanshair.com",
+        "licenca": "",
+        "titulo": "Hands holding a rolled measuring tape, the simplest way to check how much does hair grow in a month at home",
+        "largura": 1200,
+        "altura": 675,
+        "fonte": "Brave",
+        "assinatura": "9Eer-_k0d_HdEOZNeMieCKKVTc7McjH3OUT9SJdX2KI"
+      },
+      "imagem": "foto-2.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Ciclo de vida",
+      "itens": [
+        "Cada fio vive anos",
+        "Depois o fio cai",
+        "Um novo fio nasce no lugar"
+      ],
+      "narracao": "Cada fio passa por um ciclo natural de vida antes de cair.",
+      "transicao": "deslizar",
+      "fotoBusca": "Hair strands on comb after brushing close up",
+      "fotoBuscaPt": "Fios de cabelo em pente apos escovacao em close",
+      "foto": {
+        "url": "https://media.gettyimages.com/id/2237978067/photo/wooden-comb-with-strands-of-hair-left-after-brushing-on-a-clean-background.jpg?s=612x612&w=0&k=20&c=7iSghmoS9QKV3m_m_K6cCjaIc7ykbWVo593y0urap2A=",
+        "miniatura": "https://imgs.search.brave.com/QHI1wfUEkzfeKg6gH-LK8j-bVWdqlLU_3lEddBCj8E0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMjIz/Nzk3ODA2Ny9waG90/by93b29kZW4tY29t/Yi13aXRoLXN0cmFu/ZHMtb2YtaGFpci1s/ZWZ0LWFmdGVyLWJy/dXNoaW5nLW9uLWEt/Y2xlYW4tYmFja2dy/b3VuZC5qcGc_cz02/MTJ4NjEyJnc9MCZr/PTIwJmM9N2lTZ2ht/b1M5UUtWM21fbV_L/NmNDamFJYzd5a2JX/Vm81OTN5MHVyYXAy/QT0",
+        "pagina": "https://www.gettyimages.com/photos/one-strand-of-hair",
+        "autor": "gettyimages.com",
+        "licenca": "",
+        "titulo": "wooden comb with strands of hair left after brushing on a clean background. - one strand of hair stock pictures, royalty",
+        "largura": 612,
+        "altura": 408,
+        "fonte": "Brave",
+        "assinatura": "1whWLjVoatL7-FNh2rFKuzGwqU-UW7Ynq_REWgkvWgQ"
+      },
+      "imagem": "foto-3.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Queda diaria natural",
+      "narracao": "Perder cabelo todos os dias e totalmente normal para o corpo.",
+      "transicao": "deslizar",
+      "fotoBusca": "Man washing hair in shower with foam",
+      "fotoBuscaPt": "Homem lavando o cabelo no chuveiro com espuma",
+      "foto": {
+        "url": "https://media.gettyimages.com/id/stk31390mls/photo/close-up-of-a-man-washing-his-hair-in-the-shower.jpg?s=612x612&w=0&k=20&c=THhqoDtjaSp0oIYLzbeVKtcESZvMgnHmf8_QVlEFNls=",
+        "miniatura": "https://imgs.search.brave.com/w8IoRih8wN-W0XfI3lyQcu_YLgjtPVcfHKwW6-cuAKI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvc3Rr/MzEzOTBtbHMvcGhv/dG8vY2xvc2UtdXAt/b2YtYS1tYW4td2Fz/aGluZy1oaXMtaGFp/ci1pbi10aGUtc2hv/d2VyLmpwZz9zPTYx/Mng2MTImdz0w/Jms9MjAmYz1USGhxb0R0/amFTcDBvSVlMemJl/Vkt0Y0VTWnZNZ25I/bWY4X1FWbEVGTmxz/PQ",
+        "pagina": "https://gettyimages.com/photos/man-washing-hair-in-shower",
+        "autor": "gettyimages.com",
+        "licenca": "",
+        "titulo": "close-up of a man washing his hair in the shower - man washing hair in shower stock pictures, royalty-free photos & imag",
+        "largura": 601,
+        "altura": 612,
+        "fonte": "Brave",
+        "assinatura": "QMg58o247oSoIZnlhWftaNiHSQ4c3kJ9V5Sa8xP0ldI"
+      },
+      "imagem": "foto-4.jpg"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Curiosidades extras",
+      "itens": [
+        "Cabelo cresce mais rapido no calor",
+        "Fios grisalhos sao mais grossos",
+        "O estresse acelera a queda"
+      ],
+      "narracao": "O calor ajuda os fios a crescerem mais rapido e o estresse acelera a queda.",
+      "transicao": "deslizar",
+      "fotoBusca": "Man walking outdoors on a sunny warm day",
+      "fotoBuscaPt": "Homem caminhando ao ar livre em um dia ensolarado e quente",
+      "foto": {
+        "url": "https://images.pexels.com/photos/3765179/pexels-photo-3765179.jpeg?auto=compress&w=1260&h=750&dpr=1",
+        "miniatura": "https://imgs.search.brave.com/ngR3A8T3pWw1udSrAavi4z7VEkyU2iimS_i0ZwE_XmM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucGV4ZWxzLmNv/bS9waG90b3MvMzc2/NTE3OS9wZXhlbHMt/cGhvdG8tMzc2NTE3/OS5qcGVnP2F1dG89/Y29tcHJlc3Mmdz0x/MjYwJmg9NzUwJmRw/cj0x",
+        "pagina": "https://pexels.com/photo/man-walking-beside-parked-cars-3765179",
+        "autor": "pexels.com",
+        "licenca": "",
+        "titulo": "Free Stylish young man walking through an urban street, enjoying a sunny day outdoors. Stock Photo",
+        "largura": 1125,
+        "altura": 750,
+        "fonte": "Brave",
+        "assinatura": "P1ezXcYCprvnlEvT3W2og01h6VfqeOQ9IYYBXCoFUbI"
+      },
+      "imagem": "foto-5.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "A barba tambem cresce",
+      "narracao": "Os pelos do rosto tambem tem suas proprias caracteristicas unicas.",
+      "transicao": "deslizar",
+      "fotoBusca": "Man trimming beard with electric trimmer close up",
+      "fotoBuscaPt": "Homem aparando a barba com aparador eletrico em close",
+      "foto": {
+        "url": "https://media.istockphoto.com/id/1390155865/photo/handsome-man-shaving-his-beard-with-an-electric-razor.jpg?s=612x612&w=0&k=20&c=E7lnThO_JasCAdwZsgw1ex1ntMauYR9VOYpbtGGNz3M=",
+        "miniatura": "https://imgs.search.brave.com/8mPseklkEnS8CQ3SeKlgPA1CBL293mwg0eawwpfRTu4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTM5/MDE1NTg2NS9waG90/by9oYW5kc29tZS1t/YW4tc2hhdmluZy1o/aXMtYmVhcmQtd2l0/aC1hbi1lbGVjdHJp/Yy1yYXpvci5qcGc_/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9RTds/blRoT19KYXNDQWR3/WnNndzFleDFudE1h/dVlSOVZPWXBidEdH/TnozTT0",
+        "pagina": "https://istockphoto.com/photos/beard-trimmer",
+        "autor": "istockphoto.com",
+        "licenca": "",
+        "titulo": "Handsome Man Shaving His Beard with an Electric Razor Close up photo of serious man trimming his beard with a trimmer in",
+        "largura": 612,
+        "altura": 408,
+        "fonte": "Brave",
+        "assinatura": "Bb0Cd3QVwkyBfRY0Kl5ih70SlN4YgPnHrM3iLlILeas"
+      },
+      "imagem": "foto-6.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Cuidados diarios",
+      "narracao": "Lavar e cuidar bem do couro cabeludo garante fios fortes sempre.",
+      "transicao": "deslizar",
+      "fotoBusca": "Man applying shampoo on hair in bathroom",
+      "fotoBuscaPt": "Homem aplicando shampoo no cabelo no banheiro",
+      "foto": {
+        "url": "https://cdn.uppbeat.io/video/previews/video_contributor_profile_id=20/batch_id=463/MTT_2024_02_19_BATHROOM_0027/MTT_2024_02_19_BATHROOM_0027_thumb.jpg?width=3840&quality=85",
+        "miniatura": "https://imgs.search.brave.com/QV4zQcRX1jPhWMo030Xn4ir9WZ35I5CBhH3VlAv_iHk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/dXBwYmVhdC5pby92/aWRlby9wcmV2aWV3/cy92aWRlb19jb250/cmlidXRvcl9wcm9m/aWxlX2lkPTIwL2Jh/dGNoX2lkPTQ2My9N/VFRfMjAyNF8wMl8x/OV9CQVRIUk9PTV8w/MDI3L01UVF8yMDI0/XzAyXzE5X0JBVEhS/T09NXzAwMjdfdGh1/bWIuanBnP3dpZHRo/PTM4NDAmcXVhbGl0/eT04NQ",
+        "pagina": "https://uppbeat.io/stock-video/asset/man-shampoos-hair-in-shower-67808",
+        "autor": "uppbeat.io",
+        "licenca": "",
+        "titulo": "Man Shampooing Hair in Shower",
+        "largura": 1080,
+        "altura": 720,
+        "fonte": "Brave",
+        "assinatura": "8D45loOZQbkz3DGv5FIBVWoZQB6N0XQA3t_LYpP9eL8"
+      },
+      "imagem": "foto-7.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Genetica e saude",
+      "narracao": "A heranca genetica define a maior parte da textura e da calvice.",
+      "transicao": "deslizar",
+      "fotoBusca": "Man looking at his reflection in clean bathroom mirror",
+      "fotoBuscaPt": "Homem olhando seu reflexo em espelho de banheiro limpo",
+      "foto": {
+        "url": "https://images.pexels.com/photos/5710293/pexels-photo-5710293.jpeg?cs=tinysrgb&dpr=1&w=500",
+        "miniatura": "https://imgs.search.brave.com/zGKfETL6ob-RkWr2FaDTcdIAXtFaNNDvRoGHNKSyKlA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucGV4ZWxzLmNv/bS9waG90b3MvNTcx/MDI5My9wZXhlbHMt/cGhvdG8tNTcxMDI5/My5qcGVnP2NzPXRp/bnlzcmdiJmRwcj0x/Jnc9NTAw",
+        "pagina": "https://www.pexels.com/photo/stylish-concentrated-man-looking-in-mirror-in-bathroom-3771081/",
+        "autor": "pexels.com",
+        "licenca": "",
+        "titulo": "Free Adult man in a bathrobe looking at his reflection in a bathroom mirror. Morning routine concept. Stock Photo",
+        "largura": 500,
+        "altura": 333,
+        "fonte": "Brave",
+        "assinatura": "gXk7aOC0D0zPFFDqI_Dyhp49N4qEEBELIePzgDeUTF8"
+      },
+      "imagem": "foto-8.jpg"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Curiosidade final",
+      "narracao": "O cabelo masculino e um reflexo direto da saude do corpo.",
+      "transicao": "subir",
+      "fotoBusca": "Man smiling confidently after getting a fresh haircut",
+      "fotoBuscaPt": "Homem sorrindo confiantemente apos fazer um corte de cabelo novo",
+      "foto": {
+        "url": "https://images.pexels.com/photos/7447137/pexels-photo-7447137.jpeg?cs=tinysrgb&dpr=1&w=500",
+        "miniatura": "https://imgs.search.brave.com/dhVVQ1wGUqQiqs0D570oFkHYovDEkXGTZHGxruqQfMU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucGV4ZWxzLmNv/bS9waG90b3MvNzQ0/NzEzNy9wZXhlbHMt/cGhvdG8tNzQ0NzEz/Ny5qcGVnP2NzPXRp/bnlzcmdiJmRwcj0x/Jnc9NTAw",
+        "pagina": "https://pexels.com/photo/man-ready-for-haircut-7447127",
+        "autor": "pexels.com",
+        "licenca": "",
+        "titulo": "Free A man with a beard smiling while getting a haircut at a barbershop. Stock Photo",
+        "largura": 500,
+        "altura": 333,
+        "fonte": "Brave",
+        "assinatura": "k74LOmAnf9BtdkFS0zqfvteQqabzMCVsRr6bGdQq9n4"
+      },
+      "imagem": "foto-9.jpg"
+    }
+  ],
+  "sonsVolume": 50
+}
