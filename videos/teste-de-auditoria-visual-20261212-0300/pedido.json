@@ -1,0 +1,58 @@
+{
+  "versao": 1,
+  "titulo": "Teste de Auditoria Visual",
+  "formato": "vertical",
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+0%",
+  "musica": "nenhuma",
+  "legenda": "animada",
+  "livre": true,
+  "avisoIA": true,
+  "falarFontes": false,
+  "mostrarFontes": true,
+  "tema": "pop",
+  "efeitos": false,
+  "post": {
+    "texto": "Vídeo técnico utilizado para auditoria de interface. Este conteúdo pode ser apagado após a verificação das telas. Texto escrito com IA, sem fonte conferida.",
+    "hashtags": [
+      "#teste",
+      "#auditoria",
+      "#pocketcode",
+      "#ux",
+      "#interface"
+    ]
+  },
+  "dados": [],
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "titulo": "Teste rápido",
+      "subtitulo": "Verificação de sistema",
+      "narracao": "Este vídeo é apenas um teste de auditoria visual para o aplicativo.",
+      "transicao": "corte"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Etapas de conferência",
+      "itens": [
+        "Validação de fontes",
+        "Teste de transições",
+        "Ajuste de interface"
+      ],
+      "narracao": "O objetivo principal é validar como os elementos visuais são exibidos.",
+      "transicao": "deslizar"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Este vídeo pode ser apagado após a conferência.",
+      "narracao": "Este material não possui valor informativo e pode ser descartado após o teste.",
+      "transicao": "subir"
+    },
+    {
+      "tipo": "texto",
+      "texto": "Texto escrito com IA, sem fonte conferida.",
+      "narracao": "Lembrando que este texto foi escrito com ajuda de inteligência artificial, sem fonte conferida.",
+      "transicao": "corte"
+    }
+  ]
+}
